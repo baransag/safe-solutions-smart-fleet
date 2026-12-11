@@ -51,4 +51,4 @@ function generateRefreshToken(payload) {
   });
 }
 
-module.exports = { authenticate, authorize, generateToken, generateRefreshToken };
+module.exports = { authenticate, authorize, generateToken, generateRefreshToken, getJwtSecret };

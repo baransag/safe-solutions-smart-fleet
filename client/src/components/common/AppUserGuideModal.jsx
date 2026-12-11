@@ -118,7 +118,7 @@ const CHAPTERS = [
           <h4 style={{ margin: 0, fontSize: 14, color: '#0F2B5B' }}>Step-by-Step Check-In Guide</h4>
           <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div>
-              <strong>Step 1 (Scan QR):</strong> Scan the official SAFE SOLUTIONS QR sticker on your vehicle or click <em>"Verify Assigned Vehicle"</em>.
+              <strong>Step 1 (Scan QR):</strong> Scan the official SAFE SOLUTIONS QR sticker on your assigned vehicle using your camera.
             </div>
             <div>
               <strong>Step 2 (Device Link):</strong> Click <em>"Capture Location"</em> to verify device link.
@@ -155,7 +155,7 @@ const CHAPTERS = [
           <h4 style={{ margin: 0, fontSize: 14, color: '#0F2B5B' }}>Step-by-Step Check-Out Guide</h4>
           <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div>
-              <strong>Step 1 (Scan QR):</strong> Scan your vehicle QR code or click <em>"Verify Assigned Vehicle"</em>.
+              <strong>Step 1 (Scan QR):</strong> Scan the official SAFE SOLUTIONS QR sticker on your assigned vehicle using your camera.
             </div>
             <div>
               <strong>Step 2 (Verification):</strong> Click <em>"Confirm Device & Location"</em>.

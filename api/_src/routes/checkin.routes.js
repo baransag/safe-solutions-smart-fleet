@@ -1,9 +1,151 @@
 const express = require('express');
 const router = express.Router();
+const crypto = require('crypto');
+const jwt = require('jsonwebtoken');
 const { query, transaction } = require('../config/db');
-const { authenticate, authorize } = require('../middleware/auth.middleware');
+const { authenticate, authorize, getJwtSecret } = require('../middleware/auth.middleware');
 const storageService = require('../services/storage.service');
 const multer = require('multer');
+
+// Helper: parse and verify a vehicle QR payload against DB & current assignment
+async function verifyVehicleQrPayload(qrPayload, employeeId, employeeName) {
+  if (!qrPayload || typeof qrPayload !== 'string') {
+    throw Object.assign(new Error('QR payload is required'), { status: 400 });
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(qrPayload);
+  } catch {
+    throw Object.assign(new Error('Invalid QR code — Could not decode vehicle sticker data'), { status: 400 });
+  }
+
+  if (!parsed || typeof parsed !== 'object' || parsed.system !== 'SAFE_SOLUTIONS') {
+    throw Object.assign(new Error('Invalid QR code — Not an official SAFE SOLUTIONS vehicle sticker'), { status: 400 });
+  }
+
+  const qrVehicleId = typeof parsed.vehicleId === 'string' ? parsed.vehicleId.trim() : '';
+  const qrNumberPlate = typeof parsed.numberPlate === 'string' ? parsed.numberPlate.trim() : '';
+
+  if (!qrVehicleId && !qrNumberPlate) {
+    throw Object.assign(new Error('Invalid QR code — Missing vehicle identifier'), { status: 400 });
+  }
+
+  // Match against registered active vehicles; if both vehicleId and numberPlate are present, both must match
+  let sql = `SELECT id, vehicle_id, name, number_plate, status, is_active, current_meter
+             FROM vehicles
+             WHERE is_active = true AND status NOT IN ('decommissioned', 'inactive')`;
+  const params = [];
+
+  if (qrVehicleId && qrNumberPlate) {
+    params.push(qrVehicleId, qrNumberPlate);
+    sql += ` AND LOWER(TRIM(vehicle_id)) = LOWER($1) AND LOWER(TRIM(number_plate)) = LOWER($2)`;
+  } else if (qrVehicleId) {
+    params.push(qrVehicleId);
+    sql += ` AND LOWER(TRIM(vehicle_id)) = LOWER($1)`;
+  } else {
+    params.push(qrNumberPlate);
+    sql += ` AND LOWER(TRIM(number_plate)) = LOWER($1)`;
+  }
+
+  const { rows: vehicles } = await query(sql, params);
+  if (vehicles.length === 0) {
+    throw Object.assign(new Error('Invalid QR code — Vehicle not found or inactive in registry'), { status: 404 });
+  }
+
+  const vehicle = vehicles[0];
+
+  // Check employee assignment authorization
+  const { rows: assignment } = await query(
+    `SELECT id FROM vehicle_assignments
+     WHERE vehicle_id = $1 AND employee_id = $2 AND is_current = true`,
+    [vehicle.id, employeeId]
+  );
+
+  if (assignment.length === 0) {
+    await transaction(async (client) => {
+      await createAlert(client, {
+        vehicle_id: vehicle.id,
+        employee_id: employeeId,
+        alert_type: 'wrong_vehicle',
+        severity: 'high',
+        title: 'Unauthorized Vehicle QR Scan',
+        message: `Employee ${employeeName || employeeId} scanned QR for unassigned vehicle ${vehicle.name} (${vehicle.number_plate}).`,
+        metadata: { scanned_vehicle_id: vehicle.vehicle_id, scanned_plate: vehicle.number_plate }
+      });
+    }).catch(() => {});
+
+    throw Object.assign(
+      new Error(`Access Denied: Vehicle ${vehicle.number_plate} is not assigned to you`),
+      { status: 403 }
+    );
+  }
+
+  return vehicle;
+}
+
+// Helper: verify server-issued QR verification token for checkin/checkout submission
+function verifyQrVerificationToken(token, employeeId, vehicleDbId) {
+  if (!token || typeof token !== 'string') {
+    throw Object.assign(new Error('Vehicle QR verification is required. Please scan the assigned vehicle QR sticker.'), { status: 403 });
+  }
+
+  let decoded;
+  try {
+    decoded = jwt.verify(token, getJwtSecret());
+  } catch {
+    throw Object.assign(new Error('Vehicle QR verification expired or invalid. Please re-scan the vehicle QR sticker.'), { status: 403 });
+  }
+
+  if (
+    !decoded ||
+    decoded.type !== 'vehicle_qr_verified' ||
+    decoded.employee_id !== employeeId ||
+    decoded.vehicle_db_id !== vehicleDbId
+  ) {
+    throw Object.assign(new Error('Vehicle QR verification mismatch. Please scan the assigned vehicle QR sticker.'), { status: 403 });
+  }
+
+  return decoded;
+}
+
+// POST /api/checkins/verify-qr - Server-side validation of scanned vehicle QR payload
+router.post('/verify-qr', authenticate, async (req, res, next) => {
+  try {
+    const { qr_payload } = req.body;
+    const vehicle = await verifyVehicleQrPayload(qr_payload, req.user.id, req.user.name);
+
+    const verificationToken = jwt.sign(
+      {
+        type: 'vehicle_qr_verified',
+        employee_id: req.user.id,
+        vehicle_db_id: vehicle.id,
+        vehicle_id: vehicle.vehicle_id,
+        number_plate: vehicle.number_plate,
+        nonce: crypto.randomUUID()
+      },
+      getJwtSecret(),
+      { expiresIn: '15m' }
+    );
+
+    res.json({
+      verified: true,
+      verification_token: verificationToken,
+      vehicle: {
+        id: vehicle.id,
+        vehicle_id: vehicle.vehicle_id,
+        name: vehicle.name,
+        number_plate: vehicle.number_plate,
+        current_meter: vehicle.current_meter
+      }
+    });
+  } catch (err) {
+    if (err.status) {
+      return res.status(err.status).json({ verified: false, error: err.message });
+    }
+    next(err);
+  }
+});
 
 // Helper: create alert
 async function createAlert(client, { vehicle_id, employee_id, alert_type, severity, title, message, metadata }) {
@@ -38,7 +180,7 @@ const checkinUpload = multer({
 
 router.post('/vehicle-checkin', authenticate, checkinUpload, async (req, res, next) => {
   try {
-    let { vehicle_id, gps_lat, gps_lng, gps_address, meter_reading, ocr_reading, ocr_confidence, ocr_raw_text } = req.body;
+    let { vehicle_id, gps_lat, gps_lng, gps_address, meter_reading, ocr_reading, ocr_confidence, ocr_raw_text, qr_verification_token } = req.body;
 
     if (Array.isArray(vehicle_id)) {
       vehicle_id = vehicle_id[vehicle_id.length - 1];
@@ -51,6 +193,9 @@ router.post('/vehicle-checkin', authenticate, checkinUpload, async (req, res, ne
 
     const meterVal = parseFloat(meter_reading);
     const employeeId = req.user.id;
+
+    // Independently validate server-signed QR verification token before accepting check-in
+    verifyQrVerificationToken(qr_verification_token, employeeId, cleanVehicleId);
 
     const selfieFile = req.files?.selfie?.[0];
     const meterFile = req.files?.meter_photo?.[0];
@@ -250,7 +395,7 @@ router.post('/vehicle-checkin', authenticate, checkinUpload, async (req, res, ne
 // POST /api/checkins/vehicle-checkout - Evening checkout
 router.post('/vehicle-checkout', authenticate, checkinUpload, async (req, res, next) => {
   try {
-    let { vehicle_id, gps_lat, gps_lng, gps_address, meter_reading, ocr_reading, ocr_confidence, ocr_raw_text } = req.body;
+    let { vehicle_id, gps_lat, gps_lng, gps_address, meter_reading, ocr_reading, ocr_confidence, ocr_raw_text, qr_verification_token } = req.body;
 
     if (Array.isArray(vehicle_id)) {
       vehicle_id = vehicle_id[vehicle_id.length - 1];
@@ -263,6 +408,9 @@ router.post('/vehicle-checkout', authenticate, checkinUpload, async (req, res, n
 
     const meterVal = parseFloat(meter_reading);
     const employeeId = req.user.id;
+
+    // Independently validate server-signed QR verification token before accepting check-out
+    verifyQrVerificationToken(qr_verification_token, employeeId, cleanVehicleId);
 
     const selfieFile = req.files?.selfie?.[0];
     const meterFile = req.files?.meter_photo?.[0];

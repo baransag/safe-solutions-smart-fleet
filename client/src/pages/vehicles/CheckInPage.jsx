@@ -23,6 +23,9 @@ export default function CheckInPage() {
 
   // Data collection
   const [scannedVehicle, setScannedVehicle] = useState(null);
+  const [qrVerificationToken, setQrVerificationToken] = useState(null);
+  const [verifyingQr, setVerifyingQr] = useState(false);
+  const verifyingQrRef = useRef(false);
   const [gps, setGps] = useState(null);
   const [meterBlob, setMeterBlob] = useState(null);
   const [meterPreview, setMeterPreview] = useState(null);
@@ -57,25 +60,30 @@ export default function CheckInPage() {
     }
   }
 
-  // Step 1: QR Scan
-  function handleQRScan(decodedText) {
+  // Step 1: Server-verified QR Scan
+  async function handleQRScan(decodedText) {
+    if (verifyingQrRef.current || !decodedText) return;
+    verifyingQrRef.current = true;
+    setVerifyingQr(true);
     try {
-      const data = JSON.parse(decodedText);
-      if (data.system !== 'SAFE_SOLUTIONS') {
-        toast.error('Invalid QR code — Not a SAFE SOLUTIONS sticker');
+      const res = await api.post('/checkins/verify-qr', { qr_payload: decodedText });
+      if (!res?.verified || !res?.verification_token || !res?.vehicle?.id) {
+        toast.error(res?.error || 'QR verification failed');
         return;
       }
 
-      if (assignment && data.vehicleId !== assignment.v_id && data.numberPlate !== assignment.number_plate) {
-        toast.error(`Fraud Alert: Vehicle ${data.numberPlate} is not assigned to you!`);
-        return;
-      }
-
-      setScannedVehicle(data);
-      toast.success(`✅ QR Code Verified: ${data.name} (${data.numberPlate})`);
+      setQrVerificationToken(res.verification_token);
+      setScannedVehicle({
+        ...res.vehicle,
+        numberPlate: res.vehicle.number_plate
+      });
+      toast.success(`✅ QR Code Verified: ${res.vehicle.name} (${res.vehicle.number_plate})`);
       setStep(1);
-    } catch {
-      toast.error('Could not read QR code');
+    } catch (err) {
+      toast.error(err.message || 'Invalid QR code — Could not verify vehicle');
+    } finally {
+      verifyingQrRef.current = false;
+      setVerifyingQr(false);
     }
   }
 
@@ -147,6 +155,12 @@ export default function CheckInPage() {
 
   // Step 4: Submit
   async function handleSubmit() {
+    if (!qrVerificationToken || !scannedVehicle?.id) {
+      toast.error('🚫 Vehicle QR verification is required before submitting check-in.');
+      setStep(0);
+      return;
+    }
+
     if (!meterReading) {
       toast.warning('Please enter the meter reading');
       return;
@@ -154,24 +168,9 @@ export default function CheckInPage() {
 
     setLoading(true);
     try {
-      // Robust Vehicle Matching:
-      const vehiclesData = await api.get('/vehicles');
-      const vehiclesList = vehiclesData.vehicles || [];
-      const matchedVehicle = vehiclesList.find(v => 
-        (scannedVehicle?.numberPlate && v.number_plate?.toLowerCase() === scannedVehicle.numberPlate.toLowerCase()) ||
-        (scannedVehicle?.name && v.name?.toLowerCase() === scannedVehicle.name.toLowerCase())
-      );
-
-      const targetVehicleDbId = matchedVehicle ? matchedVehicle.id : assignment?.vehicle_id;
-
-      if (!targetVehicleDbId) {
-        toast.error('Vehicle not found in system');
-        setLoading(false);
-        return;
-      }
-
       const formData = new FormData();
-      formData.append('vehicle_id', targetVehicleDbId);
+      formData.append('vehicle_id', scannedVehicle.id);
+      formData.append('qr_verification_token', qrVerificationToken);
       formData.append('gps_lat', gps?.lat || '');
       formData.append('gps_lng', gps?.lng || '');
       formData.append('meter_reading', meterReading);
@@ -337,8 +336,8 @@ export default function CheckInPage() {
         {step === 0 && (
           <div className="step-card card-elevated">
             <h3><QrCode size={20} /> Scan Vehicle QR Code</h3>
-            <p>Point your camera at the QR sticker on your assigned vehicle or use quick verification</p>
-            <QRScanner onScan={handleQRScan} assignment={assignment} />
+            <p>Point your camera at the official QR sticker on your assigned vehicle</p>
+            <QRScanner onScan={handleQRScan} assignment={assignment} verifying={verifyingQr} />
           </div>
         )}
 
@@ -447,16 +446,20 @@ export default function CheckInPage() {
 }
 
 // QR Scanner Component
-function QRScanner({ onScan, assignment }) {
+// QR Scanner Component (Genuine camera QR scan only — no bypass)
+function QRScanner({ onScan, assignment, verifying }) {
   const scannerRef = useRef(null);
   const html5QrRef = useRef(null);
   const [cameraError, setCameraError] = useState(false);
   const [torchOn, setTorchOn] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
-    let scanner = null;
+    let active = true;
+    setCameraError(false);
     import('html5-qrcode').then(({ Html5Qrcode }) => {
-      scanner = new Html5Qrcode('qr-reader');
+      if (!active) return;
+      const scanner = new Html5Qrcode('qr-reader');
       html5QrRef.current = scanner;
       scanner.start(
         { facingMode: 'environment' },
@@ -467,16 +470,18 @@ function QRScanner({ onScan, assignment }) {
         () => {}
       ).catch(err => {
         console.warn('QR scanner camera notice:', err);
-        setCameraError(true);
+        if (active) setCameraError(true);
       });
     });
 
     return () => {
+      active = false;
       if (html5QrRef.current) {
         html5QrRef.current.stop().catch(() => {});
+        html5QrRef.current = null;
       }
     };
-  }, []);
+  }, [retryKey]);
 
   const toggleTorch = async () => {
     const nextTorch = !torchOn;
@@ -495,17 +500,6 @@ function QRScanner({ onScan, assignment }) {
       console.debug('DOM torch toggle notice:', e?.message || e);
     }
     setTorchOn(nextTorch);
-  };
-
-  const handleQuickVerify = () => {
-    if (!assignment) return;
-    const payload = JSON.stringify({
-      system: 'SAFE_SOLUTIONS',
-      vehicleId: assignment.v_id || `VH-001`,
-      name: `${assignment.vehicle_name || 'Company Bike'} - ${assignment.employee_name || 'Employee'}`,
-      numberPlate: assignment.number_plate
-    });
-    onScan(payload);
   };
 
   return (
@@ -548,10 +542,16 @@ function QRScanner({ onScan, assignment }) {
           transition: 'all 0.3s ease'
         }}
       />
-      
+
+      {verifying && (
+        <div style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--color-navy-deep)' }}>
+          Verifying vehicle QR code with server...
+        </div>
+      )}
+
       {cameraError && (
         <div style={{
-          padding: 'var(--space-3)',
+          padding: 'var(--space-4)',
           background: 'rgba(230, 118, 45, 0.1)',
           border: '1px solid var(--color-primary-orange)',
           borderRadius: 'var(--radius-md)',
@@ -560,24 +560,23 @@ function QRScanner({ onScan, assignment }) {
           color: 'var(--text-primary)',
           fontSize: 'var(--text-sm)'
         }}>
-          📷 Web camera not detected or active. Use the direct verification option below:
+          <p style={{ margin: '0 0 var(--space-3)' }}>
+            📷 Camera access is required to scan the official QR sticker on your vehicle. Please allow camera permission and retry.
+          </p>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => setRetryKey((k) => k + 1)}
+          >
+            Retry Camera
+          </button>
         </div>
       )}
 
       {assignment && (
-        <div style={{ marginTop: 'var(--space-4)' }}>
-          <button
-            type="button"
-            className="btn btn-primary btn-lg"
-            onClick={handleQuickVerify}
-            style={{ width: '100%', maxWidth: 400, margin: '0 auto' }}
-          >
-            <QrCode size={18} /> Verify Assigned Vehicle ({assignment.number_plate})
-          </button>
-          <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 'var(--space-2)' }}>
-            Assigned: {assignment.vehicle_name} • {assignment.number_plate}
-          </p>
-        </div>
+        <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 'var(--space-3)' }}>
+          Expected Assigned Vehicle: {assignment.vehicle_name} • {assignment.number_plate}
+        </p>
       )}
     </div>
   );
