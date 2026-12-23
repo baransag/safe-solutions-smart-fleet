@@ -82,33 +82,43 @@ export default function DashboardPage() {
   return (
     <div className="page dashboard-page">
       {/* ─── COMMAND CENTER TOP GREETING HEADER ─── */}
-      <div className="card-glass animate-fade-in" style={{ padding: '24px 28px', marginBottom: 24, borderRadius: 20 }}>
+      <div
+        className="animate-fade-in"
+        style={{
+          padding: '24px 28px',
+          marginBottom: 24,
+          borderRadius: 16,
+          background: 'linear-gradient(135deg, #03110D 0%, #16302B 70%, #390517 100%)',
+          border: '1px solid rgba(163, 133, 96, 0.35)',
+          boxShadow: '0 10px 28px rgba(3, 17, 13, 0.16)'
+        }}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <img
               src="/assets/images/logo.jpeg"
               alt="Safe Solutions Logo"
-              style={{ width: 56, height: 56, borderRadius: 12, objectFit: 'contain', background: '#fff', padding: 4, boxShadow: '0 4px 16px rgba(0,0,0,0.1)' }}
+              style={{ width: 54, height: 54, borderRadius: 12, objectFit: 'contain', background: '#fff', padding: 4, border: '1px solid rgba(163, 133, 96, 0.45)', boxShadow: '0 4px 16px rgba(0,0,0,0.25)' }}
             />
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <h1 style={{ fontSize: 24, fontWeight: 900, letterSpacing: '-0.02em', margin: 0, color: 'var(--text-primary)' }}>
-                  Welcome back, {user?.name || 'Commander'} 👋
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#FFFFFF' }}>
+                  Welcome back, {user?.name || 'Commander'}
                 </h1>
-                <span className="status-badge badge-green" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981', display: 'inline-block' }} /> Live System Active
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 6, background: '#6D0D1A', border: '1px solid rgba(163, 133, 96, 0.45)', color: '#FFFFFF', fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#A38560', display: 'inline-block' }} /> Live System Active
                 </span>
               </div>
-              <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--text-secondary)', fontWeight: 500 }}>
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#E0E0E0', fontWeight: 500 }}>
                 SAFE SOLUTIONS FleetOps • Real-Time Database Synchronized Operations
               </p>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-primary)' }}>☀️ 28°C Clear Skies</div>
-              <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 600 }}>{todayStr} • Faisalabad, Punjab, Pakistan</div>
+            <div style={{ textAlign: 'right', padding: '8px 14px', borderRadius: 10, background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(163, 133, 96, 0.25)' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#FFFFFF' }}>28°C Clear Skies</div>
+              <div style={{ fontSize: 11, color: '#A38560', fontWeight: 600 }}>{todayStr} • Faisalabad, Pakistan</div>
             </div>
           </div>
         </div>
@@ -248,7 +258,7 @@ function EmployeeDashboard({ data, navigate }) {
           </button>
 
           <button className="quick-action-card" onClick={() => window.dispatchEvent(new CustomEvent('app:open-guide'))}>
-            <div className="qa-icon purple" style={{ background: 'rgba(124, 58, 237, 0.1)', color: '#7C3AED' }}><BookOpen size={22} /></div>
+            <div className="qa-icon purple" style={{ background: '#F5F0EA', color: '#A38560' }}><BookOpen size={22} /></div>
             <span>App Guide / E-Book</span>
           </button>
         </div>
@@ -342,7 +352,7 @@ function EnterpriseDashboard({ data, navigate }) {
               <div className="stat-card-label">Today's Attendance</div>
               <div className="stat-card-sub">Total Checked-In</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#0284c7', background: 'rgba(2, 132, 199, 0.1)' }}>
+            <div className="stat-card-icon" style={{ color: '#16302B', background: '#E8EEEC' }}>
               <Users size={18} />
             </div>
           </div>
@@ -454,7 +464,7 @@ function EnterpriseDashboard({ data, navigate }) {
               <div className="stat-card-label">Active Vehicles</div>
               <div className="stat-card-sub">Fleet Registered</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#059669', background: 'rgba(5, 150, 105, 0.1)' }}>
+            <div className="stat-card-icon" style={{ color: '#16302B', background: '#E8EEEC' }}>
               <Car size={18} />
             </div>
           </div>
@@ -470,7 +480,7 @@ function EnterpriseDashboard({ data, navigate }) {
               <div className="stat-card-label">Fuel Requests</div>
               <div className="stat-card-sub">Pending Approvals</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#6D0D1A', background: 'rgba(197, 3, 55, 0.1)' }}>
+            <div className="stat-card-icon" style={{ color: '#6D0D1A', background: '#F6ECEE' }}>
               <Fuel size={18} />
             </div>
           </div>

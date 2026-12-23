@@ -147,7 +147,7 @@ export default function LoginPage() {
       <div className="post-login-loader" style={{ background: 'radial-gradient(circle at 20% 20%, #16302B 0%, #03110D 100%)', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
         <div className="post-loader-card animate-scale-in" style={{ background: 'rgba(3, 17, 13, 0.85)', border: '1px solid rgba(163, 133, 96, 0.28)', backdropFilter: 'blur(20px)', width: '90%', maxWidth: 460, padding: 40, borderRadius: 20, textAlign: 'center', boxShadow: '0 24px 64px rgba(0,0,0,0.55)' }}>
           <div className="post-loader-spinner" style={{ borderColor: 'rgba(224, 224, 224, 0.15)', borderTopColor: '#A38560', width: 36, height: 36, margin: '0 auto 24px' }} />
-          
+
           <h1 style={{ fontSize: 24, fontWeight: 900, letterSpacing: '0.04em', margin: '0 0 8px', color: '#fff' }}>SAFE SOLUTIONS FleetOps</h1>
           <p style={{ fontSize: 12, color: 'var(--color-gold)', textTransform: 'uppercase', letterSpacing: '0.12em', margin: '0 0 24px', fontWeight: 700 }}>
             Enterprise Fleet, Attendance & Site Operations

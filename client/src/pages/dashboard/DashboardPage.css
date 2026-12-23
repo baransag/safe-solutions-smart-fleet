@@ -84,8 +84,140 @@
 .stat-card-value {
   font-size: 28px;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #000000;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.dashboard-section {
+  margin-bottom: 28px;
+}
+
+.my-vehicle-card {
+  background: #FFFFFF;
+  border-left: 4px solid #6D0D1A;
+}
+
+.vehicle-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vehicle-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #16302B;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vehicle-card-info h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.vehicle-plate {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #6D0D1A;
+  background: #F6ECEE;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.vehicle-meter {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.quick-actions-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.quick-action-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(3, 17, 13, 0.10);
+  border-radius: 14px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+  box-shadow: 0 2px 6px rgba(3, 17, 13, 0.04);
+  transition: all 0.2s ease;
+}
+
+.quick-action-card:hover {
+  border-color: #A38560;
+  box-shadow: 0 6px 16px rgba(3, 17, 13, 0.08);
+  transform: translateY(-2px);
+}
+
+.qa-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8EEEC;
+  color: #16302B;
+}
+.qa-icon.orange { background: #F5F0EA; color: #A38560; }
+.qa-icon.green { background: #E8EEEC; color: #16302B; }
+.qa-icon.blue { background: #E0E0E0; color: #000000; }
+
+.today-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.today-status-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #F4F4F3;
+  border-radius: 10px;
+  border: 1px solid rgba(3, 17, 13, 0.07);
+}
+
+.status-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.status-value {
+  font-size: 15px;
+  font-weight: 800;
+  color: #000000;
 }
 
 .stat-card-trend {
