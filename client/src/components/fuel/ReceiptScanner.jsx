@@ -168,7 +168,7 @@ export default function ReceiptScanner({ onCaptureComplete, assignedVehicleName 
               padding: '16px',
               fontSize: 14,
               fontWeight: 800,
-              background: '#005B45',
+              background: '#466B5F',
               border: 'none',
               borderRadius: 14,
               display: 'flex',
@@ -195,7 +195,7 @@ export default function ReceiptScanner({ onCaptureComplete, assignedVehicleName 
               justifyContent: 'center',
               gap: 8,
               background: '#F8FAFC',
-              color: '#005B45'
+              color: '#466B5F'
             }}
           >
             <Upload size={18} /> Upload Slip Photo
@@ -268,7 +268,7 @@ export default function ReceiptScanner({ onCaptureComplete, assignedVehicleName 
             <button type="button" className="btn btn-ghost" onClick={stopCamera} style={{ color: '#fff', flex: 1 }}>
               Cancel
             </button>
-            <button type="button" className="btn btn-primary" onClick={snapPhoto} style={{ flex: 2, background: '#1F3A5F', fontWeight: 800 }}>
+            <button type="button" className="btn btn-primary" onClick={snapPhoto} style={{ flex: 2, background: '#34393B', fontWeight: 800 }}>
               <Camera size={18} /> Snap Slip Photo
             </button>
           </div>
@@ -277,8 +277,8 @@ export default function ReceiptScanner({ onCaptureComplete, assignedVehicleName 
 
       {/* STEP 3: DISPLAY UPLOADED SLIP PREVIEW WITH RETAKE BUTTON */}
       {rawImagePreview && (
-        <div className="animate-fade-in-up" style={{ border: '2px solid #005B45', borderRadius: 16, background: '#fff', overflow: 'hidden', boxShadow: '0 8px 30px rgba(0, 91, 69, 0.08)' }}>
-          <div style={{ background: '#005B45', color: '#fff', padding: '12px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="animate-fade-in-up" style={{ border: '2px solid #466B5F', borderRadius: 16, background: '#fff', overflow: 'hidden', boxShadow: '0 8px 30px rgba(159, 178, 172, 0.08)' }}>
+          <div style={{ background: '#466B5F', color: '#fff', padding: '12px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: 13 }}>
               <FileText size={16} color="#E8A838" /> FUEL RECEIPT SLIP ATTACHED
             </div>

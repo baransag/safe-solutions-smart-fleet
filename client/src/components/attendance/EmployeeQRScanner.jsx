@@ -153,8 +153,8 @@ export default function EmployeeQRScanner({ isOpen, onClose, onScanSuccess, titl
     <div className="modal-overlay" onClick={() => { stopScanner(); onClose(); }}>
       <div className="modal-content animate-fade-in" style={{ maxWidth: 440, padding: 24 }} onClick={e => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, color: '#005B45' }}>
-            <Camera size={20} color="#1F3A5F" /> {title}
+          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8, color: '#466B5F' }}>
+            <Camera size={20} color="#34393B" /> {title}
           </h3>
           <button className="btn-icon" onClick={() => { stopScanner(); onClose(); }} style={{ background: '#f1f5f9', borderRadius: '50%' }}>
             <X size={18} />
@@ -217,7 +217,7 @@ export default function EmployeeQRScanner({ isOpen, onClose, onScanSuccess, titl
             borderRadius: 12,
             overflow: 'hidden',
             background: '#0f172a',
-            border: torchOn ? '3px solid #F59E0B' : '2px solid #005B45',
+            border: torchOn ? '3px solid #F59E0B' : '2px solid #466B5F',
             position: 'relative',
             boxShadow: torchOn ? '0 0 45px 15px rgba(255, 255, 255, 0.95), inset 0 0 35px 10px rgba(255, 255, 255, 0.9)' : 'none',
             transition: 'all 0.3s ease'

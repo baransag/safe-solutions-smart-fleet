@@ -139,7 +139,7 @@ export default function VehiclesPage() {
                           className="btn btn-ghost btn-sm"
                           onClick={() => setMaintenanceVehicle(v)}
                           title="View Maintenance"
-                          style={{ color: '#005B45' }}
+                          style={{ color: '#466B5F' }}
                         >
                           <Wrench size={14} />
                         </button>
@@ -155,7 +155,7 @@ export default function VehiclesPage() {
           <div className="show-on-mobile">
             <div className="mobile-card-list">
               {filtered.map(v => (
-                <div key={`mveh_${v.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${v.status === 'active' ? '#005B45' : v.status === 'maintenance' ? '#005B45' : '#DC2626'}` }}>
+                <div key={`mveh_${v.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${v.status === 'active' ? '#466B5F' : v.status === 'maintenance' ? '#466B5F' : '#DC2626'}` }}>
                   <div className="mobile-card-header">
                     <div>
                       <div className="mobile-card-title">{v.vehicle_id} • {v.name}</div>
@@ -184,7 +184,7 @@ export default function VehiclesPage() {
                     <button
                       className="btn btn-ghost btn-sm"
                       onClick={() => setMaintenanceVehicle(v)}
-                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#005B45', border: '1px solid rgba(224,109,52,0.3)' }}
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#466B5F', border: '1px solid rgba(224,109,52,0.3)' }}
                     >
                       <Wrench size={14} /> Maintenance
                     </button>

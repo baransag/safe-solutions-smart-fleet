@@ -113,15 +113,15 @@ export default function ReportsPage() {
           <title>Attendance Report - ${activeTab.toUpperCase()}</title>
           <style>
             body { font-family: Arial, sans-serif; padding: 20px; margin: 0; }
-            .report-header { text-align: center; padding: 20px 0 16px; border-bottom: 3px solid #005B45; margin-bottom: 20px; }
+            .report-header { text-align: center; padding: 20px 0 16px; border-bottom: 3px solid #466B5F; margin-bottom: 20px; }
             .report-header img { width: 80px; height: 80px; object-fit: contain; margin-bottom: 8px; }
-            .report-header h1 { color: #005B45; margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 0.04em; }
+            .report-header h1 { color: #466B5F; margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 0.04em; }
             .report-header .tagline { color: #64748b; font-size: 13px; margin: 4px 0 12px; font-weight: 600; }
-            .report-header .report-title { color: #1F3A5F; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
+            .report-header .report-title { color: #34393B; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
             .header-info { margin-bottom: 15px; font-size: 13px; color: #555; }
             table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
             th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-            th { background-color: #005B45; color: white; }
+            th { background-color: #466B5F; color: white; }
             .report-footer { text-align: center; margin-top: 30px; padding-top: 16px; border-top: 2px solid #e2e8f0; font-size: 11px; color: #94a3b8; }
           </style>
         </head>
@@ -185,7 +185,7 @@ export default function ReportsPage() {
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ padding: 10, background: '#005B45', borderRadius: 12, color: '#fff' }}>
+            <div style={{ padding: 10, background: '#466B5F', borderRadius: 12, color: '#fff' }}>
               <FileText size={24} />
             </div>
             <div>
@@ -200,7 +200,7 @@ export default function ReportsPage() {
           <button className="btn btn-secondary" onClick={exportCSV} style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
             <Download size={16} /> Export CSV
           </button>
-          <button className="btn btn-primary" onClick={exportPDF} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#005B45', fontWeight: 700 }}>
+          <button className="btn btn-primary" onClick={exportPDF} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#466B5F', fontWeight: 700 }}>
             <Printer size={16} /> Export PDF
           </button>
         </div>
@@ -208,17 +208,17 @@ export default function ReportsPage() {
 
       {/* Metric Cards Summary */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, marginBottom: 24 }}>
-        <div className="card-elevated" style={{ padding: 16, borderRadius: 12, borderLeft: '4px solid #005B45' }}>
+        <div className="card-elevated" style={{ padding: 16, borderRadius: 12, borderLeft: '4px solid #466B5F' }}>
           <span style={{ fontSize: 11, color: '#64748b', fontWeight: 700 }}>Total Present</span>
-          <h3 style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800, color: '#005B45' }}>{summary?.total_present || records.length}</h3>
+          <h3 style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800, color: '#466B5F' }}>{summary?.total_present || records.length}</h3>
         </div>
         <div className="card-elevated" style={{ padding: 16, borderRadius: 12, borderLeft: '4px solid #0284c7' }}>
           <span style={{ fontSize: 11, color: '#64748b', fontWeight: 700 }}>Office Present</span>
           <h3 style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800, color: '#0284c7' }}>{summary?.office_present || records.filter(r => r.attendance_type === 'office').length}</h3>
         </div>
-        <div className="card-elevated" style={{ padding: 16, borderRadius: 12, borderLeft: '4px solid #1F3A5F' }}>
+        <div className="card-elevated" style={{ padding: 16, borderRadius: 12, borderLeft: '4px solid #34393B' }}>
           <span style={{ fontSize: 11, color: '#64748b', fontWeight: 700 }}>Site Present</span>
-          <h3 style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800, color: '#1F3A5F' }}>{summary?.site_present || records.filter(r => r.attendance_type === 'site').length}</h3>
+          <h3 style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800, color: '#34393B' }}>{summary?.site_present || records.filter(r => r.attendance_type === 'site').length}</h3>
         </div>
         <div className="card-elevated" style={{ padding: 16, borderRadius: 12, borderLeft: '4px solid #D97706' }}>
           <span style={{ fontSize: 11, color: '#64748b', fontWeight: 700 }}>Pending Approval</span>
@@ -246,7 +246,7 @@ export default function ReportsPage() {
             onClick={() => setActiveTab(t.key)}
             style={{
               padding: '8px 16px', borderRadius: 20, border: 'none', fontWeight: 700, fontSize: 12, cursor: 'pointer',
-              background: activeTab === t.key ? '#005B45' : '#f0f4f8', color: activeTab === t.key ? '#fff' : '#666',
+              background: activeTab === t.key ? '#466B5F' : '#f0f4f8', color: activeTab === t.key ? '#fff' : '#666',
               whiteSpace: 'nowrap'
             }}
           >
@@ -313,13 +313,13 @@ export default function ReportsPage() {
                       <span style={{
                         padding: '3px 8px', borderRadius: 12, fontSize: 11, fontWeight: 700,
                         background: r.attendance_type === 'site' ? '#fff1f2' : '#eff6ff',
-                        color: r.attendance_type === 'site' ? '#1F3A5F' : '#005B45'
+                        color: r.attendance_type === 'site' ? '#34393B' : '#466B5F'
                       }}>
                         {r.attendance_type === 'site' ? '🏗️ Site' : '🏢 Office'}
                       </span>
                     </td>
                     <td>
-                      <div style={{ fontWeight: 600, color: '#005B45' }}>{r.location_name || 'Head Office'}</div>
+                      <div style={{ fontWeight: 600, color: '#466B5F' }}>{r.location_name || 'Head Office'}</div>
                       {r.project_name && <div style={{ fontSize: 11, color: '#64748b' }}>{r.project_name}</div>}
                     </td>
                     <td>
@@ -355,7 +355,7 @@ export default function ReportsPage() {
           <div className="mobile-card-list">
             {filteredRecords.length > 0 ? (
               filteredRecords.map(r => (
-                <div key={`mrep_${r.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${r.attendance_type === 'site' ? '#1F3A5F' : '#005B45'}` }}>
+                <div key={`mrep_${r.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${r.attendance_type === 'site' ? '#34393B' : '#466B5F'}` }}>
                   <div className="mobile-card-header">
                     <div>
                       <div className="mobile-card-title">{r.employee_name} ({r.emp_id})</div>

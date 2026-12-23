@@ -112,14 +112,14 @@ export default function Header({ onMenuClick, onOpenGuide }) {
   const getNotifIcon = (type) => {
     switch (type) {
       case 'success':
-        return <CheckCircle2 size={16} color="#005B45" />;
+        return <CheckCircle2 size={16} color="#466B5F" />;
       case 'warning':
-        return <AlertTriangle size={16} color="#A38560" />;
+        return <AlertTriangle size={16} color="#B86B57" />;
       case 'error':
       case 'alert':
-        return <AlertCircle size={16} color="#A50016" />;
+        return <AlertCircle size={16} color="#5D0D18" />;
       default:
-        return <Info size={16} color="#1F3A5F" />;
+        return <Info size={16} color="#34393B" />;
     }
   };
 
@@ -179,17 +179,17 @@ export default function Header({ onMenuClick, onOpenGuide }) {
             title="Notifications"
             style={{
               position: 'relative',
-              background: showNotifications ? '#E8F3F0' : 'transparent',
+              background: showNotifications ? '#EBF1EF' : 'transparent',
               borderRadius: '10px',
               width: 40,
               height: 40,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px solid ' + (showNotifications ? '#78D8D0' : 'transparent')
+              border: '1px solid ' + (showNotifications ? '#9FB2AC' : 'transparent')
             }}
           >
-            <Bell size={20} color={unreadCount > 0 ? '#1F3A5F' : '#5E6B68'} />
+            <Bell size={20} color={unreadCount > 0 ? '#5D0D18' : '#535C5F'} />
             {unreadCount > 0 && (
               <span
                 style={{
@@ -206,8 +206,8 @@ export default function Header({ onMenuClick, onOpenGuide }) {
                   alignItems: 'center',
                   justifyContent: 'center',
                   color: 'white',
-                  background: '#1F3A5F',
-                  boxShadow: '0 2px 8px rgba(165, 0, 22, 0.35)',
+                  background: '#34393B',
+                  boxShadow: '0 2px 8px rgba(93, 13, 24, 0.35)',
                   border: '2px solid #FFFFFF'
                 }}
               >
@@ -248,9 +248,9 @@ export default function Header({ onMenuClick, onOpenGuide }) {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontWeight: 800, fontSize: 15, color: '#005B45' }}>Notifications</span>
+                  <span style={{ fontWeight: 800, fontSize: 15, color: '#466B5F' }}>Notifications</span>
                   {unreadCount > 0 && (
-                    <span style={{ fontSize: 11, background: '#FDF2F3', color: '#1F3A5F', fontWeight: 700, padding: '2px 8px', borderRadius: 12 }}>
+                    <span style={{ fontSize: 11, background: '#F8ECEE', color: '#34393B', fontWeight: 700, padding: '2px 8px', borderRadius: 12 }}>
                       {unreadCount} new
                     </span>
                   )}
@@ -262,7 +262,7 @@ export default function Header({ onMenuClick, onOpenGuide }) {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#005B45',
+                      color: '#466B5F',
                       fontSize: 12,
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -285,7 +285,7 @@ export default function Header({ onMenuClick, onOpenGuide }) {
                     borderRadius: 20,
                     fontSize: 12,
                     fontWeight: filter === 'all' ? 700 : 500,
-                    background: filter === 'all' ? '#005B45' : '#E0E0E0',
+                    background: filter === 'all' ? '#466B5F' : '#DDD9CD',
                     color: filter === 'all' ? '#FFFFFF' : '#3A5A58',
                     border: 'none',
                     cursor: 'pointer',
@@ -301,7 +301,7 @@ export default function Header({ onMenuClick, onOpenGuide }) {
                     borderRadius: 20,
                     fontSize: 12,
                     fontWeight: filter === 'unread' ? 700 : 500,
-                    background: filter === 'unread' ? '#1F3A5F' : '#E0E0E0',
+                    background: filter === 'unread' ? '#34393B' : '#DDD9CD',
                     color: filter === 'unread' ? '#FFFFFF' : '#3A5A58',
                     border: 'none',
                     cursor: 'pointer',
@@ -371,7 +371,7 @@ export default function Header({ onMenuClick, onOpenGuide }) {
                           {n.message}
                         </p>
                         {n.link && (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontSize: 11, color: '#005B45', fontWeight: 700, marginTop: 4 }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, fontSize: 11, color: '#466B5F', fontWeight: 700, marginTop: 4 }}>
                             View details <ChevronRight size={12} />
                           </span>
                         )}
@@ -383,7 +383,7 @@ export default function Header({ onMenuClick, onOpenGuide }) {
                             width: 8,
                             height: 8,
                             borderRadius: '50%',
-                            background: '#1F3A5F',
+                            background: '#34393B',
                             flexShrink: 0,
                             marginTop: 6
                           }}
@@ -403,21 +403,21 @@ export default function Header({ onMenuClick, onOpenGuide }) {
           className="header-icon-btn"
           title="Open User Guide & Manual E-Book"
           style={{
-            background: '#F5DABF',
-            border: '1px solid rgba(163, 133, 96, 0.45)',
+            background: '#ECD9C9',
+            border: '1px solid rgba(52, 57, 59, 0.12)',
             borderRadius: '10px',
             padding: '8px 14px',
             display: 'flex',
             alignItems: 'center',
             gap: 6,
-            color: '#390517',
+            color: '#34393B',
             fontWeight: 700,
             fontSize: 12,
             cursor: 'pointer',
             width: 'auto'
           }}
         >
-          <BookOpen size={16} color="#390517" />
+          <BookOpen size={16} color="#5D0D18" />
           <span className="hide-on-mobile">User Guide</span>
         </button>
 
@@ -425,14 +425,14 @@ export default function Header({ onMenuClick, onOpenGuide }) {
         <div
           className="hide-on-mobile"
           style={{
-            background: '#1F3A5F',
+            background: '#34393B',
             padding: '8px 16px',
             borderRadius: '10px',
             boxShadow: 'var(--shadow-xs)',
-            border: '1px solid rgba(120, 216, 208, 0.35)',
+            border: '1px solid rgba(159, 178, 172, 0.35)',
             fontSize: 'var(--text-sm)',
             fontWeight: 600,
-            color: '#FFFFFF'
+            color: '#FFF9EB'
           }}
         >
           {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}

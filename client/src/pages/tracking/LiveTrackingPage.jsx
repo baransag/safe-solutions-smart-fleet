@@ -212,18 +212,18 @@ export default function LiveTrackingPage() {
         const marker = window.L.marker([lat, lng], { icon: customIcon }).addTo(map);
         marker.bindPopup(`
           <div style="font-family: inherit; font-size: 12px; line-height: 1.45; min-width: 220px;">
-            <strong style="font-size: 14px; color: #005B45;">${item.employee_name}</strong><br/>
+            <strong style="font-size: 14px; color: #466B5F;">${item.employee_name}</strong><br/>
             <span style="color: #64748b;">Code: <strong>${item.employee_code || item.employee_id}</strong></span><br/>
             <div style="margin: 5px 0; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
               <span style="color: #64748b; font-size: 10px; display: block; font-weight: 700; text-transform: uppercase;">📍 Area / Location:</span>
-              <strong style="color: #005B45; font-size: 11px;">${displayAddr}</strong>
+              <strong style="color: #466B5F; font-size: 11px;">${displayAddr}</strong>
             </div>
             <span>Coords: <strong>${lat.toFixed(6)}, ${lng.toFixed(6)}</strong></span><br/>
             <span>Vehicle: <strong>${item.vehicle_name || 'Assigned'} (${item.number_plate || 'N/A'})</strong></span><br/>
             <span>Tracking: <strong>${item.tracking_status}</strong></span><br/>
             <span>Speed: <strong>${(item.speed_mps ? item.speed_mps * 3.6 : 0).toFixed(1)} km/h</strong></span><br/>
             <span>Last Seen: <strong>${item.last_location_at ? formatPKTDateTime(item.last_location_at) : 'N/A'}</strong></span><br/>
-            <a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noreferrer" style="color: #005B45; font-weight: 800; text-decoration: underline; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px;">
+            <a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noreferrer" style="color: #466B5F; font-weight: 800; text-decoration: underline; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px;">
               🗺️ Open in Google Maps &nearr;
             </a>
           </div>
@@ -258,7 +258,7 @@ export default function LiveTrackingPage() {
 
           const latLngs = res.points.map(p => [parseFloat(p.latitude), parseFloat(p.longitude)]);
           const polyline = window.L.polyline(latLngs, {
-            color: '#005B45',
+            color: '#466B5F',
             weight: 4,
             opacity: 0.85,
             dashArray: '6, 6'
@@ -356,8 +356,8 @@ export default function LiveTrackingPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 'var(--space-4)' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <h1 style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0, fontSize: 24, fontWeight: 900, color: '#005B45' }}>
-              <Navigation size={28} style={{ color: '#005B45' }} />
+            <h1 style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0, fontSize: 24, fontWeight: 900, color: '#466B5F' }}>
+              <Navigation size={28} style={{ color: '#466B5F' }} />
               Live GPS Tracking & Field Employee Dashboard
             </h1>
             <span style={{ background: '#DEF7EC', color: '#03543F', padding: '3px 10px', borderRadius: 12, fontSize: 11, fontWeight: 800, border: '1px solid #31C48D' }}>
@@ -378,7 +378,7 @@ export default function LiveTrackingPage() {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              style={{ border: 'none', fontSize: 12, fontWeight: 600, color: '#005B45', outline: 'none' }}
+              style={{ border: 'none', fontSize: 12, fontWeight: 600, color: '#466B5F', outline: 'none' }}
             />
           </div>
 
@@ -407,9 +407,9 @@ export default function LiveTrackingPage() {
 
       {/* KPI Stats Bar */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginBottom: 'var(--space-4)' }}>
-        <div className="card" style={{ padding: 14, borderLeft: '4px solid #005B45' }}>
+        <div className="card" style={{ padding: 14, borderLeft: '4px solid #466B5F' }}>
           <div style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 700, textTransform: 'uppercase' }}>Total Workforce</div>
-          <div style={{ fontSize: 22, fontWeight: 900, color: '#005B45', marginTop: 2 }}>
+          <div style={{ fontSize: 22, fontWeight: 900, color: '#466B5F', marginTop: 2 }}>
             {totalEmployeesCount} <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-secondary)' }}>staff</span>
           </div>
           <div style={{ fontSize: 11, color: '#059669', marginTop: 2 }}>{checkedInAttendanceCount} checked in today</div>
@@ -449,8 +449,8 @@ export default function LiveTrackingPage() {
       </div>
 
       {/* Shared Interactive Map Section */}
-      <div className="card" style={{ padding: 0, overflow: 'hidden', marginBottom: 20, boxShadow: '0 4px 20px rgba(0, 91, 69, 0.08)' }}>
-        <div style={{ padding: '12px 18px', background: '#005B45', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+      <div className="card" style={{ padding: 0, overflow: 'hidden', marginBottom: 20, boxShadow: '0 4px 20px rgba(159, 178, 172, 0.08)' }}>
+        <div style={{ padding: '12px 18px', background: '#466B5F', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Layers size={18} color="#93C5FD" />
             <strong style={{ fontSize: 14 }}>Fleet Live Map & Route Trajectory</strong>
@@ -467,7 +467,7 @@ export default function LiveTrackingPage() {
               <button
                 type="button"
                 onClick={clearSelectedRoute}
-                style={{ background: '#fff', color: '#005B45', border: 'none', borderRadius: 4, padding: '2px 8px', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+                style={{ background: '#fff', color: '#466B5F', border: 'none', borderRadius: 4, padding: '2px 8px', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
               >
                 Reset Route
               </button>
@@ -480,7 +480,7 @@ export default function LiveTrackingPage() {
 
           {!leafletLoaded && (
             <div style={{ position: 'absolute', inset: 0, background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
-              <MapPin size={36} color="#005B45" />
+              <MapPin size={36} color="#466B5F" />
               <p style={{ marginTop: 8, fontSize: 13, color: '#64748b' }}>Interactive map loading or restricted. Live coordinates shown in employee cards below.</p>
             </div>
           )}
@@ -577,8 +577,8 @@ export default function LiveTrackingPage() {
 
       {/* Individual Employee Cards Section */}
       <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h2 style={{ fontSize: 17, fontWeight: 800, color: '#005B45', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Users size={20} color="#005B45" />
+        <h2 style={{ fontSize: 17, fontWeight: 800, color: '#466B5F', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Users size={20} color="#466B5F" />
           Individual Employee Field Telemetry ({filteredList.length} shown)
         </h2>
         <span style={{ fontSize: 12, color: '#64748b' }}>
@@ -637,8 +637,8 @@ export default function LiveTrackingPage() {
 
       {loading && trackingList.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '50px 20px', color: '#64748b' }}>
-          <RefreshCw size={36} className="animate-spin" style={{ margin: '0 auto 12px', color: '#005B45' }} />
-          <h3 style={{ margin: 0, fontSize: 16, color: '#005B45', fontWeight: 800 }}>Loading live fleet telemetry...</h3>
+          <RefreshCw size={36} className="animate-spin" style={{ margin: '0 auto 12px', color: '#466B5F' }} />
+          <h3 style={{ margin: 0, fontSize: 16, color: '#466B5F', fontWeight: 800 }}>Loading live fleet telemetry...</h3>
           <p style={{ margin: '4px 0 0', fontSize: 13, color: '#64748b' }}>Fetching employees, attendance records, vehicle check-ins and GPS pins.</p>
         </div>
       ) : filteredList.length === 0 ? (
@@ -669,10 +669,10 @@ export default function LiveTrackingPage() {
                   padding: 16,
                   borderRadius: 14,
                   cursor: 'pointer',
-                  border: isSelectedMap ? '2px solid #005B45' : '1px solid #e2e8f0',
-                  boxShadow: isSelectedMap ? '0 10px 25px rgba(0, 91, 69, 0.15)' : '0 2px 8px rgba(0,0,0,0.04)',
+                  border: isSelectedMap ? '2px solid #466B5F' : '1px solid #e2e8f0',
+                  boxShadow: isSelectedMap ? '0 10px 25px rgba(159, 178, 172, 0.15)' : '0 2px 8px rgba(0,0,0,0.04)',
                   transition: 'all 0.2s ease',
-                  background: isSelectedMap ? '#E0E0E0' : '#ffffff',
+                  background: isSelectedMap ? '#DDD9CD' : '#ffffff',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between'
@@ -683,7 +683,7 @@ export default function LiveTrackingPage() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 10 }}>
                     <div style={{ minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span style={{ fontSize: 15, fontWeight: 800, color: '#005B45', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <span style={{ fontSize: 15, fontWeight: 800, color: '#466B5F', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {emp.employee_name}
                         </span>
                         <span style={{ background: '#f1f5f9', color: '#475569', padding: '1px 6px', borderRadius: 8, fontSize: 10, fontWeight: 700 }}>
@@ -735,8 +735,8 @@ export default function LiveTrackingPage() {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                      <span style={{ color: '#005B45', display: 'flex', alignItems: 'center', gap: 5, fontWeight: 700, fontSize: 12 }}>
-                        <Navigation size={13} color="#005B45" /> GPS Telemetry
+                      <span style={{ color: '#466B5F', display: 'flex', alignItems: 'center', gap: 5, fontWeight: 700, fontSize: 12 }}>
+                        <Navigation size={13} color="#466B5F" /> GPS Telemetry
                       </span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         {emp.location_source === 'checkin' && (
@@ -754,7 +754,7 @@ export default function LiveTrackingPage() {
                           <span style={{ color: '#64748b', fontSize: 10, fontWeight: 700, display: 'block', textTransform: 'uppercase' }}>
                             Last Known Location:
                           </span>
-                          <div style={{ color: '#005B45', fontWeight: 800, fontSize: 12, lineHeight: 1.35, marginTop: 2 }}>
+                          <div style={{ color: '#466B5F', fontWeight: 800, fontSize: 12, lineHeight: 1.35, marginTop: 2 }}>
                             📍 {emp.location_address || addressMap[getCoordKey(emp.latitude, emp.longitude)] || getCachedAddress(emp.latitude, emp.longitude)?.formatted || 'Resolving address...'}
                           </div>
                         </div>
@@ -762,7 +762,7 @@ export default function LiveTrackingPage() {
                         {/* Last GPS Update (PKT date and time) */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
                           <span style={{ color: '#64748b', fontSize: 10, fontWeight: 600 }}>Last GPS Update:</span>
-                          <span style={{ color: '#005B45', fontWeight: 700, fontSize: 11 }}>
+                          <span style={{ color: '#466B5F', fontWeight: 700, fontSize: 11 }}>
                             {emp.last_location_at ? formatPKTDateTime(emp.last_location_at) : 'N/A'}
                           </span>
                         </div>
@@ -787,7 +787,7 @@ export default function LiveTrackingPage() {
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             style={{
-                              color: '#005B45',
+                              color: '#466B5F',
                               fontWeight: 800,
                               fontSize: 11,
                               textDecoration: 'underline',
@@ -828,9 +828,9 @@ export default function LiveTrackingPage() {
                   <div style={{ background: '#F8FAFC', padding: '6px 8px', borderRadius: 8, border: '1px solid #E2E8F0', marginBottom: 10, fontSize: 11 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span style={{ color: '#64748b', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 600 }}>
-                        <Car size={12} color="#005B45" /> Assigned Vehicle
+                        <Car size={12} color="#466B5F" /> Assigned Vehicle
                       </span>
-                      <strong style={{ color: '#005B45' }}>
+                      <strong style={{ color: '#466B5F' }}>
                         {emp.number_plate || 'None'}
                       </strong>
                     </div>
@@ -855,7 +855,7 @@ export default function LiveTrackingPage() {
                       <span style={{ fontWeight: 700, color: emp.checkin_id && !emp.vehicle_checkout_time ? '#92400E' : '#334155' }}>
                         {emp.checkin_id && !emp.vehicle_checkout_time ? '⚠️ Missing Checkout / Open Session' : '📍 Field Tracking Session'}
                       </span>
-                      <span style={{ fontWeight: 700, color: '#005B45' }}>
+                      <span style={{ fontWeight: 700, color: '#466B5F' }}>
                         {emp.total_distance_km ? `${emp.total_distance_km} KM` : '0.0 KM'}
                       </span>
                     </div>
@@ -917,7 +917,7 @@ export default function LiveTrackingPage() {
                       justifyContent: 'center',
                       gap: 4,
                       fontSize: 11,
-                      background: '#005B45',
+                      background: '#466B5F',
                       color: '#ffffff'
                     }}
                   >
@@ -934,7 +934,7 @@ export default function LiveTrackingPage() {
       {closeSessionModal && (
         <div style={{
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0, 91, 69, 0.75)', backdropFilter: 'blur(6px)',
+          background: 'rgba(159, 178, 172, 0.75)', backdropFilter: 'blur(6px)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           zIndex: 10000, padding: 16
         }}>
@@ -943,7 +943,7 @@ export default function LiveTrackingPage() {
             overflow: 'hidden', boxShadow: '0 25px 50px rgba(0,0,0,0.3)', border: '1px solid #e2e8f0'
           }}>
             <div style={{
-              padding: '16px 20px', background: 'linear-gradient(135deg, #005B45 0%, #03110D 100%)',
+              padding: '16px 20px', background: 'linear-gradient(135deg, #466B5F 0%, #34393B 100%)',
               color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
             }}>
               <div>
@@ -1006,7 +1006,7 @@ export default function LiveTrackingPage() {
                 <button
                   type="submit"
                   className="btn btn-primary"
-                  style={{ flex: 2, background: '#005B45', padding: 8 }}
+                  style={{ flex: 2, background: '#466B5F', padding: 8 }}
                   disabled={closingSession}
                 >
                   {closingSession ? 'Closing...' : 'Confirm Closure'}

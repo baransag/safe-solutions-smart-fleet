@@ -157,7 +157,7 @@ export default function ApprovalCenterPage() {
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ padding: 10, background: 'linear-gradient(135deg, #005B45 0%, #1F3A5F 100%)', borderRadius: 12, color: '#fff' }}>
+            <div style={{ padding: 10, background: 'linear-gradient(135deg, #466B5F 0%, #34393B 100%)', borderRadius: 12, color: '#fff' }}>
               <ShieldCheck size={24} />
             </div>
             <div>
@@ -183,7 +183,7 @@ export default function ApprovalCenterPage() {
           onClick={() => setActiveTab('all')}
           style={{
             padding: '8px 16px', borderRadius: 20, border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer',
-            background: activeTab === 'all' ? '#005B45' : '#f0f4f8', color: activeTab === 'all' ? '#fff' : '#666'
+            background: activeTab === 'all' ? '#466B5F' : '#f0f4f8', color: activeTab === 'all' ? '#fff' : '#666'
           }}
         >
           All Items ({totalPending})
@@ -192,7 +192,7 @@ export default function ApprovalCenterPage() {
           onClick={() => setActiveTab('site')}
           style={{
             padding: '8px 16px', borderRadius: 20, border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer',
-            background: activeTab === 'site' ? '#1F3A5F' : '#f0f4f8', color: activeTab === 'site' ? '#fff' : '#666'
+            background: activeTab === 'site' ? '#34393B' : '#f0f4f8', color: activeTab === 'site' ? '#fff' : '#666'
           }}
         >
           🏗️ Site Attendance ({pendingRequests.filter(r => r.attendance_type === 'site').length})
@@ -239,11 +239,11 @@ export default function ApprovalCenterPage() {
                     <img
                       src={getEmployeeAvatar(req.emp_code)}
                       alt={req.employee_name}
-                      style={{ width: 46, height: 46, borderRadius: '50%', objectFit: 'cover', border: '2px solid #005B45' }}
+                      style={{ width: 46, height: 46, borderRadius: '50%', objectFit: 'cover', border: '2px solid #466B5F' }}
                       onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
                     />
                     <div>
-                      <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#005B45' }}>{req.employee_name}</h4>
+                      <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#466B5F' }}>{req.employee_name}</h4>
                       <p style={{ margin: '2px 0 0', fontSize: 11, color: '#666' }}>{req.designation || 'Employee'} • Code: {req.emp_code}</p>
                     </div>
                   </div>
@@ -257,13 +257,13 @@ export default function ApprovalCenterPage() {
                 <div style={{ background: '#f8fafc', padding: 12, borderRadius: 10, fontSize: 12, marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: '#64748b' }}>Attendance Type</span>
-                    <strong style={{ color: req.attendance_type === 'site' ? '#1F3A5F' : '#005B45', textTransform: 'capitalize' }}>
+                    <strong style={{ color: req.attendance_type === 'site' ? '#34393B' : '#466B5F', textTransform: 'capitalize' }}>
                       {req.attendance_type === 'site' ? '🏗️ Site Attendance' : '🏢 Office Attendance'}
                     </strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: '#64748b' }}>Office / Location</span>
-                    <strong style={{ color: '#005B45' }}>{req.location_name || 'Head Office'}</strong>
+                    <strong style={{ color: '#466B5F' }}>{req.location_name || 'Head Office'}</strong>
                   </div>
                   {req.project_name && (
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -352,7 +352,7 @@ export default function ApprovalCenterPage() {
                     <Fuel size={24} />
                   </div>
                   <div>
-                    <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#005B45' }}>{fuel.employee_name || 'Rider / Employee'}</h4>
+                    <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#466B5F' }}>{fuel.employee_name || 'Rider / Employee'}</h4>
                     <p style={{ margin: '2px 0 0', fontSize: 11, color: '#666' }}>{fuel.vehicle_name} • {fuel.number_plate}</p>
                   </div>
                 </div>
@@ -366,7 +366,7 @@ export default function ApprovalCenterPage() {
               <div style={{ background: '#f8fafc', padding: 12, borderRadius: 10, fontSize: 12, marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: '#64748b' }}>Station Name</span>
-                  <strong style={{ color: '#005B45' }}>{fuel.pump_name || 'Filling Station'}</strong>
+                  <strong style={{ color: '#466B5F' }}>{fuel.pump_name || 'Filling Station'}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: '#64748b' }}>Volume / Litres</span>
@@ -456,7 +456,7 @@ export default function ApprovalCenterPage() {
                       <Calendar size={22} />
                     </div>
                     <div>
-                      <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#005B45' }}>{leave.employee_name}</h4>
+                      <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#466B5F' }}>{leave.employee_name}</h4>
                       <p style={{ margin: '2px 0 0', fontSize: 11, color: '#666' }}>{leave.designation || 'Staff'} • ID: {leave.emp_code}</p>
                     </div>
                   </div>
@@ -469,11 +469,11 @@ export default function ApprovalCenterPage() {
                 <div style={{ background: '#f8fafc', padding: 12, borderRadius: 10, fontSize: 12, marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: '#64748b' }}>Leave Reason</span>
-                    <strong style={{ color: '#1F3A5F', textTransform: 'capitalize' }}>{leave.leave_reason} Reason</strong>
+                    <strong style={{ color: '#34393B', textTransform: 'capitalize' }}>{leave.leave_reason} Reason</strong>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: '#64748b' }}>Target Date</span>
-                    <strong style={{ color: '#005B45' }}>
+                    <strong style={{ color: '#466B5F' }}>
                       {leave.start_date === leave.end_date ? leave.start_date : `${leave.start_date} to ${leave.end_date}`}
                     </strong>
                   </div>
@@ -528,7 +528,7 @@ export default function ApprovalCenterPage() {
         {totalPending === 0 && (
           <div style={{ gridColumn: '1 / -1', padding: 48, background: '#fff', borderRadius: 20, border: '1px solid #e2e8f0', textAlign: 'center', color: '#64748b' }}>
             <CheckCircle2 size={40} color="#059669" style={{ marginBottom: 12 }} />
-            <h4 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#005B45' }}>No Pending Approvals</h4>
+            <h4 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#466B5F' }}>No Pending Approvals</h4>
             <p style={{ margin: '6px 0 0', fontSize: 13, color: '#64748B' }}>All employee attendance check-ins and fuel claims have been actioned.</p>
           </div>
         )}
@@ -539,7 +539,7 @@ export default function ApprovalCenterPage() {
         <div className="modal-backdrop" onClick={() => setPreviewImage(null)}>
           <div className="modal animate-scale-in" style={{ maxWidth: 640, padding: 20, textAlign: 'center' }} onClick={e => e.stopPropagation()}>
             <img src={previewImage.startsWith('/') ? previewImage : `/${previewImage}`} alt="Full Preview" style={{ width: '100%', maxHeight: '75vh', objectFit: 'contain', borderRadius: 12 }} />
-            <button className="btn btn-primary" onClick={() => setPreviewImage(null)} style={{ marginTop: 16, background: '#005B45' }}>
+            <button className="btn btn-primary" onClick={() => setPreviewImage(null)} style={{ marginTop: 16, background: '#466B5F' }}>
               Close Preview
             </button>
           </div>
@@ -550,7 +550,7 @@ export default function ApprovalCenterPage() {
       {correctionModal && (
         <div className="modal-backdrop" onClick={() => setCorrectionModal(null)}>
           <div className="modal animate-scale-in" style={{ maxWidth: 460 }} onClick={e => e.stopPropagation()}>
-            <h3 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 800, color: '#005B45' }}>Request Correction</h3>
+            <h3 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 800, color: '#466B5F' }}>Request Correction</h3>
             <p style={{ margin: '0 0 16px', fontSize: 13, color: '#64748B' }}>
               Specify the correction details for <strong>{correctionModal.name}</strong>:
             </p>
@@ -567,7 +567,7 @@ export default function ApprovalCenterPage() {
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
               <button type="button" className="btn btn-ghost" onClick={() => setCorrectionModal(null)}>Cancel</button>
-              <button type="button" className="btn btn-primary" onClick={submitCorrectionRequest} style={{ background: '#005B45', fontWeight: 700 }}>
+              <button type="button" className="btn btn-primary" onClick={submitCorrectionRequest} style={{ background: '#466B5F', fontWeight: 700 }}>
                 Send Correction Request
               </button>
             </div>

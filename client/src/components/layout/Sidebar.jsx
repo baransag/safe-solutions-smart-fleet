@@ -62,7 +62,7 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
             {!collapsed && (
               <div>
                 <div style={{ lineHeight: 1.1, fontWeight: 900, letterSpacing: '0.03em', fontSize: 13 }}>SAFE SOLUTIONS FleetOps</div>
-                <div style={{ fontSize: 8.5, color: '#A38560', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: 2 }}>Enterprise Operations</div>
+                <div style={{ fontSize: 8.5, color: '#9FB2AC', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: 2 }}>Enterprise Operations</div>
               </div>
             )}
           </NavLink>
@@ -73,9 +73,9 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
             aria-label={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
             title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
             style={{
-              background: 'rgba(120, 216, 208, 0.16)',
-              border: '1px solid rgba(120, 216, 208, 0.35)',
-              color: '#78D8D0',
+              background: 'rgba(159, 178, 172, 0.16)',
+              border: '1px solid rgba(159, 178, 172, 0.35)',
+              color: '#ECD9C9',
               width: 30,
               height: 30,
               borderRadius: 8,
@@ -150,11 +150,11 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
                 <div className="sidebar-user-info">
                   <span className="sidebar-user-name">{user?.name || 'User'}</span>
                   <span className="sidebar-user-role" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#78D8D0' }}></div>
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#9FB2AC' }}></div>
                     Online
                   </span>
                 </div>
-                <LogOut size={16} color="rgba(245, 218, 191, 0.75)" style={{ marginLeft: 'auto' }} />
+                <LogOut size={16} color="rgba(236, 217, 201, 0.75)" style={{ marginLeft: 'auto' }} />
               </>
             )}
           </div>

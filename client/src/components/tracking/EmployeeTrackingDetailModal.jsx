@@ -224,17 +224,17 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
         <title>SAFE SOLUTIONS FleetOps - Activity Report (${employee.name})</title>
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 30px; color: #1e293b; }
-          .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #005B45; padding-bottom: 15px; margin-bottom: 20px; }
-          .title { font-size: 20px; font-weight: 800; color: #005B45; margin: 0; }
+          .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #466B5F; padding-bottom: 15px; margin-bottom: 20px; }
+          .title { font-size: 20px; font-weight: 800; color: #466B5F; margin: 0; }
           .subtitle { font-size: 12px; color: #64748b; margin-top: 4px; }
           .emp-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: 12px; }
-          .emp-box strong { color: #005B45; }
+          .emp-box strong { color: #466B5F; }
           .summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 20px; }
           .summary-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; text-align: center; }
-          .summary-card .val { font-size: 18px; font-weight: 800; color: #005B45; }
+          .summary-card .val { font-size: 18px; font-weight: 800; color: #466B5F; }
           .summary-card .lbl { font-size: 10px; text-transform: uppercase; color: #64748b; font-weight: 600; margin-top: 2px; }
           table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
-          th { background: #005B45; color: #ffffff; text-align: left; padding: 8px; font-weight: 700; border: 1px solid #005B45; }
+          th { background: #466B5F; color: #ffffff; text-align: left; padding: 8px; font-weight: 700; border: 1px solid #466B5F; }
           td { padding: 7px 8px; border: 1px solid #e2e8f0; }
           tr:nth-child(even) { background: #f8fafc; }
           .badge { padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 9px; display: inline-block; }
@@ -351,7 +351,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0, 91, 69, 0.75)',
+        background: 'rgba(159, 178, 172, 0.75)',
         backdropFilter: 'blur(6px)',
         zIndex: 10000,
         display: 'flex',
@@ -381,7 +381,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
         <div
           style={{
             padding: '16px 24px',
-            background: 'linear-gradient(135deg, #005B45 0%, #03110D 100%)',
+            background: 'linear-gradient(135deg, #466B5F 0%, #34393B 100%)',
             color: '#fff',
             display: 'flex',
             justifyContent: 'space-between',
@@ -484,10 +484,10 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
               padding: '12px 16px',
               border: 'none',
               background: 'none',
-              borderBottom: activeTab === 'reports' ? '3px solid #005B45' : 'none',
+              borderBottom: activeTab === 'reports' ? '3px solid #466B5F' : 'none',
               fontWeight: 700,
               fontSize: 13,
-              color: activeTab === 'reports' ? '#005B45' : '#64748b',
+              color: activeTab === 'reports' ? '#466B5F' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -504,10 +504,10 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
               padding: '12px 16px',
               border: 'none',
               background: 'none',
-              borderBottom: activeTab === 'route' ? '3px solid #005B45' : 'none',
+              borderBottom: activeTab === 'route' ? '3px solid #466B5F' : 'none',
               fontWeight: 700,
               fontSize: 13,
-              color: activeTab === 'route' ? '#005B45' : '#64748b',
+              color: activeTab === 'route' ? '#466B5F' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -524,10 +524,10 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
               padding: '12px 16px',
               border: 'none',
               background: 'none',
-              borderBottom: activeTab === 'today' ? '3px solid #005B45' : 'none',
+              borderBottom: activeTab === 'today' ? '3px solid #466B5F' : 'none',
               fontWeight: 700,
               fontSize: 13,
-              color: activeTab === 'today' ? '#005B45' : '#64748b',
+              color: activeTab === 'today' ? '#466B5F' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -655,7 +655,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                       className="btn btn-primary btn-sm"
                       onClick={handlePrintPDF}
                       disabled={!reportData?.records?.length}
-                      style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, background: '#005B45' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, background: '#466B5F' }}
                       title="Print or Save as PDF"
                     >
                       <Printer size={14} /> Print / PDF
@@ -669,21 +669,21 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10, marginBottom: 16 }}>
                   <div style={{ background: '#f8fafc', padding: 12, borderRadius: 10, border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Days Recorded</div>
-                    <div style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginTop: 2 }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: '#466B5F', marginTop: 2 }}>
                       {reportData.summary.totalDays}
                     </div>
                   </div>
 
                   <div style={{ background: '#f8fafc', padding: 12, borderRadius: 10, border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Total Working Hours</div>
-                    <div style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginTop: 2 }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: '#466B5F', marginTop: 2 }}>
                       {reportData.summary.totalWorkHours} hrs
                     </div>
                   </div>
 
                   <div style={{ background: '#f8fafc', padding: 12, borderRadius: 10, border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: 11, color: '#64748b', fontWeight: 600 }}>Vehicle Distance</div>
-                    <div style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginTop: 2 }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: '#466B5F', marginTop: 2 }}>
                       {reportData.summary.totalVehicleKm} KM
                     </div>
                   </div>
@@ -697,7 +697,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
 
                   <div style={{ background: reportData.summary.missingCheckoutsCount > 0 ? '#FEF2F2' : '#f8fafc', padding: 12, borderRadius: 10, border: `1px solid ${reportData.summary.missingCheckoutsCount > 0 ? '#FECACA' : '#e2e8f0'}` }}>
                     <div style={{ fontSize: 11, color: reportData.summary.missingCheckoutsCount > 0 ? '#DC2626' : '#64748b', fontWeight: 600 }}>Missing Checkouts</div>
-                    <div style={{ fontSize: 20, fontWeight: 800, color: reportData.summary.missingCheckoutsCount > 0 ? '#DC2626' : '#005B45', marginTop: 2 }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: reportData.summary.missingCheckoutsCount > 0 ? '#DC2626' : '#466B5F', marginTop: 2 }}>
                       {reportData.summary.missingCheckoutsCount}
                     </div>
                   </div>
@@ -735,7 +735,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                       {reportData?.records?.map(r => (
                         <tr key={r.date}>
                           <td>
-                            <strong style={{ color: '#005B45' }}>{r.date}</strong>
+                            <strong style={{ color: '#466B5F' }}>{r.date}</strong>
                           </td>
                           <td>
                             {r.check_in_time ? (
@@ -761,7 +761,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                           </td>
                           <td>
                             {r.work_duration_hours !== null ? (
-                              <strong style={{ color: '#005B45' }}>{r.work_duration_formatted}</strong>
+                              <strong style={{ color: '#466B5F' }}>{r.work_duration_formatted}</strong>
                             ) : (
                               <span style={{ color: '#94a3b8' }}>{r.work_duration_formatted}</span>
                             )}
@@ -892,7 +892,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                             <td>{idx + 1}</td>
                             <td><strong>{formatPKTTime(p.recorded_at)}</strong></td>
                             <td style={{ maxWidth: 220 }}>
-                              <div style={{ fontWeight: 700, color: '#005B45', lineHeight: 1.35 }}>
+                              <div style={{ fontWeight: 700, color: '#466B5F', lineHeight: 1.35 }}>
                                 📍 {addr}
                               </div>
                             </td>
@@ -911,7 +911,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                                 href={`https://www.google.com/maps?q=${p.latitude},${p.longitude}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                style={{ color: '#005B45', fontWeight: 700, textDecoration: 'underline' }}
+                                style={{ color: '#466B5F', fontWeight: 700, textDecoration: 'underline' }}
                               >
                                 Pinpoint
                               </a>
@@ -931,7 +931,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
               {/* GPS Live Status Box */}
               <div style={{ background: '#f8fafc', borderRadius: 14, padding: 16, border: '1px solid #e2e8f0' }}>
-                <h4 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 800, color: '#005B45', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <h4 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 800, color: '#466B5F', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Navigation size={16} /> Latest GPS Signal
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
@@ -940,7 +940,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                     <span style={{ color: '#64748b', fontSize: 10, fontWeight: 700, display: 'block', textTransform: 'uppercase' }}>
                       Last Known Location:
                     </span>
-                    <strong style={{ color: '#005B45', fontSize: 12, lineHeight: 1.35, display: 'block', marginTop: 2 }}>
+                    <strong style={{ color: '#466B5F', fontSize: 12, lineHeight: 1.35, display: 'block', marginTop: 2 }}>
                       📍 {employee.latitude && employee.longitude
                         ? (employee.location_address || routeAddressMap[getCoordKey(employee.latitude, employee.longitude)] || getCachedAddress(employee.latitude, employee.longitude)?.formatted || 'Resolving address...')
                         : 'No GPS Signal'}
@@ -950,7 +950,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
                   {/* Last GPS Update (PKT date and time) */}
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                     <span style={{ color: '#64748b' }}>Last GPS Update:</span>
-                    <strong style={{ color: '#005B45' }}>
+                    <strong style={{ color: '#466B5F' }}>
                       {employee.last_location_at
                         ? `${formatPKTDateTime(employee.last_location_at)} (${Math.round(employee.minutes_since_last_ping || 0)}m ago)`
                         : 'N/A'}
@@ -987,7 +987,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
 
               {/* Attendance Card */}
               <div style={{ background: '#f8fafc', borderRadius: 14, padding: 16, border: '1px solid #e2e8f0' }}>
-                <h4 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 800, color: '#005B45', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <h4 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 800, color: '#466B5F', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Clock size={16} /> Attendance Status
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
@@ -1018,7 +1018,7 @@ export default function EmployeeTrackingDetailModal({ employee, isOpen, onClose 
 
               {/* Vehicle Check-In Card */}
               <div style={{ background: '#f8fafc', borderRadius: 14, padding: 16, border: '1px solid #e2e8f0' }}>
-                <h4 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 800, color: '#005B45', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <h4 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 800, color: '#466B5F', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Car size={16} /> Vehicle Assignment
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
