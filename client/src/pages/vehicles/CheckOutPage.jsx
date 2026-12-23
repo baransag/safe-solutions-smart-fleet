@@ -254,7 +254,7 @@ export default function CheckOutPage() {
           </div>
 
           <div style={{ marginTop: 24, display: 'flex', gap: 12, justifyContent: 'center' }}>
-            <a href="/dashboard" className="btn btn-primary" style={{ background: '#0F2B5B' }}>Go to Dashboard</a>
+            <a href="/dashboard" className="btn btn-primary" style={{ background: '#0F4C5C' }}>Go to Dashboard</a>
             <a href="/attendance" className="btn btn-secondary">View Attendance</a>
           </div>
         </div>
@@ -271,7 +271,7 @@ export default function CheckOutPage() {
           <h2>No Active Vehicle Check-in</h2>
           <p>You haven't completed morning vehicle check-in today. Please complete Check-In first.</p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 'var(--space-4)' }}>
-            <a href="/check-in" className="btn btn-primary" style={{ background: '#0F2B5B' }}>Go to Vehicle Check-In</a>
+            <a href="/check-in" className="btn btn-primary" style={{ background: '#0F4C5C' }}>Go to Vehicle Check-In</a>
             <a href="/dashboard" className="btn btn-secondary">Dashboard</a>
           </div>
         </div>
@@ -332,14 +332,14 @@ export default function CheckOutPage() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: '#64748b' }}>Plate:</span>
-                <strong style={{ color: '#D42D56' }}>{scannedVehicle?.numberPlate || assignment?.number_plate}</strong>
+                <strong style={{ color: '#6C151E' }}>{scannedVehicle?.numberPlate || assignment?.number_plate}</strong>
               </div>
             </div>
             <button
               className="btn btn-primary btn-lg"
               onClick={captureVerification}
               disabled={loading}
-              style={{ width: '100%', marginTop: 'var(--space-2)', background: '#0F2B5B' }}
+              style={{ width: '100%', marginTop: 'var(--space-2)', background: '#0F4C5C' }}
             >
               {loading ? <><Loader2 size={18} className="animate-spin" /> Verifying Device Link...</> : <><ShieldCheck size={18} /> Confirm Device & Location</>}
             </button>
@@ -369,11 +369,11 @@ export default function CheckOutPage() {
             )}
 
             <div className="form-group" style={{ marginTop: 'var(--space-4)' }}>
-              <div style={{ background: 'rgba(15, 43, 91, 0.06)', border: '1px solid rgba(15, 43, 91, 0.2)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)', marginBottom: 'var(--space-3)', textAlign: 'center' }}>
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, color: '#0F2B5B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ background: 'rgba(15, 76, 92, 0.06)', border: '1px solid rgba(15, 76, 92, 0.2)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)', marginBottom: 'var(--space-3)', textAlign: 'center' }}>
+                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, color: '#0F4C5C', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   🤖 AI OCR Closing Meter Reading
                 </span>
-                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0F2B5B', margin: '4px 0' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0F4C5C', margin: '4px 0' }}>
                   {meterReading} KM
                 </div>
                 <span style={{ fontSize: 'var(--text-xs)', color: '#10B981', fontWeight: 600 }}>
@@ -389,7 +389,7 @@ export default function CheckOutPage() {
                 placeholder="Confirm closing odometer reading"
                 value={meterReading}
                 onChange={(e) => setMeterReading(e.target.value)}
-                style={{ fontSize: 'var(--text-xl)', fontWeight: 700, textAlign: 'center', borderColor: '#0F2B5B' }}
+                style={{ fontSize: 'var(--text-xl)', fontWeight: 700, textAlign: 'center', borderColor: '#0F4C5C' }}
               />
             </div>
 
@@ -437,7 +437,7 @@ export default function CheckOutPage() {
               className="btn btn-primary btn-lg"
               onClick={handleSubmit}
               disabled={loading || !meterReading}
-              style={{ width: '100%', marginTop: 'var(--space-6)', background: '#0F2B5B' }}
+              style={{ width: '100%', marginTop: 'var(--space-6)', background: '#0F4C5C' }}
             >
               {loading ? 'Submitting Check-out...' : 'Submit Vehicle Check-out'}
             </button>
@@ -546,7 +546,7 @@ function QRScanner({ onScan, assignment, verifying }) {
       />
 
       {verifying && (
-        <div style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)', fontWeight: 600, color: '#0F2B5B' }}>
+        <div style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)', fontWeight: 600, color: '#0F4C5C' }}>
           Verifying vehicle QR code with server...
         </div>
       )}
@@ -723,7 +723,7 @@ function CameraCapture({ onCapture, defaultFacing = 'environment' }) {
       </div>
       {active && (
         <div style={{ display: 'flex', gap: 'var(--space-2)', maxWidth: 400, margin: 'var(--space-4) auto 0' }}>
-          <button className="btn btn-primary btn-lg" onClick={capture} style={{ flex: 1, background: '#0F2B5B' }}>
+          <button className="btn btn-primary btn-lg" onClick={capture} style={{ flex: 1, background: '#0F4C5C' }}>
             <Camera size={18} /> Capture Photo
           </button>
           <button type="button" className="btn btn-outline btn-lg" onClick={toggleCamera} style={{ width: 50, padding: 0 }} title="Flip Camera">

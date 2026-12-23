@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 50%, #151525 0%, #0A0A10 100%);
+  background: radial-gradient(circle at 20% 20%, #0F4C5C 0%, #0F3D3A 55%, #092725 100%);
   position: relative;
   overflow: hidden;
   padding: var(--space-4);
@@ -31,7 +31,7 @@
 .shape-1 {
   width: 450px;
   height: 450px;
-  background: var(--color-accent);
+  background: #78D8D0;
   top: -100px;
   right: -50px;
   animation: orbit 15s linear infinite;
@@ -40,7 +40,7 @@
 .shape-2 {
   width: 350px;
   height: 350px;
-  background: #0284c7;
+  background: #7CC9C3;
   bottom: -50px;
   left: -50px;
   animation: orbit 20s linear infinite reverse;
@@ -49,7 +49,7 @@
 .shape-3 {
   width: 250px;
   height: 250px;
-  background: var(--color-gold);
+  background: #F5DABF;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -75,21 +75,21 @@
 }
 
 .login-card {
-  padding: 48px 36px !important;
-  background: rgba(11, 11, 18, 0.78) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 32px !important;
-  backdrop-filter: blur(40px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(190%) !important;
-  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.75), 
-              inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease !important;
+  padding: 44px 36px !important;
+  background: rgba(15, 61, 58, 0.84) !important;
+  border: 1px solid rgba(124, 201, 195, 0.28) !important;
+  border-radius: 28px !important;
+  backdrop-filter: blur(32px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(160%) !important;
+  box-shadow: 0 32px 70px rgba(9, 39, 37, 0.55),
+              inset 0 1px 0 rgba(120, 216, 208, 0.22) !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
 }
 
 .login-card:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 44px 90px rgba(0, 0, 0, 0.85), 
-              inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 40px 80px rgba(9, 39, 37, 0.65),
+              inset 0 1px 0 rgba(120, 216, 208, 0.32) !important;
 }
 
 .login-header {
@@ -162,9 +162,9 @@
 }
 
 .login-form .form-input:focus {
-  background: rgba(0, 0, 0, 0.5) !important;
-  border-color: #D42D56 !important;
-  box-shadow: 0 0 0 3px rgba(197, 3, 55, 0.2) !important;
+  background: rgba(15, 76, 92, 0.45) !important;
+  border-color: #78D8D0 !important;
+  box-shadow: 0 0 0 3px rgba(120, 216, 208, 0.25) !important;
 }
 
 .login-footer {

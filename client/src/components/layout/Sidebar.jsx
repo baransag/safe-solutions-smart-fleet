@@ -4,12 +4,12 @@ import {
   LayoutDashboard, Car, Users, ClipboardCheck, Fuel, QrCode,
   BarChart3, AlertTriangle, Bell, Settings, LogOut, Wrench,
   Route, CalendarCheck, FileText, Shield, ShieldCheck, Megaphone, X,
-  Navigation, MapPin
+  Navigation, MapPin, PanelLeftClose, PanelLeftOpen
 } from 'lucide-react';
 
 import { getEmployeeAvatar } from '../../utils/avatarHelper';
 
-export default function Sidebar({ isOpen, onClose }) {
+export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }) {
   const { user, logout, isAdmin, isController, isManager, isSuperAdmin } = useAuth();
   const location = useLocation();
 
@@ -51,19 +51,43 @@ export default function Sidebar({ isOpen, onClose }) {
   return (
     <>
       {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
-      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      <aside className={`sidebar ${isOpen ? 'open' : ''} ${collapsed ? 'collapsed' : ''}`}>
         <div className="sidebar-header" style={{ justifyContent: 'space-between' }}>
           <NavLink to="/" className="sidebar-logo" onClick={() => onClose?.()}>
             <img
               src="/assets/images/logo.jpeg"
               alt="SAFE SOLUTIONS Logo"
-              style={{ width: 36, height: 36, borderRadius: 10, objectFit: 'contain', background: '#FFFFFF', padding: 2, boxShadow: '0 4px 14px rgba(0,0,0,0.2)' }}
+              style={{ width: 36, height: 36, borderRadius: 10, objectFit: 'contain', background: '#FFFFFF', padding: 2, boxShadow: '0 4px 14px rgba(0,0,0,0.2)', flexShrink: 0 }}
             />
-            <div>
-               <div style={{ lineHeight: 1.1, fontWeight: 900, letterSpacing: '0.04em', fontSize: 13 }}>SAFE SOLUTIONS FleetOps</div>
-              <div style={{ fontSize: 8, color: 'var(--color-gold)', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: 2 }}>Enterprise Operations</div>
-            </div>
+            {!collapsed && (
+              <div>
+                <div style={{ lineHeight: 1.1, fontWeight: 900, letterSpacing: '0.03em', fontSize: 13 }}>SAFE SOLUTIONS FleetOps</div>
+                <div style={{ fontSize: 8.5, color: '#78D8D0', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: 2 }}>2027 Enterprise</div>
+              </div>
+            )}
           </NavLink>
+
+          <button
+            className="hide-on-mobile"
+            onClick={onToggleCollapse}
+            aria-label={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            style={{
+              background: 'rgba(124, 201, 195, 0.14)',
+              border: '1px solid rgba(124, 201, 195, 0.25)',
+              color: '#78D8D0',
+              width: 30,
+              height: 30,
+              borderRadius: 8,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              flexShrink: 0
+            }}
+          >
+            {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+          </button>
 
           <button
             className="show-on-mobile"
@@ -109,8 +133,8 @@ export default function Sidebar({ isOpen, onClose }) {
                 onClick={() => onClose?.()}
               >
                 <Icon className="link-icon" size={18} />
-                <span>{item.label}</span>
-                {item.badge && <span className="link-badge">{item.badge}</span>}
+                {!collapsed && <span>{item.label}</span>}
+                {!collapsed && item.badge && <span className="link-badge">{item.badge}</span>}
               </NavLink>
             );
           })}
@@ -121,14 +145,18 @@ export default function Sidebar({ isOpen, onClose }) {
             <div className="sidebar-user-avatar">
               <img src={getEmployeeAvatar(user?.employee_id)} alt="User" />
             </div>
-            <div className="sidebar-user-info">
-              <span className="sidebar-user-name">{user?.name || 'User'}</span>
-              <span className="sidebar-user-role" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981' }}></div>
-                Online
-              </span>
-            </div>
-            <LogOut size={16} color="rgba(255,255,255,0.4)" style={{ marginLeft: 'auto' }} />
+            {!collapsed && (
+              <>
+                <div className="sidebar-user-info">
+                  <span className="sidebar-user-name">{user?.name || 'User'}</span>
+                  <span className="sidebar-user-role" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#78D8D0' }}></div>
+                    Online
+                  </span>
+                </div>
+                <LogOut size={16} color="rgba(245, 218, 191, 0.7)" style={{ marginLeft: 'auto' }} />
+              </>
+            )}
           </div>
         </div>
       </aside>

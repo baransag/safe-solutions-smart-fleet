@@ -8,6 +8,7 @@ import AppUserGuideModal from '../common/AppUserGuideModal';
 
 export default function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
 
   useEffect(() => {
@@ -17,8 +18,13 @@ export default function AppShell() {
   }, []);
 
   return (
-    <div className="app-shell">
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+    <div className={`app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+      <Sidebar
+        isOpen={sidebarOpen}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed(prev => !prev)}
+        onClose={() => setSidebarOpen(false)}
+      />
 
       <div className="app-content">
         <Header onMenuClick={() => setSidebarOpen(true)} onOpenGuide={() => setGuideOpen(true)} />

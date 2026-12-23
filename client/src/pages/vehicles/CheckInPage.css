@@ -57,7 +57,7 @@
   justify-content: space-between;
   padding: var(--space-2) 0;
   font-size: var(--text-sm);
-  border-bottom: 1px solid rgba(59, 38, 33, 0.06);
+  border-bottom: 1px solid rgba(15, 76, 92, 0.10);
 }
 
 .summary-row:last-child {

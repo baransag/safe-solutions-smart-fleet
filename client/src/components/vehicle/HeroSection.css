@@ -4,15 +4,16 @@
   overflow: hidden;
   margin-bottom: var(--space-8);
   height: 350px;
-  background: linear-gradient(135deg, #0F2B5B 0%, #76092A 50%, #D42D56 100%);
+  background: linear-gradient(135deg, #0F4C5C 0%, #0F3D3A 62%, #6C151E 100%);
+  box-shadow: var(--shadow-lg);
 }
 
 .hero-bg-gradient {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 20% 80%, rgba(230, 118, 45, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, rgba(15, 110, 119, 0.2) 0%, transparent 50%);
+    radial-gradient(ellipse at 20% 80%, rgba(120, 216, 208, 0.18) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 20%, rgba(245, 218, 191, 0.16) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -36,12 +37,12 @@
   align-items: center;
   gap: var(--space-2);
   padding: 4px 14px;
-  background: rgba(230, 118, 45, 0.15);
-  border: 1px solid rgba(230, 118, 45, 0.2);
+  background: rgba(120, 216, 208, 0.16);
+  border: 1px solid rgba(124, 201, 195, 0.35);
   border-radius: var(--radius-full);
-  color: var(--color-orange-light);
+  color: #78D8D0;
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: var(--space-4);
   animation: fadeInUp 0.5s ease-out;
 }
@@ -57,7 +58,7 @@
 }
 
 .hero-heading-accent {
-  background: linear-gradient(135deg, var(--color-primary-orange), var(--color-orange-light));
+  background: linear-gradient(135deg, #78D8D0, #F5DABF);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

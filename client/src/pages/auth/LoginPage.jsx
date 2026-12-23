@@ -107,7 +107,7 @@ export default function LoginPage() {
   // Render Pre-login Intro Slideshow (Faisalabad HQ & FleetOps theme)
   if (introActive) {
     return (
-      <div className="pre-login-intro" style={{ background: '#050508', color: '#fff', overflow: 'hidden' }}>
+      <div className="pre-login-intro" style={{ background: '#0F3D3A', color: '#fff', overflow: 'hidden' }}>
         <div className="intro-slides">
           {INTRO_IMAGES.map((img, i) => (
             <div key={i} className={`intro-slide ${i === introSlide ? 'active' : ''}`}>
@@ -133,8 +133,8 @@ export default function LoginPage() {
             <span>•</span>
             <span>📍 Faisalabad HQ</span>
           </div>
-          <div className="intro-progress-bar" style={{ width: 220, height: 3, background: 'rgba(255,255,255,0.1)', borderRadius: 10, overflow: 'hidden', margin: '0 auto' }}>
-            <div className="intro-progress-fill" style={{ width: `${introProgress}%`, height: '100%', background: 'linear-gradient(90deg, #D42D56 0%, var(--color-gold) 100%)', boxShadow: '0 0 10px #D42D56' }} />
+          <div className="intro-progress-bar" style={{ width: 220, height: 3, background: 'rgba(229, 239, 235, 0.18)', borderRadius: 10, overflow: 'hidden', margin: '0 auto' }}>
+            <div className="intro-progress-fill" style={{ width: `${introProgress}%`, height: '100%', background: 'linear-gradient(90deg, #78D8D0 0%, #F5DABF 100%)', boxShadow: '0 0 10px rgba(120, 216, 208, 0.6)' }} />
           </div>
         </div>
       </div>
@@ -144,9 +144,9 @@ export default function LoginPage() {
   // Render Post-login Sequenced Loading Screen (5 seconds cinematic loader)
   if (loginSuccessLoading) {
     return (
-      <div className="post-login-loader" style={{ background: '#050508', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
-        <div className="post-loader-card animate-scale-in" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', backdropFilter: 'blur(30px)', width: '90%', maxWidth: 460, padding: 40, borderRadius: 24, textAlign: 'center', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
-          <div className="post-loader-spinner" style={{ borderColor: 'rgba(255,255,255,0.05)', borderTopColor: 'var(--color-gold)', width: 36, height: 36, margin: '0 auto 24px' }} />
+      <div className="post-login-loader" style={{ background: 'radial-gradient(circle at 20% 20%, #0F4C5C 0%, #0F3D3A 100%)', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
+        <div className="post-loader-card animate-scale-in" style={{ background: 'rgba(15, 61, 58, 0.72)', border: '1px solid rgba(124, 201, 195, 0.28)', backdropFilter: 'blur(30px)', width: '90%', maxWidth: 460, padding: 40, borderRadius: 24, textAlign: 'center', boxShadow: '0 24px 64px rgba(0,0,0,0.45)' }}>
+          <div className="post-loader-spinner" style={{ borderColor: 'rgba(229, 239, 235, 0.15)', borderTopColor: '#78D8D0', width: 36, height: 36, margin: '0 auto 24px' }} />
           
           <h1 style={{ fontSize: 24, fontWeight: 900, letterSpacing: '0.04em', margin: '0 0 8px', color: '#fff' }}>SAFE SOLUTIONS FleetOps</h1>
           <p style={{ fontSize: 12, color: 'var(--color-gold)', textTransform: 'uppercase', letterSpacing: '0.12em', margin: '0 0 24px', fontWeight: 700 }}>
@@ -167,10 +167,10 @@ export default function LoginPage() {
               const isCompleted = successStep > i;
               const isActive = successStep === i;
               return (
-                <div key={i} className={`post-loader-item ${isCompleted ? 'completed' : isActive ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: isCompleted ? 'rgba(255,255,255,0.7)' : isActive ? '#fff' : 'rgba(255,255,255,0.3)', transition: 'all 0.3s' }}>
-                  <div className="post-loader-dot" style={{ width: 8, height: 8, borderRadius: '50%', background: isCompleted ? '#10B981' : isActive ? 'var(--color-gold)' : 'rgba(255,255,255,0.1)', boxShadow: isActive ? '0 0 10px var(--color-gold)' : 'none' }} />
+                <div key={i} className={`post-loader-item ${isCompleted ? 'completed' : isActive ? 'active' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: isCompleted ? 'rgba(229,239,235,0.85)' : isActive ? '#fff' : 'rgba(229,239,235,0.4)', transition: 'all 0.3s' }}>
+                  <div className="post-loader-dot" style={{ width: 8, height: 8, borderRadius: '50%', background: isCompleted ? '#78D8D0' : isActive ? '#F5DABF' : 'rgba(255,255,255,0.12)', boxShadow: isActive ? '0 0 10px #F5DABF' : 'none' }} />
                   <span style={{ fontWeight: isActive ? 700 : 500 }}>{text}</span>
-                  {isCompleted && <Check size={14} style={{ color: '#10B981', marginLeft: 'auto' }} />}
+                  {isCompleted && <Check size={14} style={{ color: '#78D8D0', marginLeft: 'auto' }} />}
                 </div>
               );
             })}
@@ -183,9 +183,9 @@ export default function LoginPage() {
   return (
     <div className="login-page">
       <div className="login-bg-shapes">
-        <div className="login-shape shape-1" style={{ background: '#D42D56' }} />
-        <div className="login-shape shape-2" style={{ background: '#0F2B5B' }} />
-        <div className="login-shape shape-3" style={{ background: '#D97706' }} />
+        <div className="login-shape shape-1" style={{ background: '#78D8D0' }} />
+        <div className="login-shape shape-2" style={{ background: '#7CC9C3' }} />
+        <div className="login-shape shape-3" style={{ background: '#F5DABF' }} />
       </div>
 
       {/* Floating Animated Construction Theme Particles */}
@@ -263,7 +263,7 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  style={{ accentColor: '#D42D56' }}
+                  style={{ accentColor: '#78D8D0' }}
                 />
                 Remember Me
               </label>
@@ -280,7 +280,7 @@ export default function LoginPage() {
               type="submit"
               className="btn btn-primary btn-lg"
               disabled={loading}
-              style={{ width: '100%', marginTop: 8, background: '#D42D56', borderColor: '#D42D56', fontWeight: 800, height: 48, borderRadius: 10 }}
+              style={{ width: '100%', marginTop: 8, background: '#78D8D0', color: '#0F3D3A', borderColor: '#7CC9C3', fontWeight: 800, height: 48, borderRadius: 12 }}
             >
               {loading ? (
                 <>
