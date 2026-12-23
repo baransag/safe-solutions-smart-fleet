@@ -285,7 +285,7 @@ export default function ActivityReportsPage() {
                     </td>
                     <td>{row.checkin_time ? formatPKTTime(row.checkin_time) : '—'}</td>
                     <td>{row.checkout_time ? formatPKTTime(row.checkout_time) : <span style={{ color: '#10B981', fontWeight: 600 }}>Active</span>}</td>
-                    <td style={{ textAlign: 'right', fontWeight: 700, color: '#0F4C5C' }}>
+                    <td style={{ textAlign: 'right', fontWeight: 700, color: '#16302B' }}>
                       {row.total_distance_km ? `${row.total_distance_km} KM` : '0.0 KM'}
                     </td>
                     <td style={{ textAlign: 'right' }}>

@@ -408,7 +408,7 @@ export default function MaintenancePanel({ vehicle, onClose }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <div style={{
                 width: 42, height: 42, borderRadius: 10,
-                background: 'linear-gradient(135deg, #0F4C5C 0%, #c45a25 100%)',
+                background: 'linear-gradient(135deg, #16302B 0%, #c45a25 100%)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0
               }}>
@@ -694,7 +694,7 @@ export default function MaintenancePanel({ vehicle, onClose }) {
                           padding: 14,
                           border: '1px solid var(--border-color)',
                           borderLeft: `4px solid ${
-                            isOverdue(r.next_service_date) ? '#DC2626' : '#0F4C5C'
+                            isOverdue(r.next_service_date) ? '#DC2626' : '#16302B'
                           }`
                         }}
                       >

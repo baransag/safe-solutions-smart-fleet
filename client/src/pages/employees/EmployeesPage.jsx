@@ -259,13 +259,13 @@ export default function EmployeesPage() {
           <div className="show-on-mobile">
             <div className="mobile-card-list">
               {filteredEmployees.map((emp) => (
-                <div key={`memp_${emp.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${emp.is_active ? '#0F4C5C' : '#A89F9E'}` }}>
+                <div key={`memp_${emp.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${emp.is_active ? '#16302B' : '#A89F9E'}` }}>
                   <div className="mobile-card-header">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <img
                         src={getEmployeeAvatar(emp.employee_id)}
                         alt={emp.name}
-                        style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', border: '2px solid #0F4C5C', flexShrink: 0 }}
+                        style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', border: '2px solid #16302B', flexShrink: 0 }}
                         onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
                       />
                       <div>
@@ -290,7 +290,7 @@ export default function EmployeesPage() {
                     </div>
                     <div className="mobile-card-cell">
                       <span className="mobile-card-label">Status</span>
-                      <span className="mobile-card-value" style={{ color: emp.is_active ? '#0F4C5C' : '#A89F9E' }}>
+                      <span className="mobile-card-value" style={{ color: emp.is_active ? '#16302B' : '#A89F9E' }}>
                         {emp.is_active ? '● Active' : '○ Inactive'}
                       </span>
                     </div>
