@@ -165,7 +165,7 @@ export default function MonthlyReportsPage() {
     ctx.fillRect(0, 0, width, totalHeight);
 
     // Top Brand Accent
-    ctx.fillStyle = '#16302B';
+    ctx.fillStyle = '#005B45';
     ctx.fillRect(0, 0, width, 8);
 
     // Draw logo
@@ -178,7 +178,7 @@ export default function MonthlyReportsPage() {
     }
 
     // Company Name
-    ctx.fillStyle = '#16302B';
+    ctx.fillStyle = '#005B45';
     ctx.font = 'bold 26px Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('SAFE SOLUTIONS', width / 2, currentY + 6);
@@ -191,13 +191,13 @@ export default function MonthlyReportsPage() {
     currentY += 28;
 
     // Report Title
-    ctx.fillStyle = '#6D0D1A';
+    ctx.fillStyle = '#1F3A5F';
     ctx.font = 'bold 18px Arial, sans-serif';
     ctx.fillText('MONTHLY ATTENDANCE REPORT', width / 2, currentY + 4);
     currentY += 24;
 
     // Month & Target (e.g., AUGUST 2026 — ALL EMPLOYEES or AUGUST 2026 — M. HUSNAIN FAROOQ (EMP001))
-    ctx.fillStyle = '#16302B';
+    ctx.fillStyle = '#005B45';
     ctx.font = 'bold 15px Arial, sans-serif';
     const monthHeader = isSingle
       ? `${getMonthLabel(selectedMonth).toUpperCase()} — ${(singleSelectedEmp.employee_name || '').toUpperCase()} (${singleSelectedEmp.emp_id || ''})`
@@ -212,7 +212,7 @@ export default function MonthlyReportsPage() {
     currentY += 26;
 
     // Divider line
-    ctx.strokeStyle = '#16302B';
+    ctx.strokeStyle = '#005B45';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(padding, currentY);
@@ -235,11 +235,11 @@ export default function MonthlyReportsPage() {
       const kpis = [
         { label: 'Present Days', val: singleSelectedEmp.present_days || 0, color: '#10B981' },
         { label: 'Total Records', val: singleSelectedEmp.total_records || 0, color: '#0284c7' },
-        { label: 'Office Check-Ins', val: singleSelectedEmp.office_checkins || 0, color: '#16302B' },
-        { label: 'Site Check-Ins', val: singleSelectedEmp.site_checkins || 0, color: '#6D0D1A' },
+        { label: 'Office Check-Ins', val: singleSelectedEmp.office_checkins || 0, color: '#005B45' },
+        { label: 'Site Check-Ins', val: singleSelectedEmp.site_checkins || 0, color: '#1F3A5F' },
         { label: 'Check-Outs', val: singleSelectedEmp.checkouts || 0, color: '#7c3aed' },
         { label: 'Missing Check-Outs', val: singleSelectedEmp.missing_checkouts || 0, color: '#f59e0b' },
-        { label: 'Total Work Hours', val: `${Number(singleSelectedEmp.total_work_hours || 0).toFixed(1)}h`, color: '#16302B' }
+        { label: 'Total Work Hours', val: `${Number(singleSelectedEmp.total_work_hours || 0).toFixed(1)}h`, color: '#005B45' }
       ];
 
       const kpiW = tableWidth / kpis.length;
@@ -280,7 +280,7 @@ export default function MonthlyReportsPage() {
       const dScale = tableWidth / detailCols.reduce((s, c) => s + c.w, 0);
       detailCols.forEach(c => { c.w = Math.floor(c.w * dScale); });
 
-      ctx.fillStyle = '#16302B';
+      ctx.fillStyle = '#005B45';
       ctx.fillRect(tableStartX, currentY, tableWidth, 36);
 
       ctx.fillStyle = '#FFFFFF';
@@ -371,7 +371,7 @@ export default function MonthlyReportsPage() {
       cols.forEach(c => { c.w = Math.floor(c.w * scale); });
 
       // Draw header row
-      ctx.fillStyle = '#16302B';
+      ctx.fillStyle = '#005B45';
       ctx.fillRect(tableStartX, currentY, tableWidth, 38);
 
       ctx.fillStyle = '#FFFFFF';
@@ -416,7 +416,7 @@ export default function MonthlyReportsPage() {
 
           if (cIdx === 1) {
             ctx.font = 'bold 11px Arial, sans-serif';
-            ctx.fillStyle = '#16302B';
+            ctx.fillStyle = '#005B45';
             ctx.textAlign = 'left';
             ctx.fillText(val.length > 24 ? val.substring(0, 22) + '...' : val, rx + 10, currentY + 25);
           } else {
@@ -493,7 +493,7 @@ export default function MonthlyReportsPage() {
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ padding: 10, background: '#16302B', borderRadius: 12, color: '#fff' }}>
+            <div style={{ padding: 10, background: '#005B45', borderRadius: 12, color: '#fff' }}>
               <Calendar size={24} />
             </div>
             <div>
@@ -516,7 +516,7 @@ export default function MonthlyReportsPage() {
             className="btn btn-primary"
             onClick={generateMonthlyPNG}
             disabled={pngGenerating || filteredSummary.length === 0}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#16302B', fontWeight: 700 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#005B45', fontWeight: 700 }}
           >
             <Download size={16} /> {pngGenerating ? 'Generating...' : 'Export PNG Report'}
           </button>
@@ -524,15 +524,15 @@ export default function MonthlyReportsPage() {
       </div>
 
       {/* Report Filter Controls Card */}
-      <div className="card-elevated" style={{ marginBottom: 24, padding: 16, borderLeft: '4px solid #16302B' }}>
+      <div className="card-elevated" style={{ marginBottom: 24, padding: 16, borderLeft: '4px solid #005B45' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, alignItems: 'center' }}>
           {/* Month Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%' }}>
-            <Calendar size={18} color="#16302B" style={{ flexShrink: 0 }} />
+            <Calendar size={18} color="#005B45" style={{ flexShrink: 0 }} />
             <select
               value={selectedMonth}
               onChange={e => setSelectedMonth(e.target.value)}
-              style={{ padding: '8px 14px', borderRadius: 10, border: '2px solid #16302B', fontSize: 13, fontWeight: 700, color: '#16302B', background: '#fff', width: '100%' }}
+              style={{ padding: '8px 14px', borderRadius: 10, border: '2px solid #005B45', fontSize: 13, fontWeight: 700, color: '#005B45', background: '#fff', width: '100%' }}
             >
               {months.length === 0 && <option value="">No months available</option>}
               {months.map(m => (
@@ -545,11 +545,11 @@ export default function MonthlyReportsPage() {
 
           {/* Employee Selector Dropdown */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%' }}>
-            <Users size={18} color="#16302B" style={{ flexShrink: 0 }} />
+            <Users size={18} color="#005B45" style={{ flexShrink: 0 }} />
             <select
               value={selectedEmployee}
               onChange={e => setSelectedEmployee(e.target.value)}
-              style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 700, color: '#16302B', background: '#fff', width: '100%' }}
+              style={{ padding: '8px 14px', borderRadius: 10, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 700, color: '#005B45', background: '#fff', width: '100%' }}
             >
               <option value="all">👥 All Employees</option>
               {summary.map(emp => (
@@ -588,9 +588,9 @@ export default function MonthlyReportsPage() {
           {/* Summary Metric KPI Cards */}
           {filteredSummary.length > 0 && (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 14, marginBottom: 24 }}>
-              <div className="card-elevated" style={{ padding: 14, borderRadius: 12, borderLeft: '4px solid #16302B' }}>
+              <div className="card-elevated" style={{ padding: 14, borderRadius: 12, borderLeft: '4px solid #005B45' }}>
                 <span style={{ fontSize: 11, color: '#64748b', fontWeight: 700 }}>Total Employees</span>
-                <h3 style={{ margin: '4px 0 0', fontSize: 20, fontWeight: 800, color: '#16302B' }}>{filteredSummary.length}</h3>
+                <h3 style={{ margin: '4px 0 0', fontSize: 20, fontWeight: 800, color: '#005B45' }}>{filteredSummary.length}</h3>
               </div>
               <div className="card-elevated" style={{ padding: 14, borderRadius: 12, borderLeft: '4px solid #0284c7' }}>
                 <span style={{ fontSize: 11, color: '#64748b', fontWeight: 700 }}>Total Records</span>
@@ -614,7 +614,7 @@ export default function MonthlyReportsPage() {
           {/* Monthly Report Header Banner */}
           {selectedMonth && (
             <div style={{ textAlign: 'center', marginBottom: 20, padding: '16px 0', borderBottom: '2px solid #e2e8f0' }}>
-              <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#16302B' }}>
+              <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: '#005B45' }}>
                 {getMonthLabel(selectedMonth)} — {selectedEmployee !== 'all' && singleSelectedEmp ? `${singleSelectedEmp.employee_name} (${singleSelectedEmp.emp_id})` : 'All Employees Monthly Attendance Report'}
               </h2>
               <p style={{ margin: '4px 0 0', fontSize: 13, color: '#64748b' }}>
@@ -651,21 +651,21 @@ export default function MonthlyReportsPage() {
                     return (
                       <React.Fragment key={`summary-row-${emp.employee_id}`}>
                         <tr style={{ cursor: 'pointer' }} onClick={() => setExpandedEmployee(expandedEmployee === emp.employee_id ? null : emp.employee_id)}>
-                          <td style={{ fontWeight: 700, color: '#16302B' }}>{idx + 1}</td>
+                          <td style={{ fontWeight: 700, color: '#005B45' }}>{idx + 1}</td>
                           <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                              <div style={{ width: 34, height: 34, borderRadius: 8, background: '#16302B', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, flexShrink: 0 }}>
+                              <div style={{ width: 34, height: 34, borderRadius: 8, background: '#005B45', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, flexShrink: 0 }}>
                                 {(emp.employee_name || '?')[0]}
                               </div>
-                              <strong style={{ fontWeight: 700, color: '#16302B' }}>{emp.employee_name}</strong>
+                              <strong style={{ fontWeight: 700, color: '#005B45' }}>{emp.employee_name}</strong>
                             </div>
                           </td>
                           <td style={{ fontWeight: 600 }}>{emp.emp_id}</td>
                           <td>{emp.designation || 'Staff'}</td>
                           <td><span style={{ fontWeight: 700, color: '#10B981' }}>{emp.present_days}</span></td>
                           <td><span style={{ fontWeight: 700, color: '#0284c7' }}>{emp.total_records}</span></td>
-                          <td><span style={{ fontWeight: 700, color: '#16302B' }}>{emp.office_checkins || 0}</span></td>
-                          <td><span style={{ fontWeight: 700, color: '#6D0D1A' }}>{emp.site_checkins || 0}</span></td>
+                          <td><span style={{ fontWeight: 700, color: '#005B45' }}>{emp.office_checkins || 0}</span></td>
+                          <td><span style={{ fontWeight: 700, color: '#1F3A5F' }}>{emp.site_checkins || 0}</span></td>
                           <td><span style={{ fontWeight: 700, color: '#7c3aed' }}>{emp.checkouts || 0}</span></td>
                           <td>
                             <span style={{ fontWeight: 700, color: emp.missing_checkouts > 0 ? '#ea580c' : '#64748b' }}>
@@ -681,7 +681,7 @@ export default function MonthlyReportsPage() {
                                 e.stopPropagation();
                                 setExpandedEmployee(expandedEmployee === emp.employee_id ? null : emp.employee_id);
                               }}
-                              style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700, color: '#16302B' }}
+                              style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700, color: '#005B45' }}
                             >
                               {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                               {isExpanded ? 'Hide' : 'View'}
@@ -694,7 +694,7 @@ export default function MonthlyReportsPage() {
                           <tr key={`detail-${emp.employee_id}`}>
                             <td colSpan={12} style={{ padding: 0, background: '#f8fafc' }}>
                               <div style={{ padding: '14px 20px' }}>
-                                <div style={{ fontSize: 12, fontWeight: 700, color: '#16302B', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                                <div style={{ fontSize: 12, fontWeight: 700, color: '#005B45', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
                                   <FileText size={14} /> Detailed Daily Attendance Records — {emp.employee_name} ({emp.emp_id})
                                 </div>
                                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
@@ -720,7 +720,7 @@ export default function MonthlyReportsPage() {
                                             <span style={{
                                               padding: '2px 8px', borderRadius: 8, fontSize: 11, fontWeight: 700,
                                               background: r.attendance_type === 'site' ? '#fff1f2' : '#eff6ff',
-                                              color: r.attendance_type === 'site' ? '#6D0D1A' : '#16302B'
+                                              color: r.attendance_type === 'site' ? '#1F3A5F' : '#005B45'
                                             }}>
                                               {r.attendance_type === 'site' ? '🏗️ Site' : '🏢 Office'}
                                             </span>
@@ -728,7 +728,7 @@ export default function MonthlyReportsPage() {
                                           <td style={{ padding: '6px 10px', color: '#047857', fontWeight: 600 }}>
                                             {new Date(r.check_in_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}
                                           </td>
-                                          <td style={{ padding: '6px 10px', color: r.check_out_time ? '#6D0D1A' : '#D97706', fontWeight: 600 }}>
+                                          <td style={{ padding: '6px 10px', color: r.check_out_time ? '#1F3A5F' : '#D97706', fontWeight: 600 }}>
                                             {r.check_out_time
                                               ? new Date(r.check_out_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })
                                               : 'In Progress'}

@@ -14,7 +14,7 @@ const CHAPTERS = [
     summary: 'Daily operational workflow for field employees and drivers',
     content: (
       <div>
-        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#16302B', marginBottom: 8 }}>
+        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#005B45', marginBottom: 8 }}>
           SAFE SOLUTIONS FleetOps — User Guide & Manual
         </h2>
         <p style={{ color: '#64748B', fontSize: 14, lineHeight: 1.6 }}>
@@ -26,32 +26,32 @@ const CHAPTERS = [
           یہ گائیڈ ایپ کو استعمال کرنے کے آسان اور درست طریقے بتاتی ہے۔ روزانہ کا شیڈول یہ ہے: سب سے پہلے صبح حاضری (Attendance) لگائیں، پھر گاڑی کا چیک اِن (Vehicle Check-in) کریں، دن کے دوران فیول یا وزٹ رپورٹس سبمٹ کریں، اور شام کو گاڑی کا چیک آؤٹ (Vehicle Check-out) مکمل کریں۔
         </div>
 
-        <h3 style={{ fontSize: 16, fontWeight: 700, color: '#16302B', marginTop: 24, marginBottom: 12 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 700, color: '#005B45', marginTop: 24, marginBottom: 12 }}>
           Daily Standard Operational Cycle
         </h3>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 12 }}>
           <div className="ebook-step-card" style={{ borderLeftColor: '#0284c7' }}>
             <span style={{ fontSize: 12, fontWeight: 800, color: '#0284c7' }}>STEP 1 • MORNING</span>
-            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#16302B' }}>Attendance Check-In</h4>
+            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#005B45' }}>Attendance Check-In</h4>
             <p style={{ margin: 0, fontSize: 12, color: '#64748b' }}>Scan office QR or capture GPS for site attendance.</p>
           </div>
 
-          <div className="ebook-step-card" style={{ borderLeftColor: '#6D0D1A' }}>
-            <span style={{ fontSize: 12, fontWeight: 800, color: '#6D0D1A' }}>STEP 2 • MORNING</span>
-            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#16302B' }}>Vehicle Check-In</h4>
+          <div className="ebook-step-card" style={{ borderLeftColor: '#1F3A5F' }}>
+            <span style={{ fontSize: 12, fontWeight: 800, color: '#1F3A5F' }}>STEP 2 • MORNING</span>
+            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#005B45' }}>Vehicle Check-In</h4>
             <p style={{ margin: 0, fontSize: 12, color: '#64748b' }}>Scan vehicle QR, verify GPS, and snap meter photo.</p>
           </div>
 
           <div className="ebook-step-card" style={{ borderLeftColor: '#059669' }}>
             <span style={{ fontSize: 12, fontWeight: 800, color: '#059669' }}>STEP 3 • DAYTIME</span>
-            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#16302B' }}>Fuel & Visit Reports</h4>
+            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#005B45' }}>Fuel & Visit Reports</h4>
             <p style={{ margin: 0, fontSize: 12, color: '#64748b' }}>Upload petrol slips and submit client site visit logs.</p>
           </div>
 
           <div className="ebook-step-card" style={{ borderLeftColor: '#F59E0B' }}>
             <span style={{ fontSize: 12, fontWeight: 800, color: '#F59E0B' }}>STEP 4 • EVENING</span>
-            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#16302B' }}>Vehicle Check-Out</h4>
+            <h4 style={{ margin: '4px 0', fontSize: 14, color: '#005B45' }}>Vehicle Check-Out</h4>
             <p style={{ margin: 0, fontSize: 12, color: '#64748b' }}>Scan bike QR, snap closing meter, and calculate daily KM.</p>
           </div>
         </div>
@@ -65,7 +65,7 @@ const CHAPTERS = [
     summary: 'Office QR scanning and Site GPS attendance',
     content: (
       <div>
-        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#16302B', marginBottom: 8 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginBottom: 8 }}>
           2. Employee Attendance Check-In & Check-Out
         </h2>
         <p style={{ color: '#64748B', fontSize: 14 }}>
@@ -73,7 +73,7 @@ const CHAPTERS = [
         </p>
 
         <div className="ebook-step-card">
-          <h4 style={{ margin: 0, fontSize: 15, color: '#16302B' }}>🏢 Office Attendance (Office Staff)</h4>
+          <h4 style={{ margin: 0, fontSize: 15, color: '#005B45' }}>🏢 Office Attendance (Office Staff)</h4>
           <ol style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
             <li>Navigate to <strong>Attendance</strong> from the sidebar.</li>
             <li>Click <strong>Scan Office QR Code</strong>.</li>
@@ -85,8 +85,8 @@ const CHAPTERS = [
           </div>
         </div>
 
-        <div className="ebook-step-card" style={{ borderLeftColor: '#6D0D1A' }}>
-          <h4 style={{ margin: 0, fontSize: 15, color: '#16302B' }}>🏗️ Site Attendance (Field & Security Staff)</h4>
+        <div className="ebook-step-card" style={{ borderLeftColor: '#1F3A5F' }}>
+          <h4 style={{ margin: 0, fontSize: 15, color: '#005B45' }}>🏗️ Site Attendance (Field & Security Staff)</h4>
           <ol style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
             <li>Select <strong>Site Attendance</strong> tab.</li>
             <li>Select or enter your Project / Client Site Name.</li>
@@ -107,7 +107,7 @@ const CHAPTERS = [
     summary: 'Morning bike/vehicle verification & meter reading',
     content: (
       <div>
-        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#16302B', marginBottom: 8 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginBottom: 8 }}>
           3. Morning Vehicle Check-In
         </h2>
         <p style={{ color: '#64748B', fontSize: 14 }}>
@@ -115,7 +115,7 @@ const CHAPTERS = [
         </p>
 
         <div className="ebook-step-card">
-          <h4 style={{ margin: 0, fontSize: 14, color: '#16302B' }}>Step-by-Step Check-In Guide</h4>
+          <h4 style={{ margin: 0, fontSize: 14, color: '#005B45' }}>Step-by-Step Check-In Guide</h4>
           <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div>
               <strong>Step 1 (Scan QR):</strong> Scan the official SAFE SOLUTIONS QR sticker on your assigned vehicle using your camera.
@@ -144,7 +144,7 @@ const CHAPTERS = [
     summary: 'Evening bike return, closing meter & distance calculation',
     content: (
       <div>
-        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#16302B', marginBottom: 8 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginBottom: 8 }}>
           4. Evening Vehicle Check-Out & Day Closing
         </h2>
         <p style={{ color: '#64748B', fontSize: 14 }}>
@@ -152,7 +152,7 @@ const CHAPTERS = [
         </p>
 
         <div className="ebook-step-card" style={{ borderLeftColor: '#059669' }}>
-          <h4 style={{ margin: 0, fontSize: 14, color: '#16302B' }}>Step-by-Step Check-Out Guide</h4>
+          <h4 style={{ margin: 0, fontSize: 14, color: '#005B45' }}>Step-by-Step Check-Out Guide</h4>
           <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div>
               <strong>Step 1 (Scan QR):</strong> Scan the official SAFE SOLUTIONS QR sticker on your assigned vehicle using your camera.
@@ -181,7 +181,7 @@ const CHAPTERS = [
     summary: 'Submitting petrol slips, liters, amount & station details',
     content: (
       <div>
-        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#16302B', marginBottom: 8 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginBottom: 8 }}>
           5. Fuel Expense Claims & Receipt Uploads
         </h2>
         <p style={{ color: '#64748B', fontSize: 14 }}>
@@ -189,7 +189,7 @@ const CHAPTERS = [
         </p>
 
         <div className="ebook-step-card">
-          <h4 style={{ margin: 0, fontSize: 14, color: '#16302B' }}>How to Submit a Fuel Claim</h4>
+          <h4 style={{ margin: 0, fontSize: 14, color: '#005B45' }}>How to Submit a Fuel Claim</h4>
           <ol style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
             <li>Go to <strong>Fuel Management</strong> and click <strong>Submit Fuel Receipt</strong>.</li>
             <li>Take a clear, well-lit photo of the petrol pump printed receipt.</li>
@@ -210,15 +210,15 @@ const CHAPTERS = [
     summary: 'Full Day, Half-Day (Morning/Evening) and Short Leave requests',
     content: (
       <div>
-        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#16302B', marginBottom: 8 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginBottom: 8 }}>
           6. Submitting Leave & Half-Day Requests
         </h2>
         <p style={{ color: '#64748B', fontSize: 14 }}>
           Employees can apply for official leave, half-day absence, or gate pass directly from the system.
         </p>
 
-        <div className="ebook-step-card" style={{ borderLeftColor: '#6D0D1A' }}>
-          <h4 style={{ margin: 0, fontSize: 14, color: '#16302B' }}>Request Types Available</h4>
+        <div className="ebook-step-card" style={{ borderLeftColor: '#1F3A5F' }}>
+          <h4 style={{ margin: 0, fontSize: 14, color: '#005B45' }}>Request Types Available</h4>
           <ul style={{ margin: '8px 0 0', paddingLeft: 20, fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
             <li><strong>Full Day Leave:</strong> For 1 or more full working days (Sick, Casual, Annual, Emergency).</li>
             <li><strong>Half-Day (Morning / First Half):</strong> Arrive at work after lunch.</li>
@@ -239,19 +239,19 @@ const CHAPTERS = [
     summary: 'Common camera, GPS, and scanning solutions',
     content: (
       <div>
-        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#16302B', marginBottom: 8 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 800, color: '#005B45', marginBottom: 8 }}>
           7. Frequently Asked Questions & Troubleshooting
         </h2>
 
         <div className="ebook-step-card">
-          <h4 style={{ margin: 0, fontSize: 14, color: '#16302B' }}>Q1: Camera is showing a black screen or not opening?</h4>
+          <h4 style={{ margin: 0, fontSize: 14, color: '#005B45' }}>Q1: Camera is showing a black screen or not opening?</h4>
           <p style={{ margin: '6px 0 0', fontSize: 13, color: '#64748b' }}>
             Ensure your mobile browser (Chrome/Safari) has permission to access the camera. Tap the lock icon in the browser address bar and select "Allow Camera". Alternatively, use the one-tap verification button.
           </p>
         </div>
 
         <div className="ebook-step-card">
-          <h4 style={{ margin: 0, fontSize: 14, color: '#16302B' }}>Q2: What if my odometer reading is blurry?</h4>
+          <h4 style={{ margin: 0, fontSize: 14, color: '#005B45' }}>Q2: What if my odometer reading is blurry?</h4>
           <p style={{ margin: '6px 0 0', fontSize: 13, color: '#64748b' }}>
             You can use the <strong>Flip Camera</strong> button to switch between Front and Back cameras, or tap <strong>Retake Photo</strong> for a clearer snap. You can also manually confirm/edit the number on the confirmation screen.
           </p>
@@ -309,8 +309,8 @@ export default function AppUserGuideModal({ isOpen, onClose }) {
               style={{
                 display: 'flex', alignItems: 'center', gap: 6,
                 padding: '8px 14px', borderRadius: 10, border: 'none',
-                background: '#6D0D1A', color: '#fff', fontSize: 12, fontWeight: 700,
-                cursor: 'pointer', boxShadow: '0 4px 12px rgba(109, 13, 26,0.3)'
+                background: '#1F3A5F', color: '#fff', fontSize: 12, fontWeight: 700,
+                cursor: 'pointer', boxShadow: '0 4px 12px rgba(165, 0, 22,0.3)'
               }}
               title="Print or Save as PDF"
             >
@@ -393,7 +393,7 @@ export default function AppUserGuideModal({ isOpen, onClose }) {
                 <button
                   className="btn btn-primary btn-sm"
                   onClick={() => setActiveChapter(CHAPTERS[currentIdx + 1].id)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#16302B' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#005B45' }}
                 >
                   Next: {CHAPTERS[currentIdx + 1].title.split('.')[1]} <ChevronRight size={14} />
                 </button>
@@ -410,8 +410,8 @@ export default function AppUserGuideModal({ isOpen, onClose }) {
 
             {/* FULL PRINT VIEW (Appears only during window.print) */}
             <div className="ebook-print-view">
-              <div style={{ textAlign: 'center', marginBottom: 30, borderBottom: '2px solid #16302B', paddingBottom: 16 }}>
-                <h1 style={{ fontSize: 24, margin: 0, color: '#16302B' }}>SAFE SOLUTIONS — SMART FLEET OPERATIONS MANUAL</h1>
+              <div style={{ textAlign: 'center', marginBottom: 30, borderBottom: '2px solid #005B45', paddingBottom: 16 }}>
+                <h1 style={{ fontSize: 24, margin: 0, color: '#005B45' }}>SAFE SOLUTIONS — SMART FLEET OPERATIONS MANUAL</h1>
                 <p style={{ margin: '6px 0 0', fontSize: 13, color: '#64748B' }}>Official Field & Enterprise User Handbook • Version 2.4</p>
               </div>
               {CHAPTERS.map(c => (

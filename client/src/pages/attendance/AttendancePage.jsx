@@ -437,7 +437,7 @@ export default function AttendancePage() {
           <button
             className="btn btn-primary btn-sm"
             onClick={() => setLeaveModalOpen(true)}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#16302B', fontWeight: 700 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#005B45', fontWeight: 700 }}
           >
             <Calendar size={14} /> Request Leave / Half-Day
           </button>
@@ -557,7 +557,7 @@ export default function AttendancePage() {
                 className="btn btn-danger btn-lg"
                 onClick={() => handleStartScan('office', 'checkout')}
                 disabled={actionLoading}
-                style={{ width: '100%', minHeight: 52, fontSize: 15, fontWeight: 800, borderRadius: 14, background: '#6D0D1A', borderColor: '#6D0D1A' }}
+                style={{ width: '100%', minHeight: 52, fontSize: 15, fontWeight: 800, borderRadius: 14, background: '#1F3A5F', borderColor: '#1F3A5F' }}
               >
                 <Building2 size={20} /> Scan Office QR for Check-Out
               </button>
@@ -714,7 +714,7 @@ export default function AttendancePage() {
                 className="btn btn-danger btn-lg"
                 disabled={actionLoading || !gpsVerified || !selfieBlob || !sitePhotoBlob || !workCompleted}
                 onClick={handleSubmitSiteAttendance}
-                style={{ width: '100%', marginTop: 12, minHeight: 52, fontSize: 15, fontWeight: 800, background: '#6D0D1A', borderColor: '#6D0D1A', borderRadius: 14 }}
+                style={{ width: '100%', marginTop: 12, minHeight: 52, fontSize: 15, fontWeight: 800, background: '#1F3A5F', borderColor: '#1F3A5F', borderRadius: 14 }}
               >
                 {actionLoading ? 'Submitting Site Attendance...' : 'Submit Site Attendance (Check-In)'}
               </button>
@@ -722,10 +722,10 @@ export default function AttendancePage() {
           ) : todayAttendance.attendance_type === 'site' && !todayAttendance.check_out_time ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               {/* Active Site Check-in Info */}
-              <div style={{ padding: 16, background: 'rgba(109, 13, 26, 0.08)', borderRadius: 12, border: '1px solid rgba(109, 13, 26, 0.2)' }}>
+              <div style={{ padding: 16, background: 'rgba(165, 0, 22, 0.08)', borderRadius: 12, border: '1px solid rgba(165, 0, 22, 0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                   <div>
-                    <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#6D0D1A' }}>Active Site Duty Check-In</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', color: '#1F3A5F' }}>Active Site Duty Check-In</span>
                     <h4 style={{ margin: '2px 0', fontSize: 16, fontWeight: 800, color: 'var(--text-primary)' }}>{todayAttendance.project_name || 'On-Site Project'}</h4>
                     <p style={{ margin: 0, fontSize: 13, color: 'var(--text-secondary)' }}>
                       📍 Location: {todayAttendance.location_name || 'On-Site'} • Checked in at {new Date(todayAttendance.check_in_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}
@@ -783,7 +783,7 @@ export default function AttendancePage() {
                 className="btn btn-danger btn-lg"
                 disabled={actionLoading}
                 onClick={handleSiteCheckout}
-                style={{ width: '100%', height: 50, fontSize: 15, fontWeight: 800, background: '#6D0D1A', borderColor: '#6D0D1A' }}
+                style={{ width: '100%', height: 50, fontSize: 15, fontWeight: 800, background: '#1F3A5F', borderColor: '#1F3A5F' }}
               >
                 {actionLoading ? 'Processing Site Check-Out...' : '🏗️ Complete Duty & Site Check-Out'}
               </button>
@@ -913,7 +913,7 @@ export default function AttendancePage() {
               placeholder="Search employee or ID..."
               value={employeeSearch}
               onChange={e => setEmployeeSearch(e.target.value)}
-              style={{ padding: '6px 12px 6px 30px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, background: '#fff', color: '#16302B', width: '100%' }}
+              style={{ padding: '6px 12px 6px 30px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, background: '#fff', color: '#005B45', width: '100%' }}
             />
           </div>
 
@@ -922,7 +922,7 @@ export default function AttendancePage() {
             <select
               value={selectedEmployee}
               onChange={e => setSelectedEmployee(e.target.value)}
-              style={{ padding: '6px 12px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, background: '#fff', color: '#16302B', minWidth: 200 }}
+              style={{ padding: '6px 12px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, background: '#fff', color: '#005B45', minWidth: 200 }}
             >
               <option value="all">👥 All Employees ({uniqueEmployees.length})</option>
               {uniqueEmployees.map(emp => (
@@ -964,11 +964,11 @@ export default function AttendancePage() {
       {employeeGroups.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           {employeeGroups.map(group => (
-            <div key={`group-${group.employee_id || group.emp_id}`} className="card-glass animate-fade-in-up" style={{ padding: 0, overflow: 'hidden', borderRadius: 16, border: '1px solid rgba(22, 48, 43, 0.12)' }}>
+            <div key={`group-${group.employee_id || group.emp_id}`} className="card-glass animate-fade-in-up" style={{ padding: 0, overflow: 'hidden', borderRadius: 16, border: '1px solid rgba(0, 91, 69, 0.12)' }}>
               {/* Employee Section Header Banner */}
-              <div style={{ padding: '14px 20px', background: 'linear-gradient(90deg, #16302B 0%, #03110D 100%)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              <div style={{ padding: '14px 20px', background: 'linear-gradient(90deg, #005B45 0%, #03110D 100%)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: 10, background: '#fff', color: '#16302B', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 16, boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
+                  <div style={{ width: 38, height: 38, borderRadius: 10, background: '#fff', color: '#005B45', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 16, boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
                     {(group.employee_name || '?')[0]}
                   </div>
                   <div>
@@ -1027,8 +1027,8 @@ export default function AttendancePage() {
                         <td>
                           {r.check_out_time ? (
                             <div>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#6D0D1A', fontWeight: 600 }}>
-                                <Clock size={13} color="#6D0D1A" />
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#1F3A5F', fontWeight: 600 }}>
+                                <Clock size={13} color="#1F3A5F" />
                                 {new Date(r.check_out_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}
                               </div>
                               {r.work_hours && (
@@ -1062,7 +1062,7 @@ export default function AttendancePage() {
                                     setManualCheckoutNotes('');
                                   }}
                                   style={{
-                                    background: '#16302B',
+                                    background: '#005B45',
                                     color: '#fff',
                                     border: 'none',
                                     padding: '2px 8px',
@@ -1114,14 +1114,14 @@ export default function AttendancePage() {
               <div className="show-on-mobile" style={{ padding: '12px 10px', background: '#E0E0E0' }}>
                 <div className="mobile-card-list">
                   {group.records.map(r => (
-                    <div key={`mob_${r.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${r.attendance_type === 'site' ? '#6D0D1A' : '#16302B'}` }}>
+                    <div key={`mob_${r.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${r.attendance_type === 'site' ? '#1F3A5F' : '#005B45'}` }}>
                       <div className="mobile-card-header">
                         <div style={{ minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 800, fontSize: 12.5, color: 'var(--text-primary)' }}>
                             <Calendar size={13} color="var(--text-tertiary)" />
                             {new Date(r.check_in_time).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                           </div>
-                          <div style={{ fontWeight: 800, fontSize: 13.5, color: '#16302B', marginTop: 2, wordBreak: 'break-word' }}>
+                          <div style={{ fontWeight: 800, fontSize: 13.5, color: '#005B45', marginTop: 2, wordBreak: 'break-word' }}>
                             {r.location_name || r.project_name || 'Head Office'}
                           </div>
                           {r.project_name && r.location_name && r.project_name !== r.location_name && (
@@ -1149,8 +1149,8 @@ export default function AttendancePage() {
 
                         <div className="mobile-card-cell">
                           <span className="mobile-card-label">Check-Out</span>
-                          <span className="mobile-card-value" style={{ color: r.check_out_time ? '#6D0D1A' : '#B45309', display: 'flex', alignItems: 'center', gap: 4 }}>
-                            <Clock size={12} color={r.check_out_time ? '#6D0D1A' : '#B45309'} />
+                          <span className="mobile-card-value" style={{ color: r.check_out_time ? '#1F3A5F' : '#B45309', display: 'flex', alignItems: 'center', gap: 4 }}>
+                            <Clock size={12} color={r.check_out_time ? '#1F3A5F' : '#B45309'} />
                             {r.check_out_time ? new Date(r.check_out_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true }) : '⚠️ Missing Checkout'}
                           </span>
                           {!r.check_out_time && (isController || isAdmin) && (
@@ -1163,7 +1163,7 @@ export default function AttendancePage() {
                               }}
                               style={{
                                 marginTop: 4,
-                                background: '#16302B',
+                                background: '#005B45',
                                 color: '#fff',
                                 border: 'none',
                                 padding: '3px 8px',
@@ -1232,7 +1232,7 @@ export default function AttendancePage() {
               <CheckCircle2 size={40} />
             </div>
 
-            <h3 style={{ fontSize: 20, fontWeight: 900, color: '#16302B', margin: '0 0 8px' }}>
+            <h3 style={{ fontSize: 20, fontWeight: 900, color: '#005B45', margin: '0 0 8px' }}>
               {attendanceSuccessModal.title}
             </h3>
             <p style={{ fontSize: 13, color: '#64748b', margin: '0 0 24px' }}>
@@ -1245,7 +1245,7 @@ export default function AttendancePage() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                 <span style={{ color: '#64748b', fontWeight: 600 }}>Date:</span>
-                <strong style={{ color: '#16302B' }}>{attendanceSuccessModal.date}</strong>
+                <strong style={{ color: '#005B45' }}>{attendanceSuccessModal.date}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                 <span style={{ color: '#64748b', fontWeight: 600 }}>Check-In Time:</span>
@@ -1254,18 +1254,18 @@ export default function AttendancePage() {
               {attendanceSuccessModal.check_out_time && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                   <span style={{ color: '#64748b', fontWeight: 600 }}>Check-Out Time:</span>
-                  <strong style={{ color: '#6D0D1A' }}>{attendanceSuccessModal.check_out_time}</strong>
+                  <strong style={{ color: '#1F3A5F' }}>{attendanceSuccessModal.check_out_time}</strong>
                 </div>
               )}
               {attendanceSuccessModal.work_hours !== undefined && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                   <span style={{ color: '#64748b', fontWeight: 600 }}>Total Duration:</span>
-                  <strong style={{ color: '#16302B' }}>{attendanceSuccessModal.work_hours} hrs</strong>
+                  <strong style={{ color: '#005B45' }}>{attendanceSuccessModal.work_hours} hrs</strong>
                 </div>
               )}
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                 <span style={{ color: '#64748b', fontWeight: 600 }}>Location / Office:</span>
-                <strong style={{ color: '#16302B' }}>{attendanceSuccessModal.office}</strong>
+                <strong style={{ color: '#005B45' }}>{attendanceSuccessModal.office}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                 <span style={{ color: '#64748b', fontWeight: 600 }}>GPS Verification:</span>
@@ -1276,7 +1276,7 @@ export default function AttendancePage() {
             <button
               className="btn btn-primary btn-lg"
               onClick={() => setAttendanceSuccessModal(null)}
-              style={{ width: '100%', background: '#16302B', borderRadius: 14, fontWeight: 700 }}
+              style={{ width: '100%', background: '#005B45', borderRadius: 14, fontWeight: 700 }}
             >
               Done & Continue
             </button>
@@ -1288,7 +1288,7 @@ export default function AttendancePage() {
       {checkoutModalRecord && (
         <div style={{
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(22, 48, 43, 0.75)', backdropFilter: 'blur(6px)',
+          background: 'rgba(0, 91, 69, 0.75)', backdropFilter: 'blur(6px)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           zIndex: 10000, padding: 16
         }}>
@@ -1297,7 +1297,7 @@ export default function AttendancePage() {
             overflow: 'hidden', boxShadow: '0 25px 50px rgba(0,0,0,0.3)', border: '1px solid #e2e8f0'
           }}>
             <div style={{
-              padding: '16px 20px', background: 'linear-gradient(135deg, #16302B 0%, #03110D 100%)',
+              padding: '16px 20px', background: 'linear-gradient(135deg, #005B45 0%, #03110D 100%)',
               color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
             }}>
               <div>
@@ -1319,7 +1319,7 @@ export default function AttendancePage() {
 
             <form onSubmit={handleQuickCompleteCheckout} style={{ padding: 20 }}>
               <div style={{ background: '#f8fafc', padding: 12, borderRadius: 10, marginBottom: 14, border: '1px solid #e2e8f0' }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#16302B' }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#005B45' }}>
                   {checkoutModalRecord.employee_name || 'Employee'}
                 </div>
                 <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>
@@ -1393,7 +1393,7 @@ export default function AttendancePage() {
                 <button
                   type="submit"
                   className="btn btn-primary"
-                  style={{ flex: 2, background: '#16302B', padding: 10, fontWeight: 700 }}
+                  style={{ flex: 2, background: '#005B45', padding: 10, fontWeight: 700 }}
                   disabled={manualSubmitting}
                 >
                   {manualSubmitting ? 'Saving...' : 'Confirm & Save Check-Out'}

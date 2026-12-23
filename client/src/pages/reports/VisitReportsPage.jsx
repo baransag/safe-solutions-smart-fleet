@@ -117,7 +117,7 @@ export default function VisitReportsPage() {
     ctx.fillText('Safe Solutions', width / 2, 60);
 
     ctx.font = 'bold 20px Inter, Arial, sans-serif';
-    ctx.fillStyle = '#16302B';
+    ctx.fillStyle = '#005B45';
     ctx.fillText('VISIT REPORT', width / 2, 92);
 
     // 4. Sales Person & Date Bar
@@ -153,7 +153,7 @@ export default function VisitReportsPage() {
     ];
 
     // Draw Table Header
-    ctx.fillStyle = '#16302B'; // Rich Teal Header
+    ctx.fillStyle = '#005B45'; // Rich Teal Header
     ctx.fillRect(startX, startY, tableWidth, 44);
     ctx.strokeStyle = '#03110D';
     ctx.lineWidth = 1.5;
@@ -213,7 +213,7 @@ export default function VisitReportsPage() {
           ctx.fillText(val, textX, curY + 40);
         } else if (cIdx === 1) {
           ctx.font = 'bold 12px Inter, Arial';
-          ctx.fillStyle = '#16302B';
+          ctx.fillStyle = '#005B45';
           ctx.fillText(val.length > 28 ? val.substring(0, 26) + '...' : val, textX, curY + 38);
           ctx.fillStyle = '#03110D';
         } else {
@@ -333,7 +333,7 @@ export default function VisitReportsPage() {
     <div className="page">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ padding: 12, background: 'linear-gradient(135deg, #03110D 0%, #16302B 50%, #16302B 100%)', borderRadius: 14, color: '#fff', boxShadow: '0 4px 14px rgba(59, 38, 33, 0.25)' }}>
+          <div style={{ padding: 12, background: 'linear-gradient(135deg, #03110D 0%, #005B45 50%, #005B45 100%)', borderRadius: 14, color: '#fff', boxShadow: '0 4px 14px rgba(59, 38, 33, 0.25)' }}>
             <FileText size={24} />
           </div>
           <div>
@@ -346,7 +346,7 @@ export default function VisitReportsPage() {
           <button
             className="btn btn-ghost btn-sm"
             onClick={() => generateAndDownloadReportImage(rows, salesPerson, visitDate)}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#16302B', borderColor: '#16302B', fontWeight: 800 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#005B45', borderColor: '#005B45', fontWeight: 800 }}
           >
             <Download size={14} /> Export PNG Picture
           </button>
@@ -375,7 +375,7 @@ export default function VisitReportsPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
                 <div>
                   <h2 style={{ margin: 0, fontSize: 24, fontWeight: 900, color: '#03110D', letterSpacing: '0.02em' }}>Safe Solutions</h2>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: '#16302B', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 2 }}>VISIT REPORT</div>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: '#005B45', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 2 }}>VISIT REPORT</div>
                 </div>
 
                 <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -419,7 +419,7 @@ export default function VisitReportsPage() {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                    <span style={{ fontSize: 12, fontWeight: 800, color: '#FFFFFF', background: '#16302B', padding: '3px 12px', borderRadius: 8 }}>
+                    <span style={{ fontSize: 12, fontWeight: 800, color: '#FFFFFF', background: '#005B45', padding: '3px 12px', borderRadius: 8 }}>
                       Visit Entry #{index + 1}
                     </span>
 
@@ -527,7 +527,7 @@ export default function VisitReportsPage() {
                 type="button"
                 className="btn btn-ghost"
                 onClick={addRow}
-                style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: '#16302B', border: '1px dashed #16302B', background: '#E0E0E0' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: '#005B45', border: '1px dashed #005B45', background: '#E0E0E0' }}
               >
                 <Plus size={16} /> Add Another Visit Row
               </button>
@@ -545,7 +545,7 @@ export default function VisitReportsPage() {
                 onClick={() => generateAndDownloadReportImage(rows, salesPerson, visitDate)}
                 style={{ background: '#E0E0E0', color: '#03110D', border: '1px solid #03110D', fontWeight: 800, padding: '12px 20px', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 6 }}
               >
-                <ImageIcon size={16} color="#16302B" /> 📸 Generate Picture (PNG)
+                <ImageIcon size={16} color="#005B45" /> 📸 Generate Picture (PNG)
               </button>
 
               <button
@@ -629,13 +629,13 @@ export default function VisitReportsPage() {
                     <td>
                       <span style={{ fontWeight: 800, color: '#03110D' }}>{r.sales_person_name}</span>
                     </td>
-                    <td><strong style={{ color: '#16302B' }}>{r.project_location}</strong></td>
+                    <td><strong style={{ color: '#005B45' }}>{r.project_location}</strong></td>
                     <td>{r.client_name || '—'}</td>
                     <td>{r.contractor_name || '—'}</td>
                     <td>{r.architect_consultant || '—'}</td>
-                    <td>{r.contact_number ? <span style={{ color: '#16302B', fontWeight: 700 }}>📞 {r.contact_number}</span> : '—'}</td>
+                    <td>{r.contact_number ? <span style={{ color: '#005B45', fontWeight: 700 }}>📞 {r.contact_number}</span> : '—'}</td>
                     <td><div style={{ maxWidth: 200, fontSize: 12 }}>{r.purpose_of_visit}</div></td>
-                    <td>{r.product_of_interest ? <span style={{ background: '#E0E0E0', color: '#16302B', border: '1px solid #16302B', padding: '2px 6px', borderRadius: 4, fontSize: 11, fontWeight: 800 }}>{r.product_of_interest}</span> : '—'}</td>
+                    <td>{r.product_of_interest ? <span style={{ background: '#E0E0E0', color: '#005B45', border: '1px solid #005B45', padding: '2px 6px', borderRadius: 4, fontSize: 11, fontWeight: 800 }}>{r.product_of_interest}</span> : '—'}</td>
                     <td><div style={{ maxWidth: 180, fontSize: 12, color: '#64748B', fontStyle: 'italic' }}>{r.remarks || '—'}</div></td>
                     <td>
                       <div style={{ display: 'flex', gap: 6 }}>
@@ -644,7 +644,7 @@ export default function VisitReportsPage() {
                           className="btn btn-ghost btn-sm"
                           onClick={() => generateAndDownloadReportImage([r], r.sales_person_name, new Date(r.visit_date).toISOString().split('T')[0])}
                           title="Download PNG Picture of this report"
-                          style={{ color: '#16302B', fontWeight: 700, padding: '4px 8px' }}
+                          style={{ color: '#005B45', fontWeight: 700, padding: '4px 8px' }}
                         >
                           <Download size={13} /> PNG
                         </button>
@@ -676,10 +676,10 @@ export default function VisitReportsPage() {
           <div className="show-on-mobile">
             <div className="mobile-card-list">
               {filteredReports.map(r => (
-                <div key={`mvis_${r.id}`} className="mobile-record-card" style={{ borderLeft: '4px solid #16302B' }}>
+                <div key={`mvis_${r.id}`} className="mobile-record-card" style={{ borderLeft: '4px solid #005B45' }}>
                   <div className="mobile-card-header">
                     <div>
-                      <div className="mobile-card-title" style={{ color: '#16302B' }}>{r.project_location}</div>
+                      <div className="mobile-card-title" style={{ color: '#005B45' }}>{r.project_location}</div>
                       <div className="mobile-card-subtitle">
                         {new Date(r.visit_date).toLocaleDateString('en-GB')} • {r.sales_person_name}
                       </div>
@@ -705,14 +705,14 @@ export default function VisitReportsPage() {
                     {r.product_of_interest && (
                       <div className="mobile-card-cell" style={{ gridColumn: 'span 2' }}>
                         <span className="mobile-card-label">Product of Interest</span>
-                        <span className="mobile-card-value" style={{ color: '#16302B' }}>{r.product_of_interest}</span>
+                        <span className="mobile-card-value" style={{ color: '#005B45' }}>{r.product_of_interest}</span>
                       </div>
                     )}
 
                     {r.contact_number && (
                       <div className="mobile-card-cell" style={{ gridColumn: 'span 2' }}>
                         <span className="mobile-card-label">Contact</span>
-                        <span className="mobile-card-value" style={{ color: '#16302B' }}>📞 {r.contact_number}</span>
+                        <span className="mobile-card-value" style={{ color: '#005B45' }}>📞 {r.contact_number}</span>
                       </div>
                     )}
                   </div>

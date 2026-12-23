@@ -26,13 +26,13 @@
 }
 
 .ebook-header {
-  background: linear-gradient(135deg, #03110D 0%, #16302B 100%);
+  background: linear-gradient(135deg, #1F3A5F 0%, #005B45 100%);
   color: #ffffff;
   padding: 18px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid #6D0D1A;
+  border-bottom: 2px solid #78D8D0;
 }
 
 .ebook-body {
@@ -75,15 +75,15 @@
 }
 
 .ebook-chapter-btn:hover {
-  background: #F4F4F3;
-  color: #6D0D1A;
+  background: #F8F3ED;
+  color: #1F3A5F;
 }
 
 .ebook-chapter-btn.active {
-  background: #6D0D1A;
+  background: #1F3A5F;
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(109, 13, 26, 0.25);
+  box-shadow: 0 4px 12px rgba(31, 58, 95, 0.25);
 }
 
 .ebook-content-area {
@@ -96,7 +96,7 @@
 .ebook-step-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-left: 4px solid #16302B;
+  border-left: 4px solid #005B45;
   border-radius: 14px;
   padding: 18px;
   margin: 16px 0;
@@ -106,11 +106,11 @@
   font-size: 13.5px;
   line-height: 1.6;
   color: #334155;
-  background: #F5F0EA;
+  background: #F5DABF;
   border-radius: 8px;
   padding: 8px 12px;
   margin-top: 8px;
-  border-left: 3px solid #6D0D1A;
+  border-left: 3px solid #390517;
 }
 
 .ebook-print-view {

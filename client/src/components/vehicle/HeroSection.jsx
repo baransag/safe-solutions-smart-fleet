@@ -146,7 +146,7 @@ export default function HeroSection() {
                 {slide.category && (
                   <span style={{
                     fontSize: 10, fontWeight: 850, padding: '3px 10px', borderRadius: 4,
-                    background: '#6D0D1A', color: '#fff', textTransform: 'uppercase', marginBottom: 6, display: 'inline-block', letterSpacing: '0.05em'
+                    background: '#1F3A5F', color: '#fff', textTransform: 'uppercase', marginBottom: 6, display: 'inline-block', letterSpacing: '0.05em'
                   }}>
                     {slide.category}
                   </span>

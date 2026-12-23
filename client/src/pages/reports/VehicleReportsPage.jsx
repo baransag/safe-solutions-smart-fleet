@@ -182,21 +182,21 @@ export default function VehicleReportsPage() {
           <title>Vehicle Check-In & Check-Out Report - ${activeTab.toUpperCase()}</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 24px; margin: 0; color: #1e293b; }
-            .report-header { text-align: center; padding-bottom: 16px; border-bottom: 3px solid #16302B; margin-bottom: 20px; }
+            .report-header { text-align: center; padding-bottom: 16px; border-bottom: 3px solid #005B45; margin-bottom: 20px; }
             .report-header img { width: 70px; height: 70px; object-fit: contain; margin-bottom: 6px; }
-            .report-header h1 { color: #16302B; margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 0.03em; }
+            .report-header h1 { color: #005B45; margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 0.03em; }
             .report-header .tagline { color: #64748b; font-size: 12px; margin: 3px 0 10px; font-weight: 600; text-transform: uppercase; }
-            .report-header .report-title { color: #6D0D1A; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; }
+            .report-header .report-title { color: #1F3A5F; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; }
             
             .summary-cards { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
             .s-card { flex: 1; min-width: 140px; padding: 10px 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
             .s-card-title { font-size: 11px; color: #64748b; font-weight: 700; text-transform: uppercase; }
-            .s-card-val { font-size: 18px; font-weight: 800; color: #16302B; margin-top: 4px; }
+            .s-card-val { font-size: 18px; font-weight: 800; color: #005B45; margin-top: 4px; }
 
             .header-info { margin-bottom: 15px; font-size: 12px; color: #475569; display: flex; justify-content: space-between; flex-wrap: wrap; }
             table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
             th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
-            th { background-color: #16302B; color: white; font-weight: 700; text-transform: uppercase; font-size: 10px; }
+            th { background-color: #005B45; color: white; font-weight: 700; text-transform: uppercase; font-size: 10px; }
             tr:nth-child(even) { background-color: #f8fafc; }
             .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 700; }
             .badge-green { background: #dcfce7; color: #166534; }
@@ -296,7 +296,7 @@ export default function VehicleReportsPage() {
       {/* ─── PAGE HEADER ─── */}
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ padding: 12, background: 'linear-gradient(135deg, #16302B 0%, #1a4282 100%)', borderRadius: 14, color: '#fff', boxShadow: '0 4px 14px rgba(22, 48, 43, 0.25)' }}>
+          <div style={{ padding: 12, background: 'linear-gradient(135deg, #005B45 0%, #1a4282 100%)', borderRadius: 14, color: '#fff', boxShadow: '0 4px 14px rgba(0, 91, 69, 0.25)' }}>
             <Route size={26} />
           </div>
           <div>
@@ -317,7 +317,7 @@ export default function VehicleReportsPage() {
           <button className="btn btn-secondary" onClick={exportCSV} style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
             <Download size={15} /> Export CSV
           </button>
-          <button className="btn btn-primary" onClick={exportPDF} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#16302B', fontWeight: 700 }}>
+          <button className="btn btn-primary" onClick={exportPDF} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#005B45', fontWeight: 700 }}>
             <Printer size={15} /> Export PDF / Print
           </button>
         </div>
@@ -330,28 +330,28 @@ export default function VehicleReportsPage() {
           <div style={{ display: 'flex', gap: 6, background: '#f1f5f9', padding: 4, borderRadius: 10 }}>
             <button
               className={`btn btn-sm ${activeTab === 'daily' ? 'btn-primary' : ''}`}
-              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'daily' ? '#16302B' : 'transparent', color: activeTab === 'daily' ? '#fff' : '#64748b', border: 'none' }}
+              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'daily' ? '#005B45' : 'transparent', color: activeTab === 'daily' ? '#fff' : '#64748b', border: 'none' }}
               onClick={() => setActiveTab('daily')}
             >
               📅 Daily Report
             </button>
             <button
               className={`btn btn-sm ${activeTab === 'weekly' ? 'btn-primary' : ''}`}
-              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'weekly' ? '#16302B' : 'transparent', color: activeTab === 'weekly' ? '#fff' : '#64748b', border: 'none' }}
+              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'weekly' ? '#005B45' : 'transparent', color: activeTab === 'weekly' ? '#fff' : '#64748b', border: 'none' }}
               onClick={() => setActiveTab('weekly')}
             >
               📆 Weekly Report
             </button>
             <button
               className={`btn btn-sm ${activeTab === 'monthly' ? 'btn-primary' : ''}`}
-              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'monthly' ? '#16302B' : 'transparent', color: activeTab === 'monthly' ? '#fff' : '#64748b', border: 'none' }}
+              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'monthly' ? '#005B45' : 'transparent', color: activeTab === 'monthly' ? '#fff' : '#64748b', border: 'none' }}
               onClick={() => setActiveTab('monthly')}
             >
               🗓️ Monthly Report
             </button>
             <button
               className={`btn btn-sm ${activeTab === 'custom' ? 'btn-primary' : ''}`}
-              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'custom' ? '#16302B' : 'transparent', color: activeTab === 'custom' ? '#fff' : '#64748b', border: 'none' }}
+              style={{ borderRadius: 8, fontWeight: 700, background: activeTab === 'custom' ? '#005B45' : 'transparent', color: activeTab === 'custom' ? '#fff' : '#64748b', border: 'none' }}
               onClick={() => setActiveTab('custom')}
             >
               ⚙️ Custom Date Range
@@ -367,7 +367,7 @@ export default function VehicleReportsPage() {
                   type="date"
                   value={selectedDate}
                   onChange={e => setSelectedDate(e.target.value)}
-                  style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#16302B' }}
+                  style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#005B45' }}
                 />
               </div>
             )}
@@ -379,7 +379,7 @@ export default function VehicleReportsPage() {
                   type="date"
                   value={selectedDate}
                   onChange={e => setSelectedDate(e.target.value)}
-                  style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#16302B' }}
+                  style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#005B45' }}
                 />
               </div>
             )}
@@ -390,7 +390,7 @@ export default function VehicleReportsPage() {
                 <select
                   value={selectedMonth}
                   onChange={e => setSelectedMonth(e.target.value)}
-                  style={{ padding: '6px 12px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#16302B' }}
+                  style={{ padding: '6px 12px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#005B45' }}
                 >
                   {availableMonths.map(m => (
                     <option key={m.month_key} value={m.month_key}>{m.month_label || m.month_key}</option>
@@ -417,7 +417,7 @@ export default function VehicleReportsPage() {
                   style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600 }}
                   required
                 />
-                <button type="submit" className="btn btn-sm btn-primary" style={{ background: '#16302B' }}>Filter</button>
+                <button type="submit" className="btn btn-sm btn-primary" style={{ background: '#005B45' }}>Filter</button>
               </form>
             )}
           </div>
@@ -431,7 +431,7 @@ export default function VehicleReportsPage() {
             <select
               value={selectedVehicle}
               onChange={e => setSelectedVehicle(e.target.value)}
-              style={{ width: '100%', padding: '7px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#16302B' }}
+              style={{ width: '100%', padding: '7px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#005B45' }}
             >
               <option value="all">All Fleet Vehicles</option>
               {vehiclesList.map(v => (
@@ -446,7 +446,7 @@ export default function VehicleReportsPage() {
             <select
               value={selectedEmployee}
               onChange={e => setSelectedEmployee(e.target.value)}
-              style={{ width: '100%', padding: '7px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#16302B' }}
+              style={{ width: '100%', padding: '7px 10px', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 13, fontWeight: 600, color: '#005B45' }}
             >
               <option value="all">All Drivers / Employees</option>
               {employeesList.map(emp => (
@@ -471,12 +471,12 @@ export default function VehicleReportsPage() {
 
       {/* ─── SUMMARY KPI METRICS ROW ─── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14, marginBottom: 24 }}>
-        <div className="card-elevated" style={{ padding: 18, borderRadius: 14, borderLeft: '4px solid #16302B', background: '#fff' }}>
+        <div className="card-elevated" style={{ padding: 18, borderRadius: 14, borderLeft: '4px solid #005B45', background: '#fff' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 11, color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Total Distance</span>
-            <TrendingUp size={18} color="#16302B" />
+            <TrendingUp size={18} color="#005B45" />
           </div>
-          <h3 style={{ margin: '8px 0 0', fontSize: 24, fontWeight: 900, color: '#16302B' }}>
+          <h3 style={{ margin: '8px 0 0', fontSize: 24, fontWeight: 900, color: '#005B45' }}>
             {summary?.total_distance_km ? `${summary.total_distance_km.toLocaleString()} KM` : '0 KM'}
           </h3>
           <span style={{ fontSize: 11, color: '#059669', fontWeight: 600 }}>Total logged distance in period</span>
@@ -574,7 +574,7 @@ export default function VehicleReportsPage() {
                       <td>
                         {row.checkin_time ? (
                           <>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, color: '#16302B' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, color: '#005B45' }}>
                               <Calendar size={13} color="#64748b" />
                               {new Date(row.checkin_time).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                             </div>
@@ -590,8 +590,8 @@ export default function VehicleReportsPage() {
                       <td>
                         {row.checkout_time ? (
                           <>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, color: '#16302B' }}>
-                              <Clock size={13} color="#16302B" />
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, color: '#005B45' }}>
+                              <Clock size={13} color="#005B45" />
                               {new Date(row.checkout_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}
                             </div>
                             {row.duration_minutes ? (
@@ -609,7 +609,7 @@ export default function VehicleReportsPage() {
 
                       {/* 3. Vehicle */}
                       <td>
-                        <div style={{ fontWeight: 800, fontSize: 13, color: '#16302B' }}>
+                        <div style={{ fontWeight: 800, fontSize: 13, color: '#005B45' }}>
                           {row.vehicle_name}
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 3 }}>
@@ -644,7 +644,7 @@ export default function VehicleReportsPage() {
                             />
                           </div>
                           <div>
-                            <div style={{ fontWeight: 700, fontSize: 13, color: '#16302B' }}>{row.employee_name}</div>
+                            <div style={{ fontWeight: 700, fontSize: 13, color: '#005B45' }}>{row.employee_name}</div>
                             <div style={{ fontSize: 10, color: '#64748b', fontWeight: 600 }}>ID: {row.emp_code || 'EMP'}</div>
                           </div>
                         </div>
@@ -652,7 +652,7 @@ export default function VehicleReportsPage() {
 
                       {/* 5. Subah Start (Opening KM) */}
                       <td>
-                        <span style={{ fontWeight: 800, fontSize: 13, color: '#16302B' }}>
+                        <span style={{ fontWeight: 800, fontSize: 13, color: '#005B45' }}>
                           {row.opening_km !== null && row.opening_km !== undefined
                             ? `${parseFloat(row.opening_km).toLocaleString()} km`
                             : '-'}
@@ -662,7 +662,7 @@ export default function VehicleReportsPage() {
                       {/* 6. Sham Close (Closing KM) */}
                       <td>
                         {row.closing_km ? (
-                          <span style={{ fontWeight: 800, fontSize: 13, color: '#16302B' }}>
+                          <span style={{ fontWeight: 800, fontSize: 13, color: '#005B45' }}>
                             {parseFloat(row.closing_km).toLocaleString()} km
                           </span>
                         ) : (
@@ -690,7 +690,7 @@ export default function VehicleReportsPage() {
                       {/* 8. Checkout Location */}
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: '#475569', fontWeight: 500, maxWidth: 180 }}>
-                          <MapPin size={12} color="#16302B" style={{ flexShrink: 0 }} />
+                          <MapPin size={12} color="#005B45" style={{ flexShrink: 0 }} />
                           <span className="truncate" title={row.checkout_location || row.checkin_location}>
                             {row.checkout_location || row.checkin_location || 'Field Duty Location'}
                           </span>
@@ -729,7 +729,7 @@ export default function VehicleReportsPage() {
                                 padding: '3px 7px',
                                 fontSize: 10,
                                 fontWeight: 700,
-                                color: '#16302B',
+                                color: '#005B45',
                                 cursor: 'pointer'
                               }}
                               title="View Opening Meter Photo"
@@ -801,7 +801,7 @@ export default function VehicleReportsPage() {
             onClick={e => e.stopPropagation()}
           >
             <div style={{ padding: '16px 20px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h4 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#16302B' }}>{photoModal.title}</h4>
+              <h4 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: '#005B45' }}>{photoModal.title}</h4>
               <button
                 onClick={() => setPhotoModal(null)}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' }}

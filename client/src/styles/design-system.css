@@ -1,68 +1,70 @@
 /* =========================================================
    SAFE SOLUTIONS — Design System
-   Luxury Executive Palette: Burgundy, Deep Forest Green,
-   Warm Taupe, Black, Off White & White
+   Luxury Enterprise Palette: Emerald Green, Classic Blue,
+   Aqua Splash, Cherry Red, Dark Burgundy, Cream, Warm Taupe,
+   Off White & Deep Green
    ========================================================= */
 
 /* Google Font Import */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
-  /* ─── Primary & Secondary Luxury Palettes ─── */
-  --color-black: #000000;
-  --color-burgundy: #6D0D1A;          /* Primary Burgundy — Active nav, primary CTAs */
-  --color-burgundy-deep: #390517;     /* Deep Burgundy — Hover, dark accent surfaces */
-  --color-white: #FFFFFF;
-  --color-off-white: #E0E0E0;         /* Off White — Neutral info cards, subtle borders */
-  --color-warm-taupe: #A38560;        /* Warm Taupe — Premium accents, badges, highlights */
-  --color-forest-green: #16302B;      /* Deep Forest Green — Sidebar, success, dark cards */
-  --color-near-black-green: #03110D;  /* Near Black Green — Deepest surfaces, sidebar base */
+  /* ─── Exact Reference Palette Tokens ─── */
+  --color-emerald: #005B45;         /* PANTONE 18-5338 TCX Emerald Green */
+  --color-classic-blue: #1F3A5F;    /* PANTONE 19-4052 TCX Classic Blue */
+  --color-aqua-splash: #78D8D0;     /* PANTONE 14-4812 TCX Aqua Splash */
+  --color-cherry: #A50016;          /* PANTONE 22-1567 CHER Cherry Red */
+  --color-dark-burgundy: #390517;   /* Dark Burgundy */
+  --color-cream: #F5DABF;           /* Cream */
+  --color-warm-taupe: #A38560;      /* Warm Taupe */
+  --color-off-white: #E0E0E0;       /* Off White */
+  --color-deep-green: #03110D;      /* Deep Green */
 
   /* Semantic Brand Tokens */
-  --color-primary: #6D0D1A;
-  --color-primary-hover: #390517;
-  --color-accent: #A38560;
-  --color-accent-hover: #8C704E;
-  --color-teal: #16302B;              /* Mapped to Deep Forest Green */
-  --color-teal-hover: #03110D;
-  --color-gold: #A38560;
-  --color-primary-orange: #6D0D1A;    /* Legacy alias mapped to Burgundy */
+  --color-primary: #1F3A5F;         /* Classic Blue */
+  --color-primary-hover: #005B45;   /* Emerald Green */
+  --color-accent: #78D8D0;          /* Aqua Splash */
+  --color-accent-hover: #005B45;
+  --color-teal: #005B45;            /* Emerald Green */
+  --color-teal-hover: #03110D;      /* Deep Green */
+  --color-gold: #A38560;            /* Warm Taupe */
+  --color-primary-orange: #1F3A5F;  /* Legacy alias mapped to Classic Blue */
 
   /* Backgrounds */
-  --bg-app: #ECECEB;                  /* Clean light neutral derived from Off White #E0E0E0 */
+  --bg-app: #EEF1F0;                /* Clean light surface tinted from Off White */
   --bg-primary: #FFFFFF;
-  --bg-secondary: #F4F4F3;            /* Soft light surface */
-  --bg-tertiary: #E0E0E0;             /* Off White */
+  --bg-secondary: #F8F3ED;          /* Soft Cream tint */
+  --bg-tertiary: #E0E0E0;           /* Off White */
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FAFAFA;
-  --bg-sidebar: #03110D;              /* Near Black Green */
+  --bg-card-hover: #FAFDFC;
+  --bg-sidebar: #03110D;            /* Deep Green */
   --bg-glass: #FFFFFF;
   --backdrop-blur: none;
 
   /* Text */
-  --text-primary: #000000;            /* Crisp Black on light surfaces */
-  --text-secondary: #2E3835;          /* Charcoal Forest Slate */
-  --text-tertiary: #5E6663;           /* Muted Slate */
-  --text-inverse: #FFFFFF;            /* Crisp White on dark surfaces */
+  --text-primary: #03110D;          /* Deep Green crisp ink */
+  --text-secondary: #1F3A5F;        /* Classic Blue */
+  --text-tertiary: #5E6B68;         /* Muted Slate */
+  --text-inverse: #FFFFFF;
 
   /* UI State Colors */
-  --color-success: #16302B;           /* Deep Forest Green */
-  --bg-success-light: #E8EEEC;
-  --color-warning: #A38560;           /* Warm Taupe */
-  --bg-warning-light: #F5F0EA;
-  --color-danger: #6D0D1A;            /* Burgundy */
-  --color-error: #6D0D1A;             /* Burgundy */
-  --bg-error-light: #F6ECEE;
-  --color-info: #16302B;              /* Deep Forest Green */
-  --bg-info-light: #E0E0E0;           /* Off White */
+  --color-success: #005B45;         /* Emerald Green */
+  --bg-success-light: #E8F3F0;
+  --color-warning: #A38560;         /* Warm Taupe */
+  --bg-warning-light: #FDF6EE;      /* Cream tint */
+  --color-danger: #A50016;          /* Cherry Red */
+  --color-error: #A50016;           /* Cherry Red */
+  --bg-error-light: #FDF2F3;
+  --color-info: #1F3A5F;            /* Classic Blue */
+  --bg-info-light: #EDF2F7;
 
   /* Borders */
-  --border-color: rgba(3, 17, 13, 0.10);
-  --border-subtle: 1px solid rgba(3, 17, 13, 0.09);
-  --border-medium: 1px solid rgba(3, 17, 13, 0.16);
-  --border-strong: 1px solid rgba(3, 17, 13, 0.28);
-  --glass-border: 1px solid rgba(3, 17, 13, 0.09);
-  --glass-border-dark: 1px solid rgba(163, 133, 96, 0.22);
+  --border-color: rgba(31, 58, 95, 0.12);
+  --border-subtle: 1px solid rgba(31, 58, 95, 0.10);
+  --border-medium: 1px solid rgba(31, 58, 95, 0.18);
+  --border-strong: 1px solid rgba(31, 58, 95, 0.30);
+  --glass-border: 1px solid rgba(31, 58, 95, 0.10);
+  --glass-border-dark: 1px solid rgba(120, 216, 208, 0.24);
 
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
@@ -93,23 +95,23 @@
   --space-12: 3rem;     /* 48px */
   --space-16: 4rem;     /* 64px */
 
-  /* Refined Architectural Radius */
-  --radius-sm: 6px;
+  /* Modern Radius */
+  --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 16px;
   --radius-full: 9999px;
 
-  /* Subtle Enterprise Elevation */
+  /* Subtle Enterprise Shadows */
   --shadow-xs: 0 1px 2px rgba(3, 17, 13, 0.04);
-  --shadow-sm: 0 2px 6px rgba(3, 17, 13, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 6px 18px -4px rgba(3, 17, 13, 0.08), 0 2px 4px rgba(0, 0, 0, 0.03);
-  --shadow-lg: 0 12px 28px -6px rgba(3, 17, 13, 0.12), 0 4px 10px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 44px -10px rgba(3, 17, 13, 0.16), 0 6px 16px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 8px rgba(31, 58, 95, 0.05), 0 1px 2px rgba(3, 17, 13, 0.03);
+  --shadow-md: 0 8px 20px -4px rgba(31, 58, 95, 0.08), 0 2px 6px rgba(3, 17, 13, 0.03);
+  --shadow-lg: 0 14px 32px -6px rgba(31, 58, 95, 0.12), 0 4px 12px rgba(3, 17, 13, 0.04);
+  --shadow-xl: 0 22px 48px -10px rgba(31, 58, 95, 0.16), 0 8px 18px rgba(3, 17, 13, 0.05);
 
   /* Focus Rings */
-  --ring-primary: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(109, 13, 26, 0.28);
-  --ring-accent: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(163, 133, 96, 0.40);
+  --ring-primary: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(120, 216, 208, 0.55);
+  --ring-accent: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(31, 58, 95, 0.30);
 
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -159,12 +161,12 @@ body {
 }
 
 a {
-  color: #6D0D1A;
+  color: #1F3A5F;
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 a:hover {
-  color: #390517;
+  color: #005B45;
 }
 
 img {
@@ -200,11 +202,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(22, 48, 43, 0.25);
+  background: rgba(31, 58, 95, 0.25);
   border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(109, 13, 26, 0.45);
+  background: rgba(0, 91, 69, 0.45);
 }
 
 /* Animations */
@@ -253,13 +255,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 /* Crisp Architectural Card Utilities */
 .glass-panel {
   background: #FFFFFF;
-  border: 1px solid rgba(3, 17, 13, 0.10);
+  border: 1px solid rgba(31, 58, 95, 0.10);
   box-shadow: var(--shadow-sm);
 }
 
 .glass-card {
   background: #FFFFFF;
-  border: 1px solid rgba(3, 17, 13, 0.10);
+  border: 1px solid rgba(31, 58, 95, 0.10);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-base);
@@ -268,7 +270,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 .glass-card:hover {
   background: #FFFFFF;
   box-shadow: var(--shadow-md);
-  border-color: rgba(163, 133, 96, 0.45);
+  border-color: rgba(120, 216, 208, 0.65);
 }
 
 /* Status Badges */
@@ -284,7 +286,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
-.badge-green { background: #E8EEEC; color: #16302B; border: 1px solid rgba(22, 48, 43, 0.22); }
-.badge-orange, .badge-gold { background: #F5F0EA; color: #390517; border: 1px solid rgba(163, 133, 96, 0.35); }
-.badge-red { background: #F6ECEE; color: #6D0D1A; border: 1px solid rgba(109, 13, 26, 0.22); }
-.badge-blue { background: #E0E0E0; color: #000000; border: 1px solid rgba(3, 17, 13, 0.14); }
+.badge-green { background: #E8F3F0; color: #005B45; border: 1px solid rgba(0, 91, 69, 0.25); }
+.badge-orange, .badge-gold { background: #F5DABF; color: #390517; border: 1px solid rgba(163, 133, 96, 0.45); }
+.badge-red { background: #FDF2F3; color: #A50016; border: 1px solid rgba(165, 0, 22, 0.25); }
+.badge-blue { background: rgba(120, 216, 208, 0.25); color: #1F3A5F; border: 1px solid rgba(31, 58, 95, 0.20); }

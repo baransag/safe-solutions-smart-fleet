@@ -238,8 +238,8 @@ export default function FuelPage() {
       {tab === 'submit' && (
         <div style={{ maxWidth: 680, margin: '0 auto' }}>
           <form onSubmit={handleSubmit} className="card-elevated">
-            <h3 style={{ marginBottom: 16, fontWeight: 800, color: '#16302B', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Fuel size={22} color="#6D0D1A" />
+            <h3 style={{ marginBottom: 16, fontWeight: 800, color: '#005B45', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Fuel size={22} color="#1F3A5F" />
               Upload & Verify Fuel Slip
             </h3>
 
@@ -251,8 +251,8 @@ export default function FuelPage() {
 
             {/* 2. Structured Input Fields for User to Type & Verify against Slip */}
             <div style={{ background: '#F8FAFC', padding: 20, borderRadius: 16, border: '1px solid #E2E8F0', marginBottom: 20 }}>
-              <h4 style={{ margin: '0 0 16px', fontSize: 14, fontWeight: 800, color: '#16302B', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <FileText size={16} color="#16302B" />
+              <h4 style={{ margin: '0 0 16px', fontSize: 14, fontWeight: 800, color: '#005B45', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <FileText size={16} color="#005B45" />
                 Fill Slip Details (Check & Match with Photo)
               </h4>
 
@@ -311,7 +311,7 @@ export default function FuelPage() {
                     onChange={(e) => setForm({...form, fuel_amount: e.target.value})}
                     placeholder="e.g. 2940"
                     required
-                    style={{ fontWeight: 800, color: '#16302B' }}
+                    style={{ fontWeight: 800, color: '#005B45' }}
                   />
                 </div>
 
@@ -371,7 +371,7 @@ export default function FuelPage() {
               type="submit"
               className="btn btn-primary btn-lg"
               disabled={submitting || (!processedBlob && !rawBlob)}
-              style={{ width: '100%', padding: '16px', fontWeight: 800, background: '#16302B', borderRadius: 12 }}
+              style={{ width: '100%', padding: '16px', fontWeight: 800, background: '#005B45', borderRadius: 12 }}
             >
               {submitting ? 'Submitting to Database...' : 'Confirm Slip & Submit Fuel Request'}
             </button>
@@ -405,7 +405,7 @@ export default function FuelPage() {
                           type="button"
                           className="btn btn-ghost btn-sm"
                           onClick={() => setPreviewModalImg(f.processed_receipt_url || f.receipt_photo_url)}
-                          style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#16302B', fontWeight: 700 }}
+                          style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#005B45', fontWeight: 700 }}
                         >
                           <ImageIcon size={14} /> View Slip
                         </button>
@@ -418,7 +418,7 @@ export default function FuelPage() {
                       <div style={{ fontSize: 11, color: '#64748b' }}>{f.number_plate}</div>
                     </td>
                     <td>{f.pump_name || 'Station'}</td>
-                    <td><strong style={{ color: '#16302B' }}>Rs {parseFloat(f.fuel_amount).toLocaleString()}</strong></td>
+                    <td><strong style={{ color: '#005B45' }}>Rs {parseFloat(f.fuel_amount).toLocaleString()}</strong></td>
                     <td>{f.liters} L</td>
                     <td>
                       <span className={`badge badge-${f.approval_status === 'approved' ? 'green' : f.approval_status === 'rejected' ? 'red' : 'yellow'}`}>
@@ -454,7 +454,7 @@ export default function FuelPage() {
                   <div className="mobile-card-grid">
                     <div className="mobile-card-cell">
                       <span className="mobile-card-label">Total Amount</span>
-                      <span className="mobile-card-value" style={{ color: '#16302B', fontSize: 13 }}>
+                      <span className="mobile-card-value" style={{ color: '#005B45', fontSize: 13 }}>
                         Rs {parseFloat(f.fuel_amount).toLocaleString()}
                       </span>
                     </div>
@@ -481,7 +481,7 @@ export default function FuelPage() {
                         type="button"
                         className="btn btn-ghost btn-sm"
                         onClick={() => setPreviewModalImg(f.processed_receipt_url || f.receipt_photo_url)}
-                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#16302B', fontWeight: 700 }}
+                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, color: '#005B45', fontWeight: 700 }}
                       >
                         <ImageIcon size={14} /> View Attached Slip
                       </button>
@@ -518,8 +518,8 @@ export default function FuelPage() {
 
           {maintenanceTab === 'form' && (
             <form onSubmit={handleMaintenanceSubmit} className="card-elevated">
-              <h3 style={{ marginBottom: 16, fontWeight: 800, color: '#16302B', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Wrench size={22} color="#6D0D1A" />
+              <h3 style={{ marginBottom: 16, fontWeight: 800, color: '#005B45', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Wrench size={22} color="#1F3A5F" />
                 Add Vehicle Maintenance
               </h3>
 
@@ -532,7 +532,7 @@ export default function FuelPage() {
               {assignment && (
                 <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', padding: 14, borderRadius: 12, marginBottom: 16 }}>
                   <div style={{ fontSize: 12, fontWeight: 700, color: '#1E40AF', marginBottom: 4 }}>Assigned Vehicle</div>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: '#16302B' }}>
+                  <div style={{ fontSize: 14, fontWeight: 800, color: '#005B45' }}>
                     {assignment.vehicle_name} ({assignment.number_plate})
                   </div>
                 </div>
@@ -594,7 +594,7 @@ export default function FuelPage() {
                 type="submit"
                 className="btn btn-primary btn-lg"
                 disabled={submittingMaintenance || !assignment}
-                style={{ width: '100%', padding: '16px', fontWeight: 800, background: '#16302B', borderRadius: 12, marginTop: 12 }}
+                style={{ width: '100%', padding: '16px', fontWeight: 800, background: '#005B45', borderRadius: 12, marginTop: 12 }}
               >
                 {submittingMaintenance ? 'Submitting...' : 'Submit Maintenance Record'}
               </button>
@@ -720,7 +720,7 @@ export default function FuelPage() {
                   </td>
                   <td>{f.vehicle_name} ({f.number_plate})</td>
                   <td>{f.pump_name || 'Station'}</td>
-                  <td><strong style={{ color: '#16302B' }}>Rs {parseFloat(f.fuel_amount).toLocaleString()}</strong></td>
+                  <td><strong style={{ color: '#005B45' }}>Rs {parseFloat(f.fuel_amount).toLocaleString()}</strong></td>
                   <td>{f.liters} L</td>
                   <td><span className="badge badge-yellow">⏳ Pending</span></td>
                   <td style={{ display: 'flex', gap: 6 }}>
@@ -753,9 +753,9 @@ export default function FuelPage() {
             />
             <div id="fuel-preview-fallback" style={{ display: 'none', padding: '32px 16px', color: '#94a3b8' }}>
               <FileText size={48} style={{ margin: '0 auto 12px', display: 'block', opacity: 0.6 }} />
-              <p style={{ margin: 0, fontWeight: 700, color: '#16302B' }}>Fuel receipt verified in system records</p>
+              <p style={{ margin: 0, fontWeight: 700, color: '#005B45' }}>Fuel receipt verified in system records</p>
             </div>
-            <button className="btn btn-primary" onClick={() => setPreviewModalImg(null)} style={{ marginTop: 16, background: '#16302B' }}>
+            <button className="btn btn-primary" onClick={() => setPreviewModalImg(null)} style={{ marginTop: 16, background: '#005B45' }}>
               Close Preview
             </button>
           </div>
