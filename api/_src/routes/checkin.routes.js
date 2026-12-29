@@ -693,8 +693,8 @@ async function logManualAudit(client, { employeeId, action, details, req }) {
   }
 }
 
-// POST /api/checkins/manual-entry - Authorized historical manual check-in and/or check-out
-router.post('/manual-entry', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
+// POST /api/checkins/manual-entry - Authorized historical manual check-in and/or check-out (Boss, Manager, Controller ONLY)
+router.post('/manual-entry', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
   try {
     const {
       vehicle_id,
@@ -958,8 +958,8 @@ router.post('/manual-entry', authenticate, authorize('manager', 'controller', 'b
   }
 });
 
-// POST /api/checkins/manual-checkin - Manual Vehicle Check-in by Manager/Controller (no fake GPS)
-router.post('/manual-checkin', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
+// POST /api/checkins/manual-checkin - Manual Vehicle Check-in (Boss, Manager, Controller ONLY, no fake GPS)
+router.post('/manual-checkin', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
   try {
     const { vehicle_id, employee_id, meter_reading, checkin_time, notes, confirm_overwrite = false } = req.body;
     if (!vehicle_id || !employee_id || meter_reading === undefined) {
@@ -1044,8 +1044,8 @@ router.post('/manual-checkin', authenticate, authorize('manager', 'controller', 
   }
 });
 
-// POST /api/checkins/manual-checkout - Manual Vehicle Check-out by Manager/Controller (no fake GPS)
-router.post('/manual-checkout', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
+// POST /api/checkins/manual-checkout - Manual Vehicle Check-out (Boss, Manager, Controller ONLY, no fake GPS)
+router.post('/manual-checkout', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
   try {
     const { vehicle_id, employee_id, meter_reading, checkout_time, notes } = req.body;
     if (!vehicle_id || !employee_id || meter_reading === undefined) {

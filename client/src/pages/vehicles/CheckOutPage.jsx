@@ -15,8 +15,8 @@ import './CheckInPage.css';
 const STEPS = ['Scan QR', 'Verification', 'Meter Photo', 'Confirm'];
 
 export default function CheckOutPage() {
-  const { user, isAdmin, isController, isManager } = useAuth();
-  const canManualEntry = isAdmin || isController || isManager;
+  const { user } = useAuth();
+  const canManualEntry = ['boss', 'manager', 'controller'].includes((user?.role || '').toLowerCase());
   const [manualModalOpen, setManualModalOpen] = useState(false);
   const toast = useToast();
   const [step, setStep] = useState(0);
