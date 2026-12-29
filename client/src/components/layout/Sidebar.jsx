@@ -73,8 +73,8 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
             aria-label={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
             title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
             style={{
-              background: '#F7F1EA',
-              border: '1px solid #EAE1D7',
+              background: '#E8D9E0',
+              border: '1px solid rgba(103, 6, 38, 0.16)',
               color: '#670626',
               width: 30,
               height: 30,

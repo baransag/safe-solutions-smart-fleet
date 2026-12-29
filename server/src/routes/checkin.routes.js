@@ -693,8 +693,8 @@ async function logManualAudit(client, { employeeId, action, details, req }) {
   }
 }
 
-// POST /api/checkins/manual-entry - Authorized historical manual check-in and/or check-out
-router.post('/manual-entry', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
+// POST /api/checkins/manual-entry - Authorized historical manual check-in and/or check-out (Boss, Manager, Controller ONLY)
+router.post('/manual-entry', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
   try {
     const {
       vehicle_id,
@@ -958,8 +958,8 @@ router.post('/manual-entry', authenticate, authorize('manager', 'controller', 'b
   }
 });
 
-// POST /api/checkins/manual-checkin - Manual Vehicle Check-in by Manager/Controller (no fake GPS)
-router.post('/manual-checkin', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
+// POST /api/checkins/manual-checkin - Manual Vehicle Check-in (Boss, Manager, Controller ONLY, no fake GPS)
+router.post('/manual-checkin', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
   try {
     const { vehicle_id, employee_id, meter_reading, checkin_time, notes, confirm_overwrite = false } = req.body;
     if (!vehicle_id || !employee_id || meter_reading === undefined) {
@@ -1044,8 +1044,8 @@ router.post('/manual-checkin', authenticate, authorize('manager', 'controller', 
   }
 });
 
-// POST /api/checkins/manual-checkout - Manual Vehicle Check-out by Manager/Controller (no fake GPS)
-router.post('/manual-checkout', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
+// POST /api/checkins/manual-checkout - Manual Vehicle Check-out (Boss, Manager, Controller ONLY, no fake GPS)
+router.post('/manual-checkout', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
   try {
     const { vehicle_id, employee_id, meter_reading, checkout_time, notes } = req.body;
     if (!vehicle_id || !employee_id || meter_reading === undefined) {
@@ -1141,6 +1141,181 @@ router.post('/manual-checkout', authenticate, authorize('manager', 'controller',
 
     res.status(201).json({ message: 'Manual vehicle check-out recorded successfully!', checkout: checkout[0], distance_km: distanceKm });
   } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/checkins/open-checkins - List valid check-ins missing a check-out (Boss, Manager, Controller ONLY)
+router.get('/open-checkins', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
+  try {
+    const { rows } = await query(`
+      SELECT
+        vc.id as checkin_id,
+        vc.vehicle_id,
+        vc.employee_id,
+        vc.checkin_time,
+        vc.meter_reading as opening_km,
+        vc.gps_address,
+        vc.notes,
+        vc.status,
+        v.vehicle_id as v_code,
+        v.name as vehicle_name,
+        v.number_plate,
+        e.employee_id as emp_code,
+        e.name as employee_name
+      FROM vehicle_checkins vc
+      JOIN vehicles v ON v.id = vc.vehicle_id
+      JOIN employees e ON e.id = vc.employee_id
+      WHERE NOT EXISTS (
+        SELECT 1 FROM vehicle_checkouts vo WHERE vo.checkin_id = vc.id
+      )
+      ORDER BY vc.checkin_time DESC
+      LIMIT 100
+    `);
+
+    res.json({ openCheckins: rows || [] });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/checkins/add-missing-checkout - Add missing historical checkout to an existing open check-in (Boss, Manager, Controller ONLY)
+router.post('/add-missing-checkout', authenticate, authorize('boss', 'manager', 'controller'), async (req, res, next) => {
+  try {
+    const { checkin_id, checkout_time, closing_meter, reason } = req.body;
+    const cleanCheckinId = parseInt(checkin_id, 10);
+
+    if (!cleanCheckinId || isNaN(cleanCheckinId) || !checkout_time || closing_meter === undefined || closing_meter === '') {
+      return res.status(400).json({ error: 'checkin_id, checkout_time, and closing_meter are required' });
+    }
+
+    const outDate = new Date(checkout_time);
+    if (isNaN(outDate.getTime())) {
+      return res.status(400).json({ error: 'Invalid check-out date/time' });
+    }
+    if (outDate.getTime() > Date.now() + 5 * 60 * 1000) {
+      return res.status(400).json({ error: 'Check-out date/time cannot be in the future' });
+    }
+
+    const closingVal = parseFloat(closing_meter);
+    if (isNaN(closingVal) || closingVal < 0) {
+      return res.status(400).json({ error: 'Valid closing meter reading is required' });
+    }
+
+    const manualNote = buildManualNote(reason || 'Missing checkout added later', req.user.name);
+
+    const result = await transaction(async (client) => {
+      // 1. Fetch original check-in (preserve it unchanged except status)
+      const { rows: checkinRows } = await client.query(
+        `SELECT * FROM vehicle_checkins WHERE id = $1`,
+        [cleanCheckinId]
+      );
+      if (checkinRows.length === 0) {
+        throw Object.assign(new Error('Original check-in record not found'), { status: 404 });
+      }
+      const checkin = checkinRows[0];
+
+      // 2. Ensure no checkout already exists for this check-in
+      const { rows: existingOut } = await client.query(
+        `SELECT id FROM vehicle_checkouts WHERE checkin_id = $1 LIMIT 1`,
+        [cleanCheckinId]
+      );
+      if (existingOut.length > 0) {
+        throw Object.assign(new Error('This check-in already has a recorded checkout'), { status: 409 });
+      }
+
+      // 3. Validate checkout time is strictly after original check-in time
+      const origInDate = new Date(checkin.checkin_time);
+      if (outDate.getTime() <= origInDate.getTime()) {
+        throw Object.assign(new Error('Check-out date/time must be after the original check-in date/time'), { status: 400 });
+      }
+
+      // 4. Validate meter reading against original opening reading
+      const openingKm = parseFloat(checkin.meter_reading || 0);
+      if (closingVal < openingKm) {
+        throw Object.assign(
+          new Error(`Closing meter (${closingVal} KM) cannot be less than original check-in reading (${openingKm} KM)`),
+          { status: 400 }
+        );
+      }
+
+      const distanceKm = Math.max(0, +(closingVal - openingKm).toFixed(2));
+      const durationMinutes = Math.max(0, Math.round((outDate.getTime() - origInDate.getTime()) / (1000 * 60)));
+
+      // 5. Insert manual checkout without fabricating GPS
+      const { rows: checkoutRows } = await client.query(
+        `INSERT INTO vehicle_checkouts (
+          checkin_id, vehicle_id, employee_id, checkout_time,
+          meter_reading, opening_km, closing_km, distance_km, duration_minutes,
+          gps_lat, gps_lng, gps_address, ocr_raw_text, notes, is_confirmed
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NULL, NULL, 'GPS Unavailable (Manual Entry)', 'MANUAL_ENTRY', $10, true)
+        RETURNING *`,
+        [
+          cleanCheckinId,
+          checkin.vehicle_id,
+          checkin.employee_id,
+          outDate.toISOString(),
+          closingVal,
+          openingKm,
+          closingVal,
+          distanceKm,
+          durationMinutes,
+          manualNote
+        ]
+      );
+
+      // 6. Mark original check-in status completed (without altering its time, meter, GPS, or notes)
+      await client.query(`UPDATE vehicle_checkins SET status = 'completed' WHERE id = $1`, [cleanCheckinId]);
+
+      // 7. Update vehicle current_meter only if this checkout is the latest recorded activity
+      const { rows: newerRows } = await client.query(
+        `SELECT id FROM vehicle_checkins WHERE vehicle_id = $1 AND checkin_time > $2 LIMIT 1`,
+        [checkin.vehicle_id, outDate.toISOString()]
+      );
+      if (newerRows.length === 0) {
+        await client.query('UPDATE vehicles SET current_meter = $1, updated_at = NOW() WHERE id = $2', [closingVal, checkin.vehicle_id]);
+      }
+
+      // 8. Meter log
+      await client.query(
+        `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
+         VALUES ($1, $2, $3, 'manual_checkout', $4, 'vehicle_checkouts')`,
+        [checkin.vehicle_id, checkin.employee_id, closingVal, checkoutRows[0].id]
+      );
+
+      // 9. Audit log preserving management user identity & entry timestamp
+      await logManualAudit(client, {
+        employeeId: req.user.id,
+        action: 'MANUAL_MISSING_CHECKOUT',
+        req,
+        details: {
+          checkin_id: cleanCheckinId,
+          vehicle_id: checkin.vehicle_id,
+          target_employee_id: checkin.employee_id,
+          original_checkin_time: checkin.checkin_time,
+          opening_km: openingKm,
+          checkout_time: outDate.toISOString(),
+          closing_km: closingVal,
+          distance_km: distanceKm,
+          entered_by: req.user.name,
+          entered_by_role: req.user.role,
+          entered_at: new Date().toISOString(),
+          reason: manualNote
+        }
+      });
+
+      return checkoutRows[0];
+    });
+
+    res.status(201).json({
+      message: 'Missing checkout added successfully',
+      manual_entry: true,
+      checkout: result
+    });
+  } catch (err) {
+    if (err.status) {
+      return res.status(err.status).json({ error: err.message });
+    }
     next(err);
   }
 });

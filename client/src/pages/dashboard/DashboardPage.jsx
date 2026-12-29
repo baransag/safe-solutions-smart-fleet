@@ -5,6 +5,7 @@ import api from '../../services/api';
 import HeroSection from '../../components/vehicle/HeroSection';
 import LeaveRequestModal from '../../components/attendance/LeaveRequestModal';
 import ManualManagementOpsModal from '../../components/common/ManualManagementOpsModal';
+import ManualVehicleEntryModal from '../../components/vehicle/ManualVehicleEntryModal';
 import {
   Car, ClipboardCheck, Route, Fuel, AlertTriangle, Wrench,
   TrendingUp, Users, Clock, MapPin, CheckCircle2, XCircle,
@@ -83,15 +84,13 @@ export default function DashboardPage() {
     <div className="page dashboard-page">
       {/* ─── COMMAND CENTER TOP GREETING HEADER ─── */}
       <div
-        className="animate-fade-in"
+        className="glass-card animate-fade-in"
         style={{
           padding: '24px 28px',
           marginBottom: 24,
-          borderRadius: 16,
-          background: '#FFFFFF',
-          border: '1px solid #EAE1D7',
-          borderLeft: '5px solid #670626',
-          boxShadow: '0 4px 16px rgba(26, 21, 23, 0.05)'
+          borderRadius: 18,
+          background: 'rgba(255, 255, 255, 0.78)',
+          borderLeft: '5px solid #670626'
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
@@ -99,26 +98,26 @@ export default function DashboardPage() {
             <img
               src="/assets/images/logo.jpeg"
               alt="Safe Solutions Logo"
-              style={{ width: 54, height: 54, borderRadius: 12, objectFit: 'contain', background: '#F7F1EA', padding: 4, border: '1px solid #EAE1D7' }}
+              style={{ width: 54, height: 54, borderRadius: 12, objectFit: 'contain', background: '#F7F4F0', padding: 4, border: '1px solid rgba(24, 21, 22, 0.08)' }}
             />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#1A1517' }}>
+                <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#181516' }}>
                   Welcome back, {user?.name || 'Commander'}
                 </h1>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 9999, background: '#F4E6EA', border: '1px solid rgba(103, 6, 38, 0.20)', color: '#670626', fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 9999, background: '#E5EFEB', border: '1px solid rgba(30, 90, 70, 0.20)', color: '#1E5A46', fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#1E5A46', display: 'inline-block' }} /> Live System Active
                 </span>
               </div>
-              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#4D4346', fontWeight: 500 }}>
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#474042', fontWeight: 500 }}>
                 SAFE SOLUTIONS FleetOps • Real-Time Database Synchronized Operations
               </p>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ textAlign: 'right', padding: '8px 14px', borderRadius: 12, background: '#F7F1EA', border: '1px solid #EAE1D7' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#1A1517' }}>28°C Clear Skies</div>
+            <div style={{ textAlign: 'right', padding: '8px 14px', borderRadius: 12, background: '#DCE8F0', border: '1px solid rgba(43, 76, 101, 0.14)' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#181516' }}>28°C Clear Skies</div>
               <div style={{ fontSize: 11, color: '#670626', fontWeight: 600 }}>{todayStr} • Faisalabad, Pakistan</div>
             </div>
           </div>
@@ -129,7 +128,7 @@ export default function DashboardPage() {
       {isEmployee ? (
         <EmployeeDashboard data={data} navigate={navigate} />
       ) : (
-        <EnterpriseDashboard data={data} navigate={navigate} />
+        <EnterpriseDashboard data={data} navigate={navigate} user={user} />
       )}
 
       {/* ─── HERO ANNOUNCEMENTS CMS ─── */}
@@ -317,12 +316,14 @@ function EmployeeDashboard({ data, navigate }) {
   );
 }
 
-function EnterpriseDashboard({ data, navigate }) {
+function EnterpriseDashboard({ data, navigate, user }) {
   if (!data) return null;
 
   const [historySearch, setHistorySearch] = useState('');
   const [photoModal, setPhotoModal] = useState(null);
   const [manualOpsOpen, setManualOpsOpen] = useState(false);
+  const [missingCheckoutTarget, setMissingCheckoutTarget] = useState(null);
+  const canManageManual = ['boss', 'manager', 'controller'].includes((user?.role || '').toLowerCase());
 
   const empAtt = data.employeeAttendance || {};
   const vehicles = data.vehicles || {};
@@ -705,9 +706,21 @@ function EnterpriseDashboard({ data, navigate }) {
                       </div>
                     </td>
                     <td>
-                      <span className={`badge badge-${row.checkin_status === 'completed' ? 'green' : row.checkin_status === 'active' ? 'yellow' : 'blue'}`} style={{ fontSize: 11 }}>
-                        {row.checkin_status === 'completed' ? '✅ Completed' : row.checkin_status === 'active' ? '🚗 In Transit' : '⏳ Awaiting Check-In'}
-                      </span>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+                        <span className={`badge badge-${row.checkin_status === 'completed' ? 'green' : !row.checkout_time && row.checkin_time ? 'red' : 'blue'}`} style={{ fontSize: 11 }}>
+                          {row.checkin_status === 'completed' ? '✅ Completed' : !row.checkout_time && row.checkin_time ? '⚠️ Checkout Missing' : '⏳ Awaiting Check-In'}
+                        </span>
+                        {canManageManual && !row.checkout_time && row.checkin_id && (
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-secondary"
+                            style={{ padding: '3px 8px', fontSize: 10.5, minHeight: 26 }}
+                            onClick={() => setMissingCheckoutTarget(row.checkin_id)}
+                          >
+                            + Add Missing Checkout
+                          </button>
+                        )}
+                      </div>
                     </td>
                     <td>
                       {row.checkin_meter_photo || row.checkout_meter_photo ? (
@@ -738,6 +751,14 @@ function EnterpriseDashboard({ data, navigate }) {
           </table>
         </div>
       </div>
+
+      {/* Manual Vehicle Missing Checkout Modal */}
+      <ManualVehicleEntryModal
+        isOpen={Boolean(missingCheckoutTarget)}
+        initialMode="missing_checkout"
+        initialCheckinId={missingCheckoutTarget}
+        onClose={() => setMissingCheckoutTarget(null)}
+      />
 
       {/* Inspection Photo Modal */}
       {photoModal && (
