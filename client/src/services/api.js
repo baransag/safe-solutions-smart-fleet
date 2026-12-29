@@ -51,7 +51,10 @@ class ApiService {
         return data;
       }
 
-      throw new Error(data.error || data.message || `Request failed with status ${response.status}`);
+      const err = new Error(data.error || data.message || `Request failed with status ${response.status}`);
+      err.status = response.status;
+      err.data = data;
+      throw err;
     } catch (netErr) {
       console.error(`API Error [${endpoint}]:`, netErr.message);
       throw netErr;

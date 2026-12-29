@@ -9,12 +9,15 @@ import {
 } from 'lucide-react';
 import gpsTracker from '../../services/gpsTracker';
 import { toggleCameraTorch } from '../../utils/torchHelper';
+import ManualVehicleEntryModal from '../../components/vehicle/ManualVehicleEntryModal';
 import './CheckInPage.css';
 
 const STEPS = ['Scan QR', 'Verification', 'Meter Photo', 'Confirm'];
 
 export default function CheckOutPage() {
-  const { user } = useAuth();
+  const { user, isAdmin, isController, isManager } = useAuth();
+  const canManualEntry = isAdmin || isController || isManager;
+  const [manualModalOpen, setManualModalOpen] = useState(false);
   const toast = useToast();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -254,7 +257,7 @@ export default function CheckOutPage() {
           </div>
 
           <div style={{ marginTop: 24, display: 'flex', gap: 12, justifyContent: 'center' }}>
-            <a href="/dashboard" className="btn btn-primary" style={{ background: '#466B5F' }}>Go to Dashboard</a>
+            <a href="/dashboard" className="btn btn-primary" style={{ background: '#1E5A46' }}>Go to Dashboard</a>
             <a href="/attendance" className="btn btn-secondary">View Attendance</a>
           </div>
         </div>
@@ -270,11 +273,17 @@ export default function CheckOutPage() {
           <AlertTriangle size={48} style={{ color: 'var(--color-warning)' }} />
           <h2>No Active Vehicle Check-in</h2>
           <p>You haven't completed morning vehicle check-in today. Please complete Check-In first.</p>
-          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 'var(--space-4)' }}>
-            <a href="/check-in" className="btn btn-primary" style={{ background: '#466B5F' }}>Go to Vehicle Check-In</a>
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
+            <a href="/check-in" className="btn btn-primary">Go to Vehicle Check-In</a>
             <a href="/dashboard" className="btn btn-secondary">Dashboard</a>
+            {canManualEntry && (
+              <button type="button" className="btn btn-secondary" onClick={() => setManualModalOpen(true)}>
+                Manual Entry
+              </button>
+            )}
           </div>
         </div>
+        <ManualVehicleEntryModal isOpen={manualModalOpen} defaultIncludeCheckout={true} onClose={() => setManualModalOpen(false)} onSuccess={checkTodayStatus} />
       </div>
     );
   }
@@ -290,7 +299,15 @@ export default function CheckOutPage() {
           <h1 className="page-title">Vehicle Check-out</h1>
           <p className="page-description">Evening vehicle return & meter closing verification</p>
         </div>
+        {canManualEntry && (
+          <div className="page-actions">
+            <button type="button" className="btn btn-secondary" onClick={() => setManualModalOpen(true)}>
+              Manual Entry
+            </button>
+          </div>
+        )}
       </div>
+      <ManualVehicleEntryModal isOpen={manualModalOpen} defaultIncludeCheckout={true} onClose={() => setManualModalOpen(false)} onSuccess={checkTodayStatus} />
 
       {/* Stepper (Identical to Check-In) */}
       <div className="stepper">
@@ -332,14 +349,14 @@ export default function CheckOutPage() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: '#64748b' }}>Plate:</span>
-                <strong style={{ color: '#34393B' }}>{scannedVehicle?.numberPlate || assignment?.number_plate}</strong>
+                <strong style={{ color: '#1A1517' }}>{scannedVehicle?.numberPlate || assignment?.number_plate}</strong>
               </div>
             </div>
             <button
               className="btn btn-primary btn-lg"
               onClick={captureVerification}
               disabled={loading}
-              style={{ width: '100%', marginTop: 'var(--space-2)', background: '#466B5F' }}
+              style={{ width: '100%', marginTop: 'var(--space-2)', background: '#1E5A46' }}
             >
               {loading ? <><Loader2 size={18} className="animate-spin" /> Verifying Device Link...</> : <><ShieldCheck size={18} /> Confirm Device & Location</>}
             </button>
@@ -369,11 +386,11 @@ export default function CheckOutPage() {
             )}
 
             <div className="form-group" style={{ marginTop: 'var(--space-4)' }}>
-              <div style={{ background: 'rgba(159, 178, 172, 0.06)', border: '1px solid rgba(159, 178, 172, 0.2)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)', marginBottom: 'var(--space-3)', textAlign: 'center' }}>
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, color: '#466B5F', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ background: 'rgba(103, 6, 38, 0.06)', border: '1px solid rgba(103, 6, 38, 0.2)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)', marginBottom: 'var(--space-3)', textAlign: 'center' }}>
+                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, color: '#1E5A46', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   🤖 AI OCR Closing Meter Reading
                 </span>
-                <div style={{ fontSize: '24px', fontWeight: 900, color: '#466B5F', margin: '4px 0' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#1E5A46', margin: '4px 0' }}>
                   {meterReading} KM
                 </div>
                 <span style={{ fontSize: 'var(--text-xs)', color: '#10B981', fontWeight: 600 }}>
@@ -389,7 +406,7 @@ export default function CheckOutPage() {
                 placeholder="Confirm closing odometer reading"
                 value={meterReading}
                 onChange={(e) => setMeterReading(e.target.value)}
-                style={{ fontSize: 'var(--text-xl)', fontWeight: 700, textAlign: 'center', borderColor: '#466B5F' }}
+                style={{ fontSize: 'var(--text-xl)', fontWeight: 700, textAlign: 'center', borderColor: '#1E5A46' }}
               />
             </div>
 
@@ -437,7 +454,7 @@ export default function CheckOutPage() {
               className="btn btn-primary btn-lg"
               onClick={handleSubmit}
               disabled={loading || !meterReading}
-              style={{ width: '100%', marginTop: 'var(--space-6)', background: '#466B5F' }}
+              style={{ width: '100%', marginTop: 'var(--space-6)', background: '#1E5A46' }}
             >
               {loading ? 'Submitting Check-out...' : 'Submit Vehicle Check-out'}
             </button>
@@ -546,7 +563,7 @@ function QRScanner({ onScan, assignment, verifying }) {
       />
 
       {verifying && (
-        <div style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)', fontWeight: 600, color: '#466B5F' }}>
+        <div style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)', fontWeight: 600, color: '#1E5A46' }}>
           Verifying vehicle QR code with server...
         </div>
       )}
@@ -723,7 +740,7 @@ function CameraCapture({ onCapture, defaultFacing = 'environment' }) {
       </div>
       {active && (
         <div style={{ display: 'flex', gap: 'var(--space-2)', maxWidth: 400, margin: 'var(--space-4) auto 0' }}>
-          <button className="btn btn-primary btn-lg" onClick={capture} style={{ flex: 1, background: '#466B5F' }}>
+          <button className="btn btn-primary btn-lg" onClick={capture} style={{ flex: 1, background: '#1E5A46' }}>
             <Camera size={18} /> Capture Photo
           </button>
           <button type="button" className="btn btn-outline btn-lg" onClick={toggleCamera} style={{ width: 50, padding: 0 }} title="Flip Camera">

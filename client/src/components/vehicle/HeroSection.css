@@ -1,21 +1,16 @@
 .hero-section {
   position: relative;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   margin-bottom: var(--space-8);
   height: 350px;
-  background: linear-gradient(135deg, #34393B 0%, #4E665E 58%, #5D0D18 100%);
-  border: 1px solid rgba(159, 178, 172, 0.35);
-  box-shadow: var(--shadow-lg);
+  background: #670626;
+  border: 1px solid #EAE1D7;
+  box-shadow: var(--shadow-md);
 }
 
 .hero-bg-gradient {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 20% 80%, rgba(159, 178, 172, 0.18) 0%, transparent 52%),
-    radial-gradient(ellipse at 85% 20%, rgba(235, 171, 154, 0.16) 0%, transparent 50%);
-  pointer-events: none;
+  display: none;
 }
 
 .hero-content {
@@ -38,10 +33,10 @@
   align-items: center;
   gap: var(--space-2);
   padding: 4px 14px;
-  background: rgba(255, 249, 235, 0.16);
-  border: 1px solid rgba(236, 217, 201, 0.42);
+  background: #F7F1EA;
+  border: 1px solid #EAE1D7;
   border-radius: 9999px;
-  color: #FFF9EB;
+  color: #670626;
   font-size: var(--text-xs);
   font-weight: 700;
   margin-bottom: var(--space-4);
@@ -51,7 +46,7 @@
 .hero-heading {
   font-size: var(--text-4xl);
   font-weight: 800;
-  color: #FFF9EB;
+  color: #FFFFFF;
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin-bottom: var(--space-4);
@@ -59,10 +54,7 @@
 }
 
 .hero-heading-accent {
-  background: linear-gradient(135deg, #ECD9C9, #EBAB9A);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #F7F1EA;
 }
 
 .hero-description {

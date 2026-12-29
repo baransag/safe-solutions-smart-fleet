@@ -667,106 +667,477 @@ router.get('/all-today', authenticate, async (req, res, next) => {
   }
 });
 
-// POST /api/checkins/manual-checkin - Manual Vehicle Check-in by Manager/Controller
+// Helper: format manual entry note clearly
+function buildManualNote(reason, actorName) {
+  const cleanReason = (reason || 'Forgot to check in/out').trim();
+  if (cleanReason.startsWith('[Manual Entry]')) return cleanReason;
+  return `[Manual Entry] ${cleanReason} (By ${actorName || 'Admin'})`;
+}
+
+// Helper: log manual entry/correction to system_logs audit history
+async function logManualAudit(client, { employeeId, action, details, req }) {
+  try {
+    await client.query(
+      `INSERT INTO system_logs (employee_id, action, module, details, ip_address, user_agent, level)
+       VALUES ($1, $2, 'checkins', $3, $4, $5, 'info')`,
+      [
+        employeeId,
+        action,
+        JSON.stringify(details),
+        req.ip || null,
+        req.headers?.['user-agent'] || null
+      ]
+    );
+  } catch (logErr) {
+    console.warn('Manual audit log warning (non-fatal):', logErr.message);
+  }
+}
+
+// POST /api/checkins/manual-entry - Authorized historical manual check-in and/or check-out
+router.post('/manual-entry', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
+  try {
+    const {
+      vehicle_id,
+      employee_id,
+      checkin_time,
+      opening_meter,
+      include_checkout = false,
+      checkout_time,
+      closing_meter,
+      reason,
+      confirm_overwrite = false
+    } = req.body;
+
+    const cleanVehicleId = parseInt(vehicle_id, 10);
+    const cleanEmployeeId = parseInt(employee_id, 10);
+    if (!cleanVehicleId || isNaN(cleanVehicleId) || !cleanEmployeeId || isNaN(cleanEmployeeId)) {
+      return res.status(400).json({ error: 'Valid vehicle_id and employee_id are required' });
+    }
+    if (!checkin_time) {
+      return res.status(400).json({ error: 'Actual check-in date and time are required' });
+    }
+
+    const inDate = new Date(checkin_time);
+    if (isNaN(inDate.getTime())) {
+      return res.status(400).json({ error: 'Invalid check-in date/time' });
+    }
+    const now = new Date();
+    if (inDate.getTime() > now.getTime() + 5 * 60 * 1000) {
+      return res.status(400).json({ error: 'Check-in date/time cannot be in the future' });
+    }
+
+    const openingVal = parseFloat(opening_meter);
+    if (opening_meter === undefined || opening_meter === '' || isNaN(openingVal) || openingVal < 0) {
+      return res.status(400).json({ error: 'Valid opening meter reading is required' });
+    }
+
+    let outDate = null;
+    let closingVal = null;
+    if (include_checkout) {
+      if (!checkout_time) {
+        return res.status(400).json({ error: 'Check-out date and time are required when including check-out' });
+      }
+      outDate = new Date(checkout_time);
+      if (isNaN(outDate.getTime())) {
+        return res.status(400).json({ error: 'Invalid check-out date/time' });
+      }
+      if (outDate.getTime() > now.getTime() + 5 * 60 * 1000) {
+        return res.status(400).json({ error: 'Check-out date/time cannot be in the future' });
+      }
+      if (outDate.getTime() <= inDate.getTime()) {
+        return res.status(400).json({ error: 'Check-out time must be after check-in time' });
+      }
+      closingVal = parseFloat(closing_meter);
+      if (closing_meter === undefined || closing_meter === '' || isNaN(closingVal) || closingVal < 0) {
+        return res.status(400).json({ error: 'Valid closing meter reading is required' });
+      }
+      if (closingVal < openingVal) {
+        return res.status(400).json({ error: `Closing KM (${closingVal}) cannot be less than Opening KM (${openingVal})` });
+      }
+    }
+
+    const targetDateStr = inDate.toISOString().split('T')[0];
+    const manualNote = buildManualNote(reason, req.user.name);
+
+    const result = await transaction(async (client) => {
+      // 1. Validate vehicle & assignment rules
+      const { rows: assignmentRows } = await client.query(
+        `SELECT va.id, v.name as vehicle_name, v.number_plate
+         FROM vehicle_assignments va
+         JOIN vehicles v ON v.id = va.vehicle_id
+         WHERE va.vehicle_id = $1 AND va.employee_id = $2 AND va.is_current = true`,
+        [cleanVehicleId, cleanEmployeeId]
+      );
+
+      if (assignmentRows.length === 0) {
+        throw Object.assign(
+          new Error('Selected employee is not currently assigned to this vehicle'),
+          { status: 403 }
+        );
+      }
+
+      // 2. Check for existing check-in on that historical date
+      const { rows: existingCheckins } = await client.query(
+        `SELECT vc.*, vo.id as existing_checkout_id, vo.checkout_time as existing_checkout_time, vo.meter_reading as existing_closing_km
+         FROM vehicle_checkins vc
+         LEFT JOIN vehicle_checkouts vo ON vo.checkin_id = vc.id
+         WHERE vc.vehicle_id = $1 AND vc.employee_id = $2 AND vc.checkin_time::date = $3
+         ORDER BY vc.checkin_time DESC LIMIT 1`,
+        [cleanVehicleId, cleanEmployeeId, targetDateStr]
+      );
+
+      if (existingCheckins.length > 0 && !confirm_overwrite) {
+        const err = new Error(`A check-in record already exists for ${targetDateStr}. Confirm to update it.`);
+        err.status = 409;
+        err.conflict = true;
+        err.existing = existingCheckins[0];
+        throw err;
+      }
+
+      let checkinRow;
+      let actionType = 'MANUAL_VEHICLE_CHECKIN';
+
+      if (existingCheckins.length > 0 && confirm_overwrite) {
+        actionType = 'MANUAL_VEHICLE_CORRECTION';
+        const prev = existingCheckins[0];
+        const { rows: updated } = await client.query(
+          `UPDATE vehicle_checkins
+           SET checkin_time = $1,
+               meter_reading = $2,
+               gps_lat = NULL,
+               gps_lng = NULL,
+               gps_address = 'GPS Unavailable (Manual Entry)',
+               ocr_raw_text = 'MANUAL_ENTRY',
+               notes = $3,
+               status = $4,
+               is_confirmed = true
+           WHERE id = $5
+           RETURNING *`,
+          [inDate.toISOString(), openingVal, manualNote, include_checkout ? 'completed' : prev.status, prev.id]
+        );
+        checkinRow = updated[0];
+
+        await logManualAudit(client, {
+          employeeId: req.user.id,
+          action: actionType,
+          req,
+          details: {
+            vehicle_id: cleanVehicleId,
+            target_employee_id: cleanEmployeeId,
+            date: targetDateStr,
+            previous_checkin_time: prev.checkin_time,
+            previous_opening_km: prev.meter_reading,
+            new_checkin_time: inDate.toISOString(),
+            new_opening_km: openingVal,
+            reason: manualNote
+          }
+        });
+      } else {
+        const { rows: inserted } = await client.query(
+          `INSERT INTO vehicle_checkins (
+            vehicle_id, employee_id, checkin_time, meter_reading,
+            gps_lat, gps_lng, gps_address, ocr_raw_text, notes, status, is_confirmed
+          ) VALUES ($1, $2, $3, $4, NULL, NULL, 'GPS Unavailable (Manual Entry)', 'MANUAL_ENTRY', $5, $6, true)
+          RETURNING *`,
+          [cleanVehicleId, cleanEmployeeId, inDate.toISOString(), openingVal, manualNote, include_checkout ? 'completed' : 'active']
+        );
+        checkinRow = inserted[0];
+
+        await client.query(
+          `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
+           VALUES ($1, $2, $3, 'manual_checkin', $4, 'vehicle_checkins')`,
+          [cleanVehicleId, cleanEmployeeId, openingVal, checkinRow.id]
+        );
+
+        await logManualAudit(client, {
+          employeeId: req.user.id,
+          action: actionType,
+          req,
+          details: {
+            vehicle_id: cleanVehicleId,
+            target_employee_id: cleanEmployeeId,
+            date: targetDateStr,
+            checkin_time: inDate.toISOString(),
+            opening_km: openingVal,
+            reason: manualNote
+          }
+        });
+      }
+
+      let checkoutRow = null;
+      if (include_checkout) {
+        const distanceKm = Math.max(0, +(closingVal - openingVal).toFixed(2));
+        const durationMinutes = Math.max(0, Math.round((outDate.getTime() - inDate.getTime()) / (1000 * 60)));
+
+        const { rows: existingOut } = await client.query(
+          `SELECT * FROM vehicle_checkouts WHERE checkin_id = $1 LIMIT 1`,
+          [checkinRow.id]
+        );
+
+        if (existingOut.length > 0) {
+          const { rows: updatedOut } = await client.query(
+            `UPDATE vehicle_checkouts
+             SET checkout_time = $1,
+                 meter_reading = $2,
+                 opening_km = $3,
+                 closing_km = $4,
+                 distance_km = $5,
+                 duration_minutes = $6,
+                 gps_lat = NULL,
+                 gps_lng = NULL,
+                 gps_address = 'GPS Unavailable (Manual Entry)',
+                 ocr_raw_text = 'MANUAL_ENTRY',
+                 notes = $7,
+                 is_confirmed = true
+             WHERE id = $8
+             RETURNING *`,
+            [outDate.toISOString(), closingVal, openingVal, closingVal, distanceKm, durationMinutes, manualNote, existingOut[0].id]
+          );
+          checkoutRow = updatedOut[0];
+        } else {
+          const { rows: insertedOut } = await client.query(
+            `INSERT INTO vehicle_checkouts (
+              checkin_id, vehicle_id, employee_id, checkout_time,
+              meter_reading, opening_km, closing_km, distance_km, duration_minutes,
+              gps_lat, gps_lng, gps_address, ocr_raw_text, notes, is_confirmed
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NULL, NULL, 'GPS Unavailable (Manual Entry)', 'MANUAL_ENTRY', $10, true)
+            RETURNING *`,
+            [checkinRow.id, cleanVehicleId, cleanEmployeeId, outDate.toISOString(), closingVal, openingVal, closingVal, distanceKm, durationMinutes, manualNote]
+          );
+          checkoutRow = insertedOut[0];
+
+          await client.query(
+            `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
+             VALUES ($1, $2, $3, 'manual_checkout', $4, 'vehicle_checkouts')`,
+            [cleanVehicleId, cleanEmployeeId, closingVal, checkoutRow.id]
+          );
+        }
+
+        await logManualAudit(client, {
+          employeeId: req.user.id,
+          action: 'MANUAL_VEHICLE_CHECKOUT',
+          req,
+          details: {
+            vehicle_id: cleanVehicleId,
+            target_employee_id: cleanEmployeeId,
+            checkout_time: outDate.toISOString(),
+            closing_km: closingVal,
+            distance_km: distanceKm,
+            reason: manualNote
+          }
+        });
+      }
+
+      // Only update vehicles.current_meter if this entry is the latest recorded activity for this vehicle
+      const { rows: newerRows } = await client.query(
+        `SELECT id FROM vehicle_checkins WHERE vehicle_id = $1 AND checkin_time > $2 LIMIT 1`,
+        [cleanVehicleId, (outDate || inDate).toISOString()]
+      );
+      if (newerRows.length === 0) {
+        const latestMeter = closingVal !== null ? closingVal : openingVal;
+        await client.query('UPDATE vehicles SET current_meter = $1, updated_at = NOW() WHERE id = $2', [latestMeter, cleanVehicleId]);
+      }
+
+      return { checkin: checkinRow, checkout: checkoutRow };
+    });
+
+    res.status(201).json({
+      message: 'Manual vehicle entry recorded successfully',
+      manual_entry: true,
+      ...result
+    });
+  } catch (err) {
+    if (err.status) {
+      return res.status(err.status).json({
+        error: err.message,
+        conflict: Boolean(err.conflict),
+        existing: err.existing || null
+      });
+    }
+    next(err);
+  }
+});
+
+// POST /api/checkins/manual-checkin - Manual Vehicle Check-in by Manager/Controller (no fake GPS)
 router.post('/manual-checkin', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
   try {
-    const { vehicle_id, employee_id, meter_reading, checkin_time, notes } = req.body;
+    const { vehicle_id, employee_id, meter_reading, checkin_time, notes, confirm_overwrite = false } = req.body;
     if (!vehicle_id || !employee_id || meter_reading === undefined) {
       return res.status(400).json({ error: 'vehicle_id, employee_id, and meter_reading are required' });
     }
 
+    const inDate = checkin_time ? new Date(checkin_time) : new Date();
+    if (isNaN(inDate.getTime()) || inDate.getTime() > Date.now() + 5 * 60 * 1000) {
+      return res.status(400).json({ error: 'Invalid or future check-in date/time' });
+    }
+
     const meterVal = parseFloat(meter_reading);
-    const inTime = checkin_time ? new Date(checkin_time).toISOString() : new Date().toISOString();
+    const targetDateStr = inDate.toISOString().split('T')[0];
+    const manualNote = buildManualNote(notes, req.user.name);
 
-    const { rows: checkin } = await query(
-      `INSERT INTO vehicle_checkins (
-        vehicle_id, employee_id, checkin_time, meter_reading,
-        gps_lat, gps_lng, gps_address, status, is_confirmed
-      ) VALUES ($1, $2, $3, $4, 31.4504, 73.1350, $5, 'active', true)
-      RETURNING *`,
-      [vehicle_id, employee_id, inTime, meterVal, notes || 'Manual Check-in by Management']
+    const { rows: assignmentRows } = await query(
+      `SELECT id FROM vehicle_assignments WHERE vehicle_id = $1 AND employee_id = $2 AND is_current = true`,
+      [vehicle_id, employee_id]
     );
+    if (assignmentRows.length === 0) {
+      return res.status(403).json({ error: 'Selected employee is not currently assigned to this vehicle' });
+    }
 
-    // Update vehicle meter
-    await query('UPDATE vehicles SET current_meter = $1, updated_at = NOW() WHERE id = $2', [meterVal, vehicle_id]);
+    const { rows: existing } = await query(
+      `SELECT * FROM vehicle_checkins WHERE vehicle_id = $1 AND employee_id = $2 AND checkin_time::date = $3 LIMIT 1`,
+      [vehicle_id, employee_id, targetDateStr]
+    );
+    if (existing.length > 0 && !confirm_overwrite) {
+      return res.status(409).json({
+        error: `A check-in record already exists for ${targetDateStr}. Confirm to update it.`,
+        conflict: true,
+        existing: existing[0]
+      });
+    }
 
-    // Meter log
+    let checkinRow;
+    if (existing.length > 0 && confirm_overwrite) {
+      const { rows } = await query(
+        `UPDATE vehicle_checkins
+         SET checkin_time = $1, meter_reading = $2, gps_lat = NULL, gps_lng = NULL,
+             gps_address = 'GPS Unavailable (Manual Entry)', ocr_raw_text = 'MANUAL_ENTRY', notes = $3, is_confirmed = true
+         WHERE id = $4 RETURNING *`,
+        [inDate.toISOString(), meterVal, manualNote, existing[0].id]
+      );
+      checkinRow = rows[0];
+    } else {
+      const { rows } = await query(
+        `INSERT INTO vehicle_checkins (
+          vehicle_id, employee_id, checkin_time, meter_reading,
+          gps_lat, gps_lng, gps_address, ocr_raw_text, notes, status, is_confirmed
+        ) VALUES ($1, $2, $3, $4, NULL, NULL, 'GPS Unavailable (Manual Entry)', 'MANUAL_ENTRY', $5, 'active', true)
+        RETURNING *`,
+        [vehicle_id, employee_id, inDate.toISOString(), meterVal, manualNote]
+      );
+      checkinRow = rows[0];
+    }
+
+    const { rows: newerRows } = await query(
+      `SELECT id FROM vehicle_checkins WHERE vehicle_id = $1 AND checkin_time > $2 LIMIT 1`,
+      [vehicle_id, inDate.toISOString()]
+    );
+    if (newerRows.length === 0) {
+      await query('UPDATE vehicles SET current_meter = $1, updated_at = NOW() WHERE id = $2', [meterVal, vehicle_id]);
+    }
+
     await query(
       `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
        VALUES ($1, $2, $3, 'manual_checkin', $4, 'vehicle_checkins')`,
-      [vehicle_id, employee_id, meterVal, checkin[0].id]
+      [vehicle_id, employee_id, meterVal, checkinRow.id]
     );
 
-    res.status(201).json({ message: 'Manual vehicle check-in recorded successfully!', checkin: checkin[0] });
+    await logManualAudit({ query }, {
+      employeeId: req.user.id,
+      action: 'MANUAL_VEHICLE_CHECKIN',
+      req,
+      details: { vehicle_id, target_employee_id: employee_id, checkin_time: inDate.toISOString(), meter_reading: meterVal, reason: manualNote }
+    });
+
+    res.status(201).json({ message: 'Manual vehicle check-in recorded successfully!', checkin: checkinRow });
   } catch (err) {
     next(err);
   }
 });
 
-// POST /api/checkins/manual-checkout - Manual Vehicle Check-out by Manager/Controller
+// POST /api/checkins/manual-checkout - Manual Vehicle Check-out by Manager/Controller (no fake GPS)
 router.post('/manual-checkout', authenticate, authorize('manager', 'controller', 'boss', 'admin'), async (req, res, next) => {
   try {
-    const { vehicle_id, employee_id, meter_reading, checkout_time, checkout_location, notes } = req.body;
+    const { vehicle_id, employee_id, meter_reading, checkout_time, notes } = req.body;
     if (!vehicle_id || !employee_id || meter_reading === undefined) {
       return res.status(400).json({ error: 'vehicle_id, employee_id, and meter_reading are required' });
     }
 
     const closingKm = parseFloat(meter_reading);
-    const outTime = checkout_time ? new Date(checkout_time).toISOString() : new Date().toISOString();
+    const outDate = checkout_time ? new Date(checkout_time) : new Date();
+    if (isNaN(outDate.getTime()) || outDate.getTime() > Date.now() + 5 * 60 * 1000) {
+      return res.status(400).json({ error: 'Invalid or future check-out date/time' });
+    }
 
-    // 1. Find or create checkin for baseline
+    const { rows: assignmentRows } = await query(
+      `SELECT id FROM vehicle_assignments WHERE vehicle_id = $1 AND employee_id = $2 AND is_current = true`,
+      [vehicle_id, employee_id]
+    );
+    if (assignmentRows.length === 0) {
+      return res.status(403).json({ error: 'Selected employee is not currently assigned to this vehicle' });
+    }
+
+    const targetDateStr = outDate.toISOString().split('T')[0];
+    const manualNote = buildManualNote(notes, req.user.name);
+
     let { rows: checkins } = await query(
       `SELECT * FROM vehicle_checkins
-       WHERE vehicle_id = $1 AND employee_id = $2 AND status = 'active'
-       ORDER BY checkin_time DESC LIMIT 1`,
-      [vehicle_id, employee_id]
+       WHERE vehicle_id = $1 AND employee_id = $2 AND (checkin_time::date = $3 OR status = 'active')
+       ORDER BY (checkin_time::date = $3) DESC, checkin_time DESC LIMIT 1`,
+      [vehicle_id, employee_id, targetDateStr]
     );
 
     let checkin = checkins[0];
     if (!checkin) {
+      const defaultIn = new Date(outDate.getTime() - 6 * 60 * 60 * 1000);
       const { rows: autoIn } = await query(
         `INSERT INTO vehicle_checkins (
           vehicle_id, employee_id, checkin_time, meter_reading,
-          gps_lat, gps_lng, gps_address, status, is_confirmed
-        ) VALUES ($1, $2, NOW() - INTERVAL '6 hours', 0.00, 31.4504, 73.1350, 'Head Office Depot', 'active', true)
+          gps_lat, gps_lng, gps_address, ocr_raw_text, notes, status, is_confirmed
+        ) VALUES ($1, $2, $3, 0.00, NULL, NULL, 'GPS Unavailable (Manual Entry)', 'MANUAL_ENTRY', $4, 'active', true)
         RETURNING *`,
-        [vehicle_id, employee_id]
+        [vehicle_id, employee_id, defaultIn.toISOString(), manualNote]
       );
       checkin = autoIn[0];
     }
 
-    const openingKm = parseFloat(checkin.meter_reading || 0);
-    const distanceKm = Math.max(0, +(closingKm - openingKm).toFixed(2));
-    const durationMinutes = Math.max(0, Math.round((new Date(outTime) - new Date(checkin.checkin_time)) / (1000 * 60)));
+    if (outDate.getTime() <= new Date(checkin.checkin_time).getTime()) {
+      return res.status(400).json({ error: 'Check-out time must be after check-in time' });
+    }
 
-    // 2. Insert checkout
+    const openingKm = parseFloat(checkin.meter_reading || 0);
+    if (closingKm < openingKm) {
+      return res.status(400).json({ error: `Closing KM (${closingKm}) cannot be less than Opening KM (${openingKm})` });
+    }
+
+    const distanceKm = Math.max(0, +(closingKm - openingKm).toFixed(2));
+    const durationMinutes = Math.max(0, Math.round((outDate.getTime() - new Date(checkin.checkin_time).getTime()) / (1000 * 60)));
+
     const { rows: checkout } = await query(
       `INSERT INTO vehicle_checkouts (
         checkin_id, vehicle_id, employee_id, checkout_time,
-        meter_reading, distance_km, duration_minutes,
-        gps_lat, gps_lng, gps_address, notes
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, 31.4504, 73.1350, $8, $9)
+        meter_reading, opening_km, closing_km, distance_km, duration_minutes,
+        gps_lat, gps_lng, gps_address, ocr_raw_text, notes, is_confirmed
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NULL, NULL, 'GPS Unavailable (Manual Entry)', 'MANUAL_ENTRY', $10, true)
       RETURNING *`,
       [
-        checkin.id, vehicle_id, employee_id, outTime,
-        closingKm, distanceKm, durationMinutes,
-        checkout_location || 'Head Office Faisalabad',
-        notes || 'Manual Check-out by Management'
+        checkin.id, vehicle_id, employee_id, outDate.toISOString(),
+        closingKm, openingKm, closingKm, distanceKm, durationMinutes,
+        manualNote
       ]
     );
 
-    // 3. Update checkin status to completed
     await query(`UPDATE vehicle_checkins SET status = 'completed' WHERE id = $1`, [checkin.id]);
 
-    // 4. Update vehicle current meter
-    await query('UPDATE vehicles SET current_meter = $1, updated_at = NOW() WHERE id = $2', [closingKm, vehicle_id]);
+    const { rows: newerRows } = await query(
+      `SELECT id FROM vehicle_checkins WHERE vehicle_id = $1 AND checkin_time > $2 LIMIT 1`,
+      [vehicle_id, outDate.toISOString()]
+    );
+    if (newerRows.length === 0) {
+      await query('UPDATE vehicles SET current_meter = $1, updated_at = NOW() WHERE id = $2', [closingKm, vehicle_id]);
+    }
 
-    // 5. Meter log
     await query(
       `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
        VALUES ($1, $2, $3, 'manual_checkout', $4, 'vehicle_checkouts')`,
       [vehicle_id, employee_id, closingKm, checkout[0].id]
     );
+
+    await logManualAudit({ query }, {
+      employeeId: req.user.id,
+      action: 'MANUAL_VEHICLE_CHECKOUT',
+      req,
+      details: { vehicle_id, target_employee_id: employee_id, checkout_time: outDate.toISOString(), closing_km: closingKm, distance_km: distanceKm, reason: manualNote }
+    });
 
     res.status(201).json({ message: 'Manual vehicle check-out recorded successfully!', checkout: checkout[0], distance_km: distanceKm });
   } catch (err) {

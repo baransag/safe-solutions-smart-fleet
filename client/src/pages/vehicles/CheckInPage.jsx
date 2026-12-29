@@ -8,12 +8,15 @@ import {
 } from 'lucide-react';
 import gpsTracker from '../../services/gpsTracker';
 import { toggleCameraTorch } from '../../utils/torchHelper';
+import ManualVehicleEntryModal from '../../components/vehicle/ManualVehicleEntryModal';
 import './CheckInPage.css';
 
 const STEPS = ['Scan QR', 'GPS', 'Meter Photo', 'Confirm'];
 
 export default function CheckInPage() {
-  const { user } = useAuth();
+  const { user, isAdmin, isController, isManager } = useAuth();
+  const canManualEntry = isAdmin || isController || isManager;
+  const [manualModalOpen, setManualModalOpen] = useState(false);
   const toast = useToast();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -232,7 +235,7 @@ export default function CheckInPage() {
                 className="btn btn-primary"
                 style={{
                   marginTop: 'var(--space-4)',
-                  background: '#466B5F',
+                  background: '#1E5A46',
                   fontWeight: 800,
                   padding: '12px 24px',
                   display: 'inline-flex',
@@ -249,7 +252,15 @@ export default function CheckInPage() {
               ✅ You have completed both Check-In and Check-Out for today.
             </p>
           )}
+          {canManualEntry && (
+            <div style={{ marginTop: 16 }}>
+              <button type="button" className="btn btn-secondary" onClick={() => setManualModalOpen(true)}>
+                Manual Entry (Past Date)
+              </button>
+            </div>
+          )}
         </div>
+        <ManualVehicleEntryModal isOpen={manualModalOpen} onClose={() => setManualModalOpen(false)} onSuccess={checkTodayStatus} />
       </div>
     );
   }
@@ -263,7 +274,15 @@ export default function CheckInPage() {
           <AlertTriangle size={48} style={{ color: 'var(--color-warning)' }} />
           <h2>No Vehicle Assigned</h2>
           <p>Contact your manager to get a vehicle assigned.</p>
+          {canManualEntry && (
+            <div style={{ marginTop: 16 }}>
+              <button type="button" className="btn btn-primary" onClick={() => setManualModalOpen(true)}>
+                Manual Entry (Past Date)
+              </button>
+            </div>
+          )}
         </div>
+        <ManualVehicleEntryModal isOpen={manualModalOpen} onClose={() => setManualModalOpen(false)} onSuccess={checkTodayStatus} />
       </div>
     );
   }
@@ -312,7 +331,15 @@ export default function CheckInPage() {
           <h1 className="page-title">Vehicle Check-in</h1>
           <p className="page-description">Morning vehicle verification</p>
         </div>
+        {canManualEntry && (
+          <div className="page-actions">
+            <button type="button" className="btn btn-secondary" onClick={() => setManualModalOpen(true)}>
+              Manual Entry
+            </button>
+          </div>
+        )}
       </div>
+      <ManualVehicleEntryModal isOpen={manualModalOpen} onClose={() => setManualModalOpen(false)} onSuccess={checkTodayStatus} />
 
       {/* Stepper */}
       <div className="stepper">
