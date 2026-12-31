@@ -3,19 +3,19 @@
    Soft 3D Pastel Glassmorphism (No Gradients)
    ========================================================= */
 
-/* ─── Buttons ─── */
+/* ─── Pill Buttons (Ref 2 & 3) ─── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 10px 18px;
+  padding: 10px 20px;
   font-size: var(--text-sm);
-  font-weight: 600;
-  border-radius: 12px;
+  font-weight: 700;
+  border-radius: 9999px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   line-height: 1.4;
   background: transparent;
@@ -23,7 +23,7 @@
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn:disabled {
@@ -32,18 +32,18 @@
   transform: none;
 }
 
-/* Primary Button — Soft Rich Lavender */
+/* Primary Pill Button — Ref 3 Indigo */
 .btn-primary {
-  background: #6D5CE7;
+  background: #6366F1;
   color: #FFFFFF;
-  border-color: #6D5CE7;
-  box-shadow: 0 6px 16px rgba(109, 92, 231, 0.26);
+  border-color: #6366F1;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 .btn-primary:hover:not(:disabled) {
-  background: #5A49D6;
-  border-color: #5A49D6;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(109, 92, 231, 0.34);
+  background: #4F46E5;
+  border-color: #4F46E5;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.38);
 }
 
 /* Aqua Blue / Success Buttons */
@@ -51,7 +51,7 @@
   background: #3B82F6;
   color: #FFFFFF;
   border-color: #3B82F6;
-  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.24);
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.26);
 }
 .btn-teal:hover:not(:disabled), .btn-brand:hover:not(:disabled) {
   background: #2563EB;
@@ -62,56 +62,58 @@
   background: #10B981;
   color: #FFFFFF;
   border-color: #10B981;
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22);
+  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.24);
 }
 .btn-pine:hover:not(:disabled), .btn-success:hover:not(:disabled) {
-  background: #0D8A6B;
-  border-color: #0D8A6B;
+  background: #059669;
+  border-color: #059669;
 }
 
 .btn-danger, .btn-bordo {
-  background: #E65A9C;
+  background: #EC4899;
   color: #FFFFFF;
-  border-color: #E65A9C;
-  box-shadow: 0 6px 16px rgba(230, 90, 156, 0.24);
+  border-color: #EC4899;
+  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.26);
 }
 .btn-danger:hover:not(:disabled), .btn-bordo:hover:not(:disabled) {
-  background: #CF336B;
-  border-color: #CF336B;
+  background: #DB2777;
+  border-color: #DB2777;
 }
 
-/* Secondary Pastel Glass Button */
+/* Secondary Outlined Pill Button (Ref 3) */
 .btn-secondary {
-  background: rgba(237, 233, 254, 0.85);
-  backdrop-filter: blur(8px);
-  color: #4C3DB8;
-  border: 1px solid rgba(109, 92, 231, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  color: #4F46E5;
+  border: 1.5px solid rgba(99, 102, 241, 0.28);
+  box-shadow: var(--shadow-xs);
 }
 .btn-secondary:hover:not(:disabled) {
-  background: #EDE9FE;
-  border-color: #6D5CE7;
+  background: #EEF0FF;
+  border-color: #6366F1;
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(8px);
-  color: #1E1B2E;
-  border: 1px solid rgba(255, 255, 255, 0.90);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  color: #18182F;
+  border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow: var(--shadow-xs);
 }
 .btn-ghost:hover:not(:disabled) {
   background: #FFFFFF;
-  border-color: rgba(109, 92, 231, 0.22);
+  border-color: rgba(99, 102, 241, 0.24);
 }
 
 .btn-outline {
   background: transparent;
-  color: #6D5CE7;
-  border: 1px solid rgba(109, 92, 231, 0.35);
+  color: #6366F1;
+  border: 1.5px solid rgba(99, 102, 241, 0.40);
 }
 .btn-outline:hover:not(:disabled) {
-  background: #EDE9FE;
-  border-color: #6D5CE7;
+  background: #EEF0FF;
+  border-color: #6366F1;
 }
 
 .btn-sm {
@@ -144,64 +146,58 @@
   color: #6D5CE7;
 }
 
-/* ─── Soft 3D Floating Glass Cards ─── */
+/* ─── Soft 3D Floating Neumorphic Glass Cards (Refs 1, 2 & 3) ─── */
 .card, .card-elevated, .card-glass {
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow: 0 8px 24px rgba(109, 92, 231, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  padding: 22px 24px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-sm);
+  border-radius: 24px;
+  padding: 24px 26px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 .card:hover, .card-elevated:hover, .card-glass:hover {
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 14px 32px rgba(109, 92, 231, 0.11), inset 0 1px 0 rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-md);
 }
 
 /* Metric Stats Glass Cards */
 .card-stat {
   position: relative;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 18px;
-  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-shadow: 0 8px 22px rgba(109, 92, 231, 0.07);
-  transition: all 0.2s ease;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
 }
 .card-stat:hover {
-  background: rgba(255, 255, 255, 0.94);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(109, 92, 231, 0.11);
-}
-
-.card-stat .stat-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  background: rgba(255, 255, 255, 0.96);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 .card-stat .stat-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(109, 92, 231, 0.10);
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.14);
 }
-.card-stat .stat-icon.orange { background: #FFEDD5; color: #C96A2E; }
+.card-stat .stat-icon.orange { background: #FEF3C7; color: #D97706; }
 .card-stat .stat-icon.teal { background: #E0F2FE; color: #2563EB; }
-.card-stat .stat-icon.green { background: #E3F6EE; color: #0D8A6B; }
-.card-stat .stat-icon.red { background: #FCE7F3; color: #CF336B; }
-.card-stat .stat-icon.gray { background: #EDE9FE; color: #6D5CE7; }
+.card-stat .stat-icon.green { background: #E3F6EE; color: #059669; }
+.card-stat .stat-icon.red { background: #FCE7F3; color: #DB2777; }
+.card-stat .stat-icon.gray { background: #EEF0FF; color: #6366F1; }
 
 .card-stat .stat-label {
   font-size: 12.5px;
@@ -229,19 +225,19 @@
 }
 .form-input {
   width: 100%;
-  padding: 10px 14px;
+  padding: 11px 16px;
   font-size: var(--text-sm);
-  color: #1E1B2E;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(109, 92, 231, 0.15);
-  border-radius: 12px;
+  color: #18182F;
+  background: rgba(246, 247, 252, 0.92);
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 14px;
   transition: all var(--transition-fast);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-inset);
 }
 .form-input:focus {
   background: #FFFFFF;
-  border-color: #6D5CE7;
-  box-shadow: 0 0 0 3px rgba(109, 92, 231, 0.15);
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
 }
 .form-input::placeholder {
   color: var(--text-tertiary);

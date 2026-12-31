@@ -155,16 +155,17 @@ function EmployeeDashboard({ data, navigate }) {
         <div
           className="card-elevated animate-fade-in-up"
           style={{
-            background: 'linear-gradient(135deg, rgba(109, 92, 231, 0.06) 0%, rgba(163, 133, 96, 0.14) 100%)',
-            border: '2px solid #0D8A6B',
-            borderRadius: 16,
-            padding: '16px 20px',
+            background: '#E3F6EE',
+            border: '1.5px solid #10B981',
+            borderRadius: 20,
+            padding: '18px 22px',
             marginBottom: 20,
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 12
+            gap: 12,
+            boxShadow: 'var(--shadow-sm)'
           }}
         >
           <div>

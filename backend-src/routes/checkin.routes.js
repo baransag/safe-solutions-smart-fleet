@@ -845,7 +845,7 @@ router.post('/manual-entry', authenticate, authorize('boss', 'manager', 'control
 
         await client.query(
           `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
-           VALUES ($1, $2, $3, 'manual_checkin', $4, 'vehicle_checkins')`,
+           VALUES ($1, $2, $3, 'manual', $4, 'vehicle_checkins')`,
           [cleanVehicleId, cleanEmployeeId, openingVal, checkinRow.id]
         );
 
@@ -908,7 +908,7 @@ router.post('/manual-entry', authenticate, authorize('boss', 'manager', 'control
 
           await client.query(
             `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
-             VALUES ($1, $2, $3, 'manual_checkout', $4, 'vehicle_checkouts')`,
+             VALUES ($1, $2, $3, 'manual', $4, 'vehicle_checkouts')`,
             [cleanVehicleId, cleanEmployeeId, closingVal, checkoutRow.id]
           );
         }
@@ -1027,7 +1027,7 @@ router.post('/manual-checkin', authenticate, authorize('boss', 'manager', 'contr
 
     await query(
       `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
-       VALUES ($1, $2, $3, 'manual_checkin', $4, 'vehicle_checkins')`,
+       VALUES ($1, $2, $3, 'manual', $4, 'vehicle_checkins')`,
       [vehicle_id, employee_id, meterVal, checkinRow.id]
     );
 
@@ -1128,7 +1128,7 @@ router.post('/manual-checkout', authenticate, authorize('boss', 'manager', 'cont
 
     await query(
       `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
-       VALUES ($1, $2, $3, 'manual_checkout', $4, 'vehicle_checkouts')`,
+       VALUES ($1, $2, $3, 'manual', $4, 'vehicle_checkouts')`,
       [vehicle_id, employee_id, closingKm, checkout[0].id]
     );
 
@@ -1279,7 +1279,7 @@ router.post('/add-missing-checkout', authenticate, authorize('boss', 'manager', 
       // 8. Meter log
       await client.query(
         `INSERT INTO vehicle_meter_logs (vehicle_id, employee_id, reading, source, reference_id, reference_type)
-         VALUES ($1, $2, $3, 'manual_checkout', $4, 'vehicle_checkouts')`,
+         VALUES ($1, $2, $3, 'manual', $4, 'vehicle_checkouts')`,
         [checkin.vehicle_id, checkin.employee_id, closingVal, checkoutRows[0].id]
       );
 

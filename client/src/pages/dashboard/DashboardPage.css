@@ -25,25 +25,26 @@
   margin-top: 4px;
 }
 
-/* ─── Top Stats Row (Fresh Architectural Card Design) ─── */
+/* ─── Top Stats Row (Soft 3D Glass + Neumorphism KPIs) ─── */
 .stat-card {
-  padding: 20px 22px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 22px rgba(109, 92, 231, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
 }
 .stat-card:hover {
-  background: rgba(255, 255, 255, 0.94);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(109, 92, 231, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 .stat-card-header {
@@ -159,10 +160,11 @@
 }
 
 .quick-action-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(3, 17, 13, 0.10);
-  border-radius: 14px;
-  padding: 16px 14px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -170,31 +172,32 @@
   gap: 10px;
   font-size: 13px;
   font-weight: 700;
-  color: #000000;
-  box-shadow: 0 2px 6px rgba(3, 17, 13, 0.04);
-  transition: all 0.2s ease;
+  color: #18182F;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s ease;
 }
 
 .quick-action-card:hover {
-  border-color: #670626;
-  box-shadow: 0 6px 16px rgba(26, 21, 23, 0.07);
-  transform: translateY(-1px);
+  border-color: rgba(99, 102, 241, 0.30);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .qa-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #EDE9FE;
-  color: #6D5CE7;
-  box-shadow: 0 4px 12px rgba(109, 92, 231, 0.12);
+  background: #EEF0FF;
+  color: #6366F1;
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.16);
 }
-.qa-icon.orange { background: #FFEDD5; color: #C96A2E; box-shadow: 0 4px 12px rgba(240, 139, 85, 0.18); }
-.qa-icon.green { background: #E3F6EE; color: #0D8A6B; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16); }
-.qa-icon.blue { background: #E0F2FE; color: #2563EB; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.16); }
+.qa-icon.orange { background: #FEF3C7; color: #D97706; box-shadow: 0 6px 14px rgba(245, 158, 11, 0.18); }
+.qa-icon.green { background: #E3F6EE; color: #059669; box-shadow: 0 6px 14px rgba(16, 185, 129, 0.16); }
+.qa-icon.blue { background: #E0F2FE; color: #2563EB; box-shadow: 0 6px 14px rgba(59, 130, 246, 0.16); }
 
 .today-status-grid {
   display: grid;
@@ -206,10 +209,12 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
-  background: #F4F4F3;
-  border-radius: 10px;
-  border: 1px solid rgba(3, 17, 13, 0.07);
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-xs);
 }
 
 .status-label {
@@ -268,19 +273,20 @@
 .fleet-card {
   display: flex;
   flex-direction: column;
-  padding: 18px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(24, 21, 22, 0.08);
-  box-shadow: 0 4px 14px rgba(24, 21, 22, 0.04);
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 .fleet-card:hover {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(103, 6, 38, 0.25);
-  box-shadow: 0 10px 24px rgba(24, 21, 22, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(99, 102, 241, 0.28);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .fleet-card-top {
@@ -348,9 +354,9 @@
   align-items: center;
   justify-content: center;
 }
-.alert-icon.blue { background: #DCE8F0; color: #2B4C65; }
-.alert-icon.purple { background: #E8D9E0; color: #670626; }
-.alert-icon.red { background: #E8D9E0; color: #670626; }
+.alert-icon.blue { background: #E0F2FE; color: #2563EB; }
+.alert-icon.purple { background: #F3E8FF; color: #9333EA; }
+.alert-icon.red { background: #FCE7F3; color: #DB2777; }
 
 .alert-title {
   font-size: 13px;
@@ -387,10 +393,10 @@
   align-items: center;
   justify-content: center;
 }
-.qa-icon-sm.purple { background: #E8D9E0; color: #670626; }
-.qa-icon-sm.green { background: #E5EFEB; color: #1E5A46; }
-.qa-icon-sm.orange { background: #E8D9E0; color: #670626; }
-.qa-icon-sm.blue { background: #DCE8F0; color: #2B4C65; }
+.qa-icon-sm.purple { background: #F3E8FF; color: #9333EA; }
+.qa-icon-sm.green { background: #E3F6EE; color: #059669; }
+.qa-icon-sm.orange { background: #FEF3C7; color: #D97706; }
+.qa-icon-sm.blue { background: #E0F2FE; color: #2563EB; }
 
 /* ─── Bottom Bar ─── */
 .bottom-bar {
@@ -414,11 +420,11 @@
   align-items: center;
   justify-content: center;
 }
-.b-icon.gold { color: #8A5A1E; }
-.b-icon.purple { color: #670626; }
-.b-icon.orange { color: #670626; }
-.b-icon.green { color: #1E5A46; }
-.b-icon.red { color: #670626; }
+.b-icon.gold { color: #D97706; }
+.b-icon.purple { color: #9333EA; }
+.b-icon.orange { color: #D97706; }
+.b-icon.green { color: #059669; }
+.b-icon.red { color: #DB2777; }
 
 .b-label {
   font-size: 11px;
