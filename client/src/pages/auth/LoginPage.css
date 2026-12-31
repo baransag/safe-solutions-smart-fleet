@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #F6F3FA;
+  background: transparent;
   position: relative;
   overflow: hidden;
   padding: var(--space-4);

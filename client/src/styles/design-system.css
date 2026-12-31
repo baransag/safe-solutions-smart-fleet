@@ -10,17 +10,23 @@
 
 :root {
   /* ─── Frosted Glassmorphism Palette (All 4 References — NO Gradients) ─── */
-  --pastel-indigo: #4F46E5;           /* Crisp Royal Indigo */
+  --pastel-indigo: #4F46E5;
+  /* Crisp Royal Indigo */
   --pastel-indigo-soft: rgba(224, 231, 255, 0.85);
-  --pastel-lavender: #9333EA;         /* Soft Violet */
+  --pastel-lavender: #9333EA;
+  /* Soft Violet */
   --pastel-lavender-soft: rgba(243, 232, 255, 0.85);
-  --pastel-aqua: #2563EB;             /* Crisp Aqua Blue */
+  --pastel-aqua: #2563EB;
+  /* Crisp Aqua Blue */
   --pastel-aqua-soft: rgba(219, 234, 254, 0.85);
-  --pastel-pink: #DB2777;             /* Soft Rose Pink */
+  --pastel-pink: #DB2777;
+  /* Soft Rose Pink */
   --pastel-pink-soft: rgba(252, 231, 243, 0.85);
-  --pastel-peach: #D97706;            /* Soft Warm Amber */
+  --pastel-peach: #D97706;
+  /* Soft Warm Amber */
   --pastel-peach-soft: rgba(254, 243, 199, 0.85);
-  --pastel-mint: #059669;             /* Crisp Mint */
+  --pastel-mint: #059669;
+  /* Crisp Mint */
   --pastel-mint-soft: rgba(209, 250, 229, 0.85);
 
   /* Semantic Brand Tokens */
@@ -34,7 +40,8 @@
   --color-primary-orange: #4F46E5;
 
   /* True Translucent Frosted Glass Surfaces (No Gradients) */
-  --bg-app: #E9EFF6;                  /* Ref 4 Soft Cool Ivory-Blue Canvas */
+  --bg-app: #E9EFF6;
+  /* Ref 4 Soft Cool Ivory-Blue Canvas */
   --bg-primary: rgba(255, 255, 255, 0.58);
   --bg-secondary: rgba(255, 255, 255, 0.44);
   --bg-tertiary: rgba(255, 255, 255, 0.34);
@@ -45,9 +52,12 @@
   --backdrop-blur: blur(22px) saturate(145%);
 
   /* Sharp, Bold, High-Contrast BLACK Typography */
-  --text-primary: #000000;            /* Pure Black */
-  --text-secondary: #18181F;          /* Deep Charcoal */
-  --text-tertiary: #2D2D3A;           /* Crisp Dark Slate */
+  --text-primary: #000000;
+  /* Pure Black */
+  --text-secondary: #18181F;
+  /* Deep Charcoal */
+  --text-tertiary: #2D2D3A;
+  /* Crisp Dark Slate */
   --text-inverse: #FFFFFF;
 
   /* UI State Colors (High-Contrast) */
@@ -225,7 +235,7 @@ body {
   opacity: 0.52;
 }
 
-#root > *:not(.ambient-glass-bg) {
+#root>*:not(.ambient-glass-bg) {
   position: relative;
   z-index: 1;
 }
@@ -312,85 +322,85 @@ select:focus-visible {
   }
 }
 
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 
-  @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(14px);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
   }
 
-  @keyframes spin {
-    from {
-      transform: rotate(0deg);
-    }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
 
-    to {
-      transform: rotate(360deg);
-    }
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
   }
 
-  .animate-fade-in {
-    animation: fadeIn var(--transition-base) ease-out forwards;
+  to {
+    transform: rotate(360deg);
   }
+}
 
-  .animate-scale-in {
-    animation: scaleIn var(--transition-base) ease-out forwards;
-  }
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) ease-out forwards;
+}
 
-  .animate-slide-up {
-    animation: slideUp var(--transition-base) ease-out forwards;
-  }
+.animate-scale-in {
+  animation: scaleIn var(--transition-base) ease-out forwards;
+}
 
-  .animate-fade-in-up {
-    animation: fadeInUp 0.3s ease-out forwards;
-  }
+.animate-slide-up {
+  animation: slideUp var(--transition-base) ease-out forwards;
+}
 
-  .delay-1 {
-    animation-delay: 40ms;
-  }
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
 
-  .delay-2 {
-    animation-delay: 80ms;
-  }
+.delay-1 {
+  animation-delay: 40ms;
+}
 
-  .delay-3 {
-    animation-delay: 120ms;
-  }
+.delay-2 {
+  animation-delay: 80ms;
+}
 
-  .delay-4 {
-    animation-delay: 160ms;
-  }
+.delay-3 {
+  animation-delay: 120ms;
+}
 
-  /* Utility Classes */
+.delay-4 {
+  animation-delay: 160ms;
+}
+
+/* Utility Classes */
 .text-center {
   text-align: center;
 }
@@ -470,6 +480,7 @@ select:focus-visible {
   text-transform: uppercase;
   box-shadow: var(--shadow-xs);
 }
+
 .status-badge::before {
   content: '';
   width: 6px;
@@ -478,8 +489,34 @@ select:focus-visible {
   background: currentColor;
   flex-shrink: 0;
 }
-.badge-green { background: #E3F6EE; color: #0D8A6B; border: 1px solid rgba(13, 138, 107, 0.18); }
-.badge-orange, .badge-gold { background: #FEF3C7; color: #B45309; border: 1px solid rgba(245, 158, 11, 0.24); }
-.badge-red { background: #FCE7F3; color: #DB2777; border: 1px solid rgba(236, 72, 153, 0.22); }
-.badge-blue { background: #E0F2FE; color: #2563EB; border: 1px solid rgba(59, 130, 246, 0.20); }
-.badge-purple { background: #F3E8FF; color: #9333EA; border: 1px solid rgba(168, 85, 247, 0.22); }
+
+.badge-green {
+  background: #E3F6EE;
+  color: #0D8A6B;
+  border: 1px solid rgba(13, 138, 107, 0.18);
+}
+
+.badge-orange,
+.badge-gold {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid rgba(245, 158, 11, 0.24);
+}
+
+.badge-red {
+  background: #FCE7F3;
+  color: #DB2777;
+  border: 1px solid rgba(236, 72, 153, 0.22);
+}
+
+.badge-blue {
+  background: #E0F2FE;
+  color: #2563EB;
+  border: 1px solid rgba(59, 130, 246, 0.20);
+}
+
+.badge-purple {
+  background: #F3E8FF;
+  color: #9333EA;
+  border: 1px solid rgba(168, 85, 247, 0.22);
+}
