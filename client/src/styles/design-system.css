@@ -9,65 +9,65 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
-  /* ─── Combined Reference Palette (Refs 1, 2 & 3 — NO Gradients) ─── */
-  --pastel-indigo: #6366F1;           /* Ref 3 Primary */
-  --pastel-indigo-soft: #EEF0FF;
-  --pastel-lavender: #A855F7;         /* Ref 3 Secondary */
-  --pastel-lavender-soft: #F3E8FF;
-  --pastel-aqua: #3B82F6;             /* Ref 1/2 Aqua Blue */
-  --pastel-aqua-soft: #E0F2FE;
-  --pastel-pink: #EC4899;             /* Ref 3 Tertiary */
-  --pastel-pink-soft: #FCE7F3;
-  --pastel-peach: #F59E0B;            /* Ref 3 Accent */
-  --pastel-peach-soft: #FEF3C7;
-  --pastel-mint: #10B981;             /* Ref 2 Mint */
-  --pastel-mint-soft: #E3F6EE;
+  /* ─── Frosted Glassmorphism Palette (All 4 References — NO Gradients) ─── */
+  --pastel-indigo: #4F46E5;           /* Crisp Royal Indigo */
+  --pastel-indigo-soft: rgba(224, 231, 255, 0.85);
+  --pastel-lavender: #9333EA;         /* Soft Violet */
+  --pastel-lavender-soft: rgba(243, 232, 255, 0.85);
+  --pastel-aqua: #2563EB;             /* Crisp Aqua Blue */
+  --pastel-aqua-soft: rgba(219, 234, 254, 0.85);
+  --pastel-pink: #DB2777;             /* Soft Rose Pink */
+  --pastel-pink-soft: rgba(252, 231, 243, 0.85);
+  --pastel-peach: #D97706;            /* Soft Warm Amber */
+  --pastel-peach-soft: rgba(254, 243, 199, 0.85);
+  --pastel-mint: #059669;             /* Crisp Mint */
+  --pastel-mint-soft: rgba(209, 250, 229, 0.85);
 
   /* Semantic Brand Tokens */
-  --color-primary: #6366F1;           /* Crisp Indigo-Periwinkle */
-  --color-primary-hover: #4F46E5;
-  --color-accent: #A855F7;            /* Soft Lavender Violet */
-  --color-accent-hover: #9333EA;
-  --color-teal: #10B981;
-  --color-teal-hover: #059669;
-  --color-gold: #F59E0B;              /* Warm Amber */
-  --color-primary-orange: #6366F1;
+  --color-primary: #4F46E5;
+  --color-primary-hover: #4338CA;
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-teal: #059669;
+  --color-teal-hover: #047857;
+  --color-gold: #D97706;
+  --color-primary-orange: #4F46E5;
 
-  /* Soft Ivory-Cool Pastel Canvas & Glass Surfaces (No Gradients) */
-  --bg-app: #F1F2F8;                  /* Ref 2 Soft Neumorphic Ivory-Lavender */
-  --bg-primary: rgba(255, 255, 255, 0.84);
-  --bg-secondary: #ECEEF6;
-  --bg-tertiary: #E2E5F2;
-  --bg-card: rgba(255, 255, 255, 0.80);
-  --bg-card-hover: rgba(255, 255, 255, 0.94);
-  --bg-sidebar: rgba(255, 255, 255, 0.82);
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --backdrop-blur: blur(18px);
+  /* True Translucent Frosted Glass Surfaces (No Gradients) */
+  --bg-app: #E9EFF6;                  /* Ref 4 Soft Cool Ivory-Blue Canvas */
+  --bg-primary: rgba(255, 255, 255, 0.58);
+  --bg-secondary: rgba(255, 255, 255, 0.44);
+  --bg-tertiary: rgba(255, 255, 255, 0.34);
+  --bg-card: rgba(255, 255, 255, 0.56);
+  --bg-card-hover: rgba(255, 255, 255, 0.78);
+  --bg-sidebar: rgba(255, 255, 255, 0.60);
+  --bg-glass: rgba(255, 255, 255, 0.56);
+  --backdrop-blur: blur(22px) saturate(145%);
 
-  /* Crisp Readable Typography Colors */
-  --text-primary: #18182F;            /* Deep Indigo-Charcoal */
-  --text-secondary: #484666;
-  --text-tertiary: #716F8E;
+  /* Sharp, Bold, High-Contrast BLACK Typography */
+  --text-primary: #000000;            /* Pure Black */
+  --text-secondary: #18181F;          /* Deep Charcoal */
+  --text-tertiary: #2D2D3A;           /* Crisp Dark Slate */
   --text-inverse: #FFFFFF;
 
-  /* UI State Colors (Ref 3 Status & Tags) */
-  --color-success: #0D8A6B;
-  --bg-success-light: #E3F6EE;
-  --color-warning: #B45309;
-  --bg-warning-light: #FEF3C7;
-  --color-danger: #DB2777;
-  --color-error: #DB2777;
-  --bg-error-light: #FCE7F3;
-  --color-info: #2563EB;
-  --bg-info-light: #E0F2FE;
+  /* UI State Colors (High-Contrast) */
+  --color-success: #047857;
+  --bg-success-light: rgba(209, 250, 229, 0.88);
+  --color-warning: #92400E;
+  --bg-warning-light: rgba(254, 243, 199, 0.90);
+  --color-danger: #9D174D;
+  --color-error: #9D174D;
+  --bg-error-light: rgba(252, 231, 243, 0.90);
+  --color-info: #1E40AF;
+  --bg-info-light: rgba(219, 234, 254, 0.88);
 
-  /* Glass & Neumorphic Borders */
-  --border-color: rgba(99, 102, 241, 0.14);
-  --border-subtle: 1px solid rgba(255, 255, 255, 0.90);
-  --border-medium: 1px solid rgba(99, 102, 241, 0.16);
-  --border-strong: 1px solid rgba(99, 102, 241, 0.34);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.92);
-  --glass-border-dark: 1px solid rgba(99, 102, 241, 0.22);
+  /* Crisp White-Stroked Glass Borders (Refs 1, 2 & 3) */
+  --border-color: rgba(255, 255, 255, 0.82);
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.78);
+  --border-medium: 1.5px solid rgba(255, 255, 255, 0.88);
+  --border-strong: 1.5px solid rgba(79, 70, 229, 0.38);
+  --glass-border: 1.5px solid rgba(255, 255, 255, 0.88);
+  --glass-border-dark: 1.5px solid rgba(24, 24, 31, 0.12);
 
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
@@ -98,20 +98,20 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* Soft 3D Glass Radius (Ref 2/3) */
+  /* Soft 3D Glass Radius */
   --radius-sm: 12px;
   --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
   --radius-full: 9999px;
 
-  /* Soft 3D Dual Neumorphic + Glass Floating Shadows */
-  --shadow-xs: -2px -2px 6px rgba(255, 255, 255, 0.88), 3px 3px 8px rgba(99, 102, 241, 0.07);
-  --shadow-sm: -5px -5px 14px rgba(255, 255, 255, 0.92), 6px 8px 20px rgba(99, 102, 241, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  --shadow-md: -7px -7px 18px rgba(255, 255, 255, 0.96), 8px 12px 28px rgba(99, 102, 241, 0.13), inset 0 1px 0 rgba(255, 255, 255, 1);
-  --shadow-lg: -8px -8px 22px rgba(255, 255, 255, 0.96), 12px 16px 38px rgba(99, 102, 241, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
-  --shadow-xl: 0 24px 52px rgba(99, 102, 241, 0.20), inset 0 1px 0 rgba(255, 255, 255, 1);
-  --shadow-inset: inset 3px 3px 7px rgba(99, 102, 241, 0.08), inset -3px -3px 7px rgba(255, 255, 255, 0.92);
+  /* Authentic Frosted Glass Depth & Inner Glow (Refs 1, 2, 3 & 4) */
+  --shadow-xs: 0 4px 12px rgba(24, 24, 31, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-sm: 0 8px 24px rgba(31, 41, 55, 0.07), inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.42);
+  --shadow-md: 0 14px 34px rgba(31, 41, 55, 0.10), inset 0 1.5px 1px rgba(255, 255, 255, 1), inset 0 0 18px rgba(255, 255, 255, 0.50);
+  --shadow-lg: 0 20px 44px rgba(31, 41, 55, 0.13), inset 0 1.5px 1px rgba(255, 255, 255, 1);
+  --shadow-xl: 0 28px 58px rgba(31, 41, 55, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 1);
+  --shadow-inset: inset 2px 2px 6px rgba(31, 41, 55, 0.06), inset -2px -2px 6px rgba(255, 255, 255, 0.92);
 
   /* Focus Rings */
   --ring-primary: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(99, 102, 241, 0.34);
@@ -159,11 +159,75 @@ html {
 body {
   font-family: var(--font-family);
   font-size: var(--text-sm);
+  font-weight: 500;
   line-height: var(--leading-normal);
-  color: var(--text-primary);
+  color: #000000;
   background: var(--bg-app);
   min-height: 100vh;
   letter-spacing: -0.01em;
+}
+
+/* ─── Solid Pastel Ambient Glass Refraction Layer (ZERO Gradients) ─── */
+.ambient-glass-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: #E9EFF6;
+}
+
+.glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.72;
+}
+
+.orb-lavender {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: 18%;
+  background: #C4B5FD;
+}
+
+.orb-aqua {
+  width: 480px;
+  height: 480px;
+  top: 6%;
+  right: -80px;
+  background: #93C5FD;
+}
+
+.orb-pink {
+  width: 460px;
+  height: 460px;
+  bottom: -110px;
+  right: 20%;
+  background: #F9A8D4;
+}
+
+.orb-peach {
+  width: 420px;
+  height: 420px;
+  bottom: 4%;
+  left: 4%;
+  background: #FDE68A;
+}
+
+.orb-mint {
+  width: 380px;
+  height: 380px;
+  top: 44%;
+  left: 42%;
+  background: #A7F3D0;
+  opacity: 0.52;
+}
+
+#root > *:not(.ambient-glass-bg) {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -248,85 +312,85 @@ select:focus-visible {
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
   }
-}
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
   }
 
-  to {
-    transform: rotate(360deg);
+  .animate-fade-in {
+    animation: fadeIn var(--transition-base) ease-out forwards;
   }
-}
 
-.animate-fade-in {
-  animation: fadeIn var(--transition-base) ease-out forwards;
-}
+  .animate-scale-in {
+    animation: scaleIn var(--transition-base) ease-out forwards;
+  }
 
-.animate-scale-in {
-  animation: scaleIn var(--transition-base) ease-out forwards;
-}
+  .animate-slide-up {
+    animation: slideUp var(--transition-base) ease-out forwards;
+  }
 
-.animate-slide-up {
-  animation: slideUp var(--transition-base) ease-out forwards;
-}
+  .animate-fade-in-up {
+    animation: fadeInUp 0.3s ease-out forwards;
+  }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.3s ease-out forwards;
-}
+  .delay-1 {
+    animation-delay: 40ms;
+  }
 
-.delay-1 {
-  animation-delay: 40ms;
-}
+  .delay-2 {
+    animation-delay: 80ms;
+  }
 
-.delay-2 {
-  animation-delay: 80ms;
-}
+  .delay-3 {
+    animation-delay: 120ms;
+  }
 
-.delay-3 {
-  animation-delay: 120ms;
-}
+  .delay-4 {
+    animation-delay: 160ms;
+  }
 
-.delay-4 {
-  animation-delay: 160ms;
-}
-
-/* Utility Classes */
+  /* Utility Classes */
 .text-center {
   text-align: center;
 }
@@ -365,27 +429,29 @@ select:focus-visible {
   border: 0;
 }
 
-/* Soft 3D Glass Panels */
+/* Soft 3D Frosted Glass Panels (Visible Refraction + Bold Black Text) */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-sm);
+  color: #000000;
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.80);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
+  color: #000000;
   transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
 }
 
 .glass-card:hover {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.78);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }

@@ -17,13 +17,15 @@
   justify-content: center;
   gap: var(--space-2);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 800;
+  color: #000000;
   margin-bottom: var(--space-2);
 }
 
 .step-card > p {
-  color: var(--text-tertiary);
+  color: #18181F;
   font-size: var(--text-sm);
+  font-weight: 600;
   margin-bottom: var(--space-2);
 }
 
@@ -36,20 +38,26 @@
 
 .checkin-complete-card h2 {
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 800;
+  color: #000000;
   margin-top: var(--space-4);
   margin-bottom: var(--space-2);
 }
 
 .checkin-complete-card > p {
-  color: var(--text-tertiary);
+  color: #18181F;
+  font-weight: 600;
 }
 
 .checkin-summary {
-  background: var(--bg-secondary);
-  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
+  border-radius: 18px;
   padding: var(--space-4);
   margin-top: var(--space-4);
+  box-shadow: var(--shadow-xs);
 }
 
 .summary-row {
@@ -57,7 +65,7 @@
   justify-content: space-between;
   padding: var(--space-2) 0;
   font-size: var(--text-sm);
-  border-bottom: 1px solid rgba(15, 76, 92, 0.10);
+  border-bottom: 1px solid rgba(24, 24, 31, 0.08);
 }
 
 .summary-row:last-child {
@@ -65,11 +73,13 @@
 }
 
 .summary-row span:first-child {
-  color: var(--text-tertiary);
+  color: #18181F;
+  font-weight: 600;
 }
 
 .summary-row span:last-child {
-  font-weight: 600;
+  font-weight: 800;
+  color: #000000;
 }
 
 /* Mobile optimizations for camera */

@@ -9,6 +9,13 @@ export default function App() {
   return (
     <AuthProvider>
       <ToastProvider>
+        <div className="ambient-glass-bg" aria-hidden="true">
+          <span className="glass-orb orb-lavender" />
+          <span className="glass-orb orb-aqua" />
+          <span className="glass-orb orb-pink" />
+          <span className="glass-orb orb-peach" />
+          <span className="glass-orb orb-mint" />
+        </div>
         <AppRouter />
       </ToastProvider>
     </AuthProvider>

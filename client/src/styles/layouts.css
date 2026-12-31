@@ -13,12 +13,14 @@
   animation: fadeIn var(--transition-fast) ease-out;
 }
 
-/* ─── App Shell ─── */
+/* ─── App Shell (Transparent over Solid Ambient Pastel Orbs) ─── */
 .app-shell {
   display: flex;
   min-height: 100vh;
-  background: var(--bg-app);
+  background: transparent;
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 .app-content {
@@ -28,7 +30,7 @@
   display: flex;
   flex-direction: column;
   transition: margin-left var(--transition-base);
-  background: var(--bg-app);
+  background: transparent;
   min-width: 0;
 }
 
@@ -53,19 +55,19 @@
   justify-content: center;
 }
 
-/* ─── Floating Translucent Glass & Neumorphic Sidebar (Refs 1, 2 & 3) ─── */
+/* ─── Floating Frosted Glass Sidebar (Visible Refraction + Bold Black Text) ─── */
 .sidebar {
   position: fixed;
   top: 14px;
   left: 14px;
   bottom: 14px;
   width: var(--sidebar-width);
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  border-radius: 26px;
-  color: #18182F;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.90);
+  border-radius: 28px;
+  color: #000000;
   display: flex;
   flex-direction: column;
   z-index: var(--z-sidebar);
@@ -123,11 +125,11 @@
 
 .sidebar-section-label {
   padding: 12px 12px 5px;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #756F8A;
+  letter-spacing: 0.10em;
+  color: #18181F;
 }
 
 .sidebar-section-label:first-child {
@@ -140,10 +142,10 @@
   align-items: center;
   gap: 12px;
   padding: 11px 16px;
-  border-radius: 9999px;
-  color: #484666;
+  border-radius: 16px;
+  color: #000000;
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   border: 1px solid transparent;
   background: transparent;
@@ -153,52 +155,49 @@
 }
 
 .sidebar-link:hover {
-  background: #EEF0FF;
-  color: #18182F;
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.90);
+  color: #000000;
 }
 
 .sidebar-link.active {
-  background: #6366F1;
-  border-color: #6366F1;
-  color: #FFFFFF;
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.30);
+  background: rgba(255, 255, 255, 0.90);
+  border: 1.5px solid #FFFFFF;
+  color: #000000;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.16), inset 0 1px 0 #FFFFFF;
 }
 
 .sidebar-link .link-icon {
   width: 18px;
   height: 18px;
-  opacity: 0.78;
+  opacity: 0.85;
+  color: #18181F;
   transition: all 0.16s ease;
   flex-shrink: 0;
 }
 
-.sidebar-link.active .link-icon {
-  opacity: 1;
-  color: #FFFFFF;
-}
-
-.sidebar-link:hover .link-icon {
-  opacity: 1;
-  color: #6D5CE7;
-}
+.sidebar-link.active .link-icon,
+.sidebar-link:hover .link-icon,
 .sidebar-link.active:hover .link-icon {
-  color: #FFFFFF;
+  opacity: 1;
+  color: #4F46E5;
 }
 
 .sidebar-link .link-badge {
   margin-left: auto;
-  background: #FCE7F3;
-  color: #CF336B;
-  font-size: 9px;
+  background: rgba(252, 231, 243, 0.92);
+  color: #9D174D;
+  font-size: 9.5px;
   font-weight: 800;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 9999px;
   letter-spacing: 0.04em;
 }
+
 .sidebar-link.active .link-badge {
-  background: #FFFFFF;
-  color: #6D5CE7;
+  background: #4F46E5;
+  color: #FFFFFF;
 }
 
 .sidebar-footer {
@@ -270,21 +269,21 @@
   text-transform: capitalize;
 }
 
-/* ─── Floating Glass Header ─── */
+/* ─── Floating Frosted Glass Header ─── */
 .header {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
   height: var(--header-height);
   padding: 0 var(--space-8);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.90);
-  box-shadow: 0 4px 16px rgba(109, 92, 231, 0.04);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 20px rgba(31, 41, 55, 0.05);
   flex-shrink: 0;
 }
 
@@ -296,8 +295,8 @@
 
 .header-title {
   font-size: var(--text-lg);
-  font-weight: 700;
-  color: #1E1B2E;
+  font-weight: 800;
+  color: #000000;
 }
 
 .header-right {
