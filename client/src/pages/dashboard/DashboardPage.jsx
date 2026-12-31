@@ -88,9 +88,10 @@ export default function DashboardPage() {
         style={{
           padding: '24px 28px',
           marginBottom: 24,
-          borderRadius: 18,
+          borderRadius: 22,
           background: 'rgba(255, 255, 255, 0.78)',
-          borderLeft: '5px solid #670626'
+          border: '1px solid rgba(255, 255, 255, 0.94)',
+          boxShadow: '0 10px 28px rgba(109, 92, 231, 0.08)'
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
@@ -98,27 +99,27 @@ export default function DashboardPage() {
             <img
               src="/assets/images/logo.jpeg"
               alt="Safe Solutions Logo"
-              style={{ width: 54, height: 54, borderRadius: 12, objectFit: 'contain', background: '#F7F4F0', padding: 4, border: '1px solid rgba(24, 21, 22, 0.08)' }}
+              style={{ width: 54, height: 54, borderRadius: 14, objectFit: 'contain', background: '#FFFFFF', padding: 4, border: '1px solid rgba(109, 92, 231, 0.14)', boxShadow: '0 4px 12px rgba(109, 92, 231, 0.10)' }}
             />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#181516' }}>
+                <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#1E1B2E' }}>
                   Welcome back, {user?.name || 'Commander'}
                 </h1>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 10px', borderRadius: 9999, background: '#E5EFEB', border: '1px solid rgba(30, 90, 70, 0.20)', color: '#1E5A46', fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#1E5A46', display: 'inline-block' }} /> Live System Active
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 11px', borderRadius: 9999, background: '#E3F6EE', border: '1px solid rgba(13, 138, 107, 0.20)', color: '#0D8A6B', fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981', display: 'inline-block' }} /> Live System Active
                 </span>
               </div>
-              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#474042', fontWeight: 500 }}>
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#756F8A', fontWeight: 500 }}>
                 SAFE SOLUTIONS FleetOps • Real-Time Database Synchronized Operations
               </p>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ textAlign: 'right', padding: '8px 14px', borderRadius: 12, background: '#DCE8F0', border: '1px solid rgba(43, 76, 101, 0.14)' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#181516' }}>28°C Clear Skies</div>
-              <div style={{ fontSize: 11, color: '#670626', fontWeight: 600 }}>{todayStr} • Faisalabad, Pakistan</div>
+            <div style={{ textAlign: 'right', padding: '8px 16px', borderRadius: 14, background: '#EDE9FE', border: '1px solid rgba(109, 92, 231, 0.14)' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#1E1B2E' }}>28°C Clear Skies</div>
+              <div style={{ fontSize: 11, color: '#6D5CE7', fontWeight: 600 }}>{todayStr} • Faisalabad, Pakistan</div>
             </div>
           </div>
         </div>
@@ -154,8 +155,8 @@ function EmployeeDashboard({ data, navigate }) {
         <div
           className="card-elevated animate-fade-in-up"
           style={{
-            background: 'linear-gradient(135deg, rgba(103, 6, 38, 0.06) 0%, rgba(163, 133, 96, 0.14) 100%)',
-            border: '2px solid #1E5A46',
+            background: 'linear-gradient(135deg, rgba(109, 92, 231, 0.06) 0%, rgba(163, 133, 96, 0.14) 100%)',
+            border: '2px solid #0D8A6B',
             borderRadius: 16,
             padding: '16px 20px',
             marginBottom: 20,
@@ -171,7 +172,7 @@ function EmployeeDashboard({ data, navigate }) {
               <span className="badge badge-green" style={{ fontSize: 11, fontWeight: 700 }}>🚗 Morning Check-In Active</span>
               <span style={{ fontSize: 12, color: '#64748b' }}>Opening: {parseFloat(todayCheckin.meter_reading || 0).toLocaleString()} KM</span>
             </div>
-            <h4 style={{ margin: '4px 0 2px', fontSize: 15, fontWeight: 800, color: '#1E5A46' }}>
+            <h4 style={{ margin: '4px 0 2px', fontSize: 15, fontWeight: 800, color: '#0D8A6B' }}>
               Shift Finished? Complete Evening Vehicle Check-Out
             </h4>
             <p style={{ margin: 0, fontSize: 12, color: '#64748B' }}>
@@ -183,14 +184,14 @@ function EmployeeDashboard({ data, navigate }) {
             onClick={() => navigate('/check-out')}
             className="btn btn-primary"
             style={{
-              background: '#1E5A46',
+              background: '#0D8A6B',
               padding: '10px 20px',
               fontWeight: 800,
               fontSize: 13,
               display: 'flex',
               alignItems: 'center',
               gap: 8,
-              boxShadow: '0 4px 14px rgba(103, 6, 38,0.25)'
+              boxShadow: '0 4px 14px rgba(109, 92, 231,0.25)'
             }}
           >
             <Route size={16} /> Proceed to Vehicle Check-Out ➔
@@ -236,9 +237,9 @@ function EmployeeDashboard({ data, navigate }) {
 
           {/* If already checked in today, direct focus to Check-out */}
           {hasCheckedIn && !hasCheckedOut ? (
-            <button className="quick-action-card" onClick={() => navigate('/check-out')} style={{ border: '2px solid #1E5A46', background: 'rgba(103, 6, 38,0.03)' }}>
+            <button className="quick-action-card" onClick={() => navigate('/check-out')} style={{ border: '2px solid #0D8A6B', background: 'rgba(109, 92, 231,0.03)' }}>
               <div className="qa-icon teal"><Route size={22} /></div>
-              <span style={{ fontWeight: 800, color: '#1E5A46' }}>Vehicle Check Out (Evening)</span>
+              <span style={{ fontWeight: 800, color: '#0D8A6B' }}>Vehicle Check Out (Evening)</span>
             </button>
           ) : (
             <button className="quick-action-card" onClick={() => navigate('/check-in')}>
@@ -253,12 +254,12 @@ function EmployeeDashboard({ data, navigate }) {
           </button>
 
           <button className="quick-action-card" onClick={() => setLeaveModalOpen(true)}>
-            <div className="qa-icon red" style={{ background: 'rgba(103, 6, 38, 0.1)', color: '#1A1517' }}><Calendar size={22} /></div>
+            <div className="qa-icon red" style={{ background: 'rgba(109, 92, 231, 0.1)', color: '#1E1B2E' }}><Calendar size={22} /></div>
             <span>Request Leave</span>
           </button>
 
           <button className="quick-action-card" onClick={() => window.dispatchEvent(new CustomEvent('app:open-guide'))}>
-            <div className="qa-icon purple" style={{ background: '#F7F1EA', color: '#D8CDC1' }}><BookOpen size={22} /></div>
+            <div className="qa-icon purple" style={{ background: '#F1EEF8', color: '#D8CDC1' }}><BookOpen size={22} /></div>
             <span>App Guide / E-Book</span>
           </button>
         </div>
@@ -354,7 +355,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
               <div className="stat-card-label">Today's Attendance</div>
               <div className="stat-card-sub">Total Checked-In</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#1E5A46', background: '#EBF3F0' }}>
+            <div className="stat-card-icon" style={{ color: '#0D8A6B', background: '#EBF3F0' }}>
               <Users size={18} />
             </div>
           </div>
@@ -370,7 +371,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
               <div className="stat-card-label">Office Present</div>
               <div className="stat-card-sub">Faisalabad HQ & Branches</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#1E5A46', background: 'rgba(2, 28, 79, 0.1)' }}>
+            <div className="stat-card-icon" style={{ color: '#0D8A6B', background: 'rgba(2, 28, 79, 0.1)' }}>
               <Building2 size={18} />
             </div>
           </div>
@@ -386,7 +387,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
               <div className="stat-card-label">Site Present</div>
               <div className="stat-card-sub">Project Sites</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#1A1517', background: 'rgba(197, 3, 55, 0.1)' }}>
+            <div className="stat-card-icon" style={{ color: '#1E1B2E', background: 'rgba(197, 3, 55, 0.1)' }}>
               <HardHat size={18} />
             </div>
           </div>
@@ -466,7 +467,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
               <div className="stat-card-label">Active Vehicles</div>
               <div className="stat-card-sub">Fleet Registered</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#1E5A46', background: '#EBF3F0' }}>
+            <div className="stat-card-icon" style={{ color: '#0D8A6B', background: '#EBF3F0' }}>
               <Car size={18} />
             </div>
           </div>
@@ -482,7 +483,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
               <div className="stat-card-label">Fuel Requests</div>
               <div className="stat-card-sub">Pending Approvals</div>
             </div>
-            <div className="stat-card-icon" style={{ color: '#1A1517', background: '#F4E6EA' }}>
+            <div className="stat-card-icon" style={{ color: '#1E1B2E', background: '#FCE7F3' }}>
               <Fuel size={18} />
             </div>
           </div>
@@ -501,7 +502,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
             <h3 className="section-title" style={{ margin: 0 }}>Active Fleet Vehicles (Live DB)</h3>
             <p className="stat-card-sub" style={{ marginTop: 4 }}>Assigned employees and real-time meter readings</p>
           </div>
-          <button className="btn btn-sm btn-primary" onClick={() => navigate('/vehicles')} style={{ background: '#1E5A46' }}>
+          <button className="btn btn-sm btn-primary" onClick={() => navigate('/vehicles')} style={{ background: '#0D8A6B' }}>
             View Full Registry
           </button>
         </div>
@@ -514,8 +515,8 @@ function EnterpriseDashboard({ data, navigate, user }) {
                 <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b' }}>{v.type.toUpperCase()}</span>
               </div>
               <div className="fleet-card-info" style={{ marginTop: 12 }}>
-                <div style={{ fontWeight: 800, color: '#1E5A46', fontSize: 14 }}>{v.vehicle_id} • {v.name}</div>
-                <div style={{ fontSize: 12, color: '#1A1517', fontWeight: 700 }}>{v.number_plate}</div>
+                <div style={{ fontWeight: 800, color: '#0D8A6B', fontSize: 14 }}>{v.vehicle_id} • {v.name}</div>
+                <div style={{ fontSize: 12, color: '#1E1B2E', fontWeight: 700 }}>{v.number_plate}</div>
               </div>
               <div className="fleet-card-driver" style={{ marginTop: 12 }}>
                 <img src={getAvatarByName(v.assigned_employee_name || 'Driver')} alt="Driver" className="driver-avatar" />
@@ -561,7 +562,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
                   border: '1px solid #cbd5e1',
                   fontSize: 13,
                   background: '#fff',
-                  color: '#1E5A46',
+                  color: '#0D8A6B',
                   width: '100%',
                   fontWeight: 600
                 }}
@@ -574,9 +575,9 @@ function EnterpriseDashboard({ data, navigate, user }) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
-                background: 'rgba(103, 6, 38, 0.1)',
-                border: '1px solid #1A1517',
-                color: '#1A1517',
+                background: 'rgba(109, 92, 231, 0.1)',
+                border: '1px solid #1E1B2E',
+                color: '#1E1B2E',
                 fontWeight: 700
               }}
               title="Manual override for Attendance, Vehicle Check-In & Check-Out"
@@ -586,7 +587,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
             <button className="btn btn-sm btn-secondary" onClick={() => navigate('/check-in')} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <ClipboardCheck size={14} /> New Check-In
             </button>
-            <button className="btn btn-sm btn-primary" onClick={() => navigate('/check-out')} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#1E5A46' }}>
+            <button className="btn btn-sm btn-primary" onClick={() => navigate('/check-out')} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#0D8A6B' }}>
               <Route size={14} /> New Check-Out
             </button>
           </div>
@@ -621,7 +622,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
                     <td>
                       {row.checkin_time ? (
                         <>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, color: '#1E5A46' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, color: '#0D8A6B' }}>
                             <Calendar size={13} color="#64748b" />
                             {new Date(row.checkin_time).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
                           </div>
@@ -637,8 +638,8 @@ function EnterpriseDashboard({ data, navigate, user }) {
                     <td>
                       {row.checkout_time ? (
                         <div>
-                          <div style={{ fontSize: 12, color: '#1A1517', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <Clock size={12} color="#1A1517" />
+                          <div style={{ fontSize: 12, color: '#1E1B2E', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <Clock size={12} color="#1E1B2E" />
                             {new Date(row.checkout_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}
                           </div>
                           <div style={{ fontSize: 11, color: '#64748b', fontWeight: 500 }}>
@@ -654,9 +655,9 @@ function EnterpriseDashboard({ data, navigate, user }) {
                       )}
                     </td>
                     <td>
-                      <div style={{ fontWeight: 800, color: '#1E5A46', fontSize: 13 }}>{row.vehicle_name}</div>
+                      <div style={{ fontWeight: 800, color: '#0D8A6B', fontSize: 13 }}>{row.vehicle_name}</div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 2 }}>
-                        <span style={{ fontSize: 11, fontWeight: 800, background: '#fff1f2', color: '#1A1517', padding: '1px 6px', borderRadius: 4, border: '1px solid rgba(103, 6, 38, 0.2)' }}>
+                        <span style={{ fontSize: 11, fontWeight: 800, background: '#fff1f2', color: '#1E1B2E', padding: '1px 6px', borderRadius: 4, border: '1px solid rgba(109, 92, 231, 0.2)' }}>
                           {row.number_plate}
                         </span>
                         {row.vehicle_code && <span style={{ fontSize: 10, color: '#64748b' }}>#{row.vehicle_code}</span>}
@@ -672,13 +673,13 @@ function EnterpriseDashboard({ data, navigate, user }) {
                       </div>
                     </td>
                     <td>
-                      <div style={{ fontWeight: 700, color: '#1E5A46', fontSize: 13 }}>
+                      <div style={{ fontWeight: 700, color: '#0D8A6B', fontSize: 13 }}>
                         {parseFloat(row.opening_km || 0).toLocaleString()} km
                       </div>
                     </td>
                     <td>
                       {row.closing_km ? (
-                        <div style={{ fontWeight: 700, color: '#1E5A46', fontSize: 13 }}>
+                        <div style={{ fontWeight: 700, color: '#0D8A6B', fontSize: 13 }}>
                           {parseFloat(row.closing_km).toLocaleString()} km
                         </div>
                       ) : (
@@ -696,7 +697,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
                     </td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#334155', flexWrap: 'wrap' }}>
-                        <MapPin size={13} color="#670626" />
+                        <MapPin size={13} color="#6D5CE7" />
                         <span style={{ maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={row.checkout_location || row.checkin_location}>
                           {row.checkout_location || row.checkin_location || 'GPS Unavailable'}
                         </span>
@@ -730,7 +731,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
                           style={{
                             display: 'inline-flex', alignItems: 'center', gap: 5,
                             padding: '4px 9px', fontSize: 11, borderRadius: 6,
-                            color: '#1E5A46', border: '1px solid #cbd5e1', background: '#fff',
+                            color: '#0D8A6B', border: '1px solid #cbd5e1', background: '#fff',
                             cursor: 'pointer', fontWeight: 600
                           }}
                           onClick={() => setPhotoModal({
@@ -738,7 +739,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
                             title: `Meter Inspection • ${row.vehicle_name} (${(row.closing_km || row.opening_km || 0).toLocaleString()} KM)`
                           })}
                         >
-                          <Camera size={13} color="#1E5A46" /> Meter Photo
+                          <Camera size={13} color="#0D8A6B" /> Meter Photo
                         </button>
                       ) : (
                         <span style={{ fontSize: 11, color: '#94a3b8' }}>—</span>
@@ -777,7 +778,7 @@ function EnterpriseDashboard({ data, navigate, user }) {
             }}
             onClick={e => e.stopPropagation()}
           >
-            <div style={{ padding: '14px 20px', background: '#1E5A46', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '14px 20px', background: '#0D8A6B', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h4 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#fff' }}>{photoModal.title}</h4>
               <button onClick={() => setPhotoModal(null)} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}>
                 <X size={18} />

@@ -236,7 +236,7 @@ export default function ManualVehicleEntryModal({
         <div style={{ padding: '18px 24px', background: 'rgba(255,255,255,0.85)', borderBottom: '1px solid rgba(24,21,22,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <span className="badge badge-red" style={{ marginBottom: 4 }}>Boss / Manager / Controller Only</span>
-            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: '#181516' }}>
+            <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: '#1E1B2E' }}>
               Manual Historical Vehicle Entry
             </h3>
           </div>
@@ -271,8 +271,8 @@ export default function ManualVehicleEntryModal({
           ) : step === 'form' && mode === 'missing_checkout' ? (
             openCheckins.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '28px 16px' }}>
-                <CheckCircle2 size={40} color="#1E5A46" style={{ margin: '0 auto 10px' }} />
-                <h4 style={{ margin: '0 0 6px', color: '#181516' }}>No Open Check-Ins</h4>
+                <CheckCircle2 size={40} color="#0D8A6B" style={{ margin: '0 auto 10px' }} />
+                <h4 style={{ margin: '0 0 6px', color: '#1E1B2E' }}>No Open Check-Ins</h4>
                 <p style={{ fontSize: 13, color: '#756B6E', marginBottom: 16 }}>All recorded check-ins already have a checkout.</p>
                 <button type="button" className="btn btn-primary" onClick={() => setMode('new')}>
                   Create New Historical Check-In
@@ -280,8 +280,8 @@ export default function ManualVehicleEntryModal({
               </div>
             ) : (
               <form onSubmit={validateMissingCheckoutForm} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <div style={{ padding: '10px 12px', borderRadius: 10, background: '#E5EFEB', border: '1px solid rgba(30,90,70,0.18)', fontSize: 12, color: '#181516', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <MapPinOff size={16} color="#1E5A46" style={{ flexShrink: 0 }} />
+                <div style={{ padding: '10px 12px', borderRadius: 10, background: '#E3F6EE', border: '1px solid rgba(30,90,70,0.18)', fontSize: 12, color: '#1E1B2E', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <MapPinOff size={16} color="#0D8A6B" style={{ flexShrink: 0 }} />
                   <span>Original check-in stays preserved unchanged. Missing checkout is marked <strong>Manual Entry</strong> with GPS Unavailable.</span>
                 </div>
 
@@ -305,7 +305,7 @@ export default function ManualVehicleEntryModal({
                 </div>
 
                 {selectedOpen && (
-                  <div style={{ padding: 12, borderRadius: 10, background: '#DCE8F0', fontSize: 12.5, color: '#181516', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                  <div style={{ padding: 12, borderRadius: 10, background: '#E0F2FE', fontSize: 12.5, color: '#1E1B2E', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     <div><strong>Original Check-In:</strong> {new Date(selectedOpen.checkin_time).toLocaleString()}</div>
                     <div><strong>Opening Meter:</strong> {parseFloat(selectedOpen.opening_km || 0).toLocaleString()} KM</div>
                   </div>
@@ -339,8 +339,8 @@ export default function ManualVehicleEntryModal({
             )
           ) : step === 'form' ? (
             <form onSubmit={validateNewForm} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div style={{ padding: '10px 12px', borderRadius: 10, background: '#F7F4F0', border: '1px solid rgba(24,21,22,0.08)', fontSize: 12, color: '#474042', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <MapPinOff size={16} color="#670626" style={{ flexShrink: 0 }} />
+              <div style={{ padding: '10px 12px', borderRadius: 10, background: '#F6F3FA', border: '1px solid rgba(24,21,22,0.08)', fontSize: 12, color: '#474042', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <MapPinOff size={16} color="#6D5CE7" style={{ flexShrink: 0 }} />
                 <span>GPS will be recorded as <strong>Unavailable (Manual Entry)</strong> — no fake GPS coordinates or tracking points are created.</span>
               </div>
 
@@ -381,18 +381,18 @@ export default function ManualVehicleEntryModal({
                 </div>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600, color: '#181516', cursor: 'pointer', padding: '6px 0' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 600, color: '#1E1B2E', cursor: 'pointer', padding: '6px 0' }}>
                 <input
                   type="checkbox"
                   checked={includeCheckout}
                   onChange={(e) => setIncludeCheckout(e.target.checked)}
-                  style={{ accentColor: '#670626', width: 16, height: 16 }}
+                  style={{ accentColor: '#6D5CE7', width: 16, height: 16 }}
                 />
                 Also record Check-Out date/time &amp; closing meter
               </label>
 
               {includeCheckout && (
-                <div className="responsive-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12, padding: 12, background: '#F7F4F0', borderRadius: 12, border: '1px solid rgba(24,21,22,0.08)' }}>
+                <div className="responsive-form-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12, padding: 12, background: '#F6F3FA', borderRadius: 12, border: '1px solid rgba(24,21,22,0.08)' }}>
                   <div className="form-group">
                     <label className="form-label">Check-Out Date *</label>
                     <input type="date" className="form-input" min={entryDate} max={todayStr} value={checkoutDate} onChange={(e) => setCheckoutDate(e.target.value)} required />
@@ -427,11 +427,11 @@ export default function ManualVehicleEntryModal({
             </form>
           ) : step === 'confirm' && mode === 'missing_checkout' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#670626', fontWeight: 700, fontSize: 15 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#6D5CE7', fontWeight: 700, fontSize: 15 }}>
                 <CheckCircle2 size={20} /> Confirm Missing Checkout Entry
               </div>
               <div className="checkin-summary" style={{ marginTop: 0 }}>
-                <div className="summary-row"><span>Entry Type</span><span style={{ color: '#670626' }}>Manual Missing Checkout</span></div>
+                <div className="summary-row"><span>Entry Type</span><span style={{ color: '#6D5CE7' }}>Manual Missing Checkout</span></div>
                 <div className="summary-row"><span>Vehicle</span><span>{selectedOpen?.vehicle_name} ({selectedOpen?.number_plate})</span></div>
                 <div className="summary-row"><span>Employee</span><span>{selectedOpen?.employee_name}</span></div>
                 <div className="summary-row"><span>Original Check-In</span><span>{new Date(selectedOpen?.checkin_time).toLocaleString()} ({selectedOpen?.opening_km} KM)</span></div>
@@ -448,11 +448,11 @@ export default function ManualVehicleEntryModal({
             </div>
           ) : step === 'confirm' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#670626', fontWeight: 700, fontSize: 15 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#6D5CE7', fontWeight: 700, fontSize: 15 }}>
                 <CheckCircle2 size={20} /> Confirm Historical Manual Entry
               </div>
               <div className="checkin-summary" style={{ marginTop: 0 }}>
-                <div className="summary-row"><span>Entry Type</span><span style={{ color: '#670626' }}>Manual Entry</span></div>
+                <div className="summary-row"><span>Entry Type</span><span style={{ color: '#6D5CE7' }}>Manual Entry</span></div>
                 <div className="summary-row"><span>Vehicle</span><span>{selectedVehicle?.name} ({selectedVehicle?.number_plate})</span></div>
                 <div className="summary-row"><span>Employee</span><span>{selectedEmployee?.name}</span></div>
                 <div className="summary-row"><span>Check-In</span><span>{entryDate} at {checkinTime} ({openingMeter} KM)</span></div>
@@ -471,11 +471,11 @@ export default function ManualVehicleEntryModal({
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div style={{ padding: 14, borderRadius: 12, background: '#E8D9E0', border: '1px solid rgba(103, 6, 38, 0.25)', color: '#670626', display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+              <div style={{ padding: 14, borderRadius: 12, background: '#EDE9FE', border: '1px solid rgba(109, 92, 231, 0.25)', color: '#6D5CE7', display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                 <AlertTriangle size={20} style={{ flexShrink: 0, marginTop: 2 }} />
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 14 }}>Existing Record Found for {entryDate}</div>
-                  <div style={{ fontSize: 12.5, marginTop: 4, color: '#181516' }}>
+                  <div style={{ fontSize: 12.5, marginTop: 4, color: '#1E1B2E' }}>
                     A check-in record already exists for this vehicle and employee on {entryDate}
                     {conflictRecord?.meter_reading ? ` (Opening KM: ${conflictRecord.meter_reading})` : ''}.
                     Updating it will preserve the previous values in the System Audit Logs.

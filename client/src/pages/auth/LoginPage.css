@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #F7F4F0;
+  background: #F6F3FA;
   position: relative;
   overflow: hidden;
   padding: var(--space-4);
@@ -29,21 +29,21 @@
 }
 
 .shape-1 {
-  width: 360px;
-  height: 360px;
-  background: #670626;
-  opacity: 0.05;
+  width: 380px;
+  height: 380px;
+  background: #EDE9FE;
+  opacity: 0.75;
   top: -100px;
   right: -50px;
 }
 
 .shape-2 {
-  width: 300px;
-  height: 300px;
-  background: #670626;
-  opacity: 0.04;
-  bottom: -50px;
-  left: -50px;
+  width: 320px;
+  height: 320px;
+  background: #E0F2FE;
+  opacity: 0.75;
+  bottom: -60px;
+  left: -60px;
 }
 
 .shape-3 {
@@ -85,12 +85,12 @@
 .login-card {
   padding: 40px 34px !important;
   background: rgba(255, 255, 255, 0.80) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.90) !important;
-  border-top: 4px solid #670626 !important;
-  border-radius: 20px !important;
-  box-shadow: 0 18px 44px rgba(24, 21, 22, 0.08) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  border-top: 4px solid #6D5CE7 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 48px rgba(109, 92, 231, 0.12) !important;
   transition: box-shadow 0.25s ease !important;
 }
 
@@ -127,7 +127,7 @@
 
 .login-subtitle {
   font-size: 11px !important;
-  color: #670626 !important;
+  color: #6D5CE7 !important;
   font-weight: 700 !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -169,8 +169,8 @@
 
 .login-form .form-input:focus {
   background: #FFFFFF !important;
-  border-color: #670626 !important;
-  box-shadow: 0 0 0 3px rgba(103, 6, 38, 0.14) !important;
+  border-color: #6D5CE7 !important;
+  box-shadow: 0 0 0 3px rgba(109, 92, 231, 0.16) !important;
 }
 
 .login-footer {

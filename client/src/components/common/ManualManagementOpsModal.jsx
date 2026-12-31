@@ -209,7 +209,7 @@ export default function ManualManagementOpsModal({ isOpen, onClose }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(103, 6, 38, 0.7)',
+        background: 'rgba(109, 92, 231, 0.7)',
         backdropFilter: 'blur(6px)',
         zIndex: 10000,
         display: 'flex',
@@ -236,7 +236,7 @@ export default function ManualManagementOpsModal({ isOpen, onClose }) {
         <div
           style={{
             padding: '16px 20px',
-            background: 'linear-gradient(135deg, #1E5A46 0%, #1A1517 100%)',
+            background: 'linear-gradient(135deg, #0D8A6B 0%, #1E1B2E 100%)',
             color: '#fff',
             display: 'flex',
             justifyContent: 'space-between',
@@ -269,10 +269,10 @@ export default function ManualManagementOpsModal({ isOpen, onClose }) {
               padding: '12px 6px',
               border: 'none',
               background: activeTab === 'attendance' ? '#fff' : '#f8fafc',
-              borderBottom: activeTab === 'attendance' ? '3px solid #1E5A46' : 'none',
+              borderBottom: activeTab === 'attendance' ? '3px solid #0D8A6B' : 'none',
               fontWeight: 700,
               fontSize: 12,
-              color: activeTab === 'attendance' ? '#1E5A46' : '#64748b',
+              color: activeTab === 'attendance' ? '#0D8A6B' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -311,10 +311,10 @@ export default function ManualManagementOpsModal({ isOpen, onClose }) {
               padding: '12px 6px',
               border: 'none',
               background: activeTab === 'checkout' ? '#fff' : '#f8fafc',
-              borderBottom: activeTab === 'checkout' ? '3px solid #1A1517' : 'none',
+              borderBottom: activeTab === 'checkout' ? '3px solid #1E1B2E' : 'none',
               fontWeight: 700,
               fontSize: 12,
-              color: activeTab === 'checkout' ? '#1A1517' : '#64748b',
+              color: activeTab === 'checkout' ? '#1E1B2E' : '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -446,7 +446,7 @@ export default function ManualManagementOpsModal({ isOpen, onClose }) {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
                   <label className="form-label" style={{ fontSize: 12, fontWeight: 700, margin: 0 }}>Check-Out Time</label>
-                  <label style={{ fontSize: 11, color: '#1E5A46', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
+                  <label style={{ fontSize: 11, color: '#0D8A6B', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={includeCheckOut}
@@ -521,7 +521,7 @@ export default function ManualManagementOpsModal({ isOpen, onClose }) {
               type="submit"
               className="btn btn-primary"
               disabled={loading}
-              style={{ width: '100%', background: '#1E5A46', fontWeight: 700, padding: '11px' }}
+              style={{ width: '100%', background: '#0D8A6B', fontWeight: 700, padding: '11px' }}
             >
               {loading ? 'Submitting...' : 'Mark Manual Attendance'}
             </button>
@@ -712,7 +712,7 @@ export default function ManualManagementOpsModal({ isOpen, onClose }) {
               type="submit"
               className="btn btn-primary"
               disabled={loading}
-              style={{ width: '100%', background: '#1A1517', fontWeight: 700, padding: '11px' }}
+              style={{ width: '100%', background: '#1E1B2E', fontWeight: 700, padding: '11px' }}
             >
               {loading ? 'Submitting...' : 'Log Manual Check-Out'}
             </button>

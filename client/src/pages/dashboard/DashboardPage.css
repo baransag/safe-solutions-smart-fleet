@@ -33,17 +33,17 @@
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-top: 3px solid #670626;
-  box-shadow: 0 4px 14px rgba(24, 21, 22, 0.05);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 22px rgba(109, 92, 231, 0.08);
 }
 .stat-card:hover {
-  background: rgba(255, 255, 255, 0.90);
-  box-shadow: 0 8px 22px rgba(24, 21, 22, 0.08);
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(109, 92, 231, 0.12);
 }
 
 .stat-card-header {
@@ -104,8 +104,10 @@
 }
 
 .my-vehicle-card {
-  background: #FFFFFF;
-  border-left: 4px solid #670626;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-left: 4px solid #6D5CE7;
 }
 
 .vehicle-card-content {
@@ -118,18 +120,19 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: #F4E6EA;
-  color: #670626;
+  background: #EDE9FE;
+  color: #6D5CE7;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(109, 92, 231, 0.14);
 }
 
 .vehicle-card-info h4 {
   font-size: 16px;
   font-weight: 800;
-  color: #1A1517;
+  color: #1E1B2E;
   margin-bottom: 2px;
 }
 
@@ -137,9 +140,9 @@
   display: inline-block;
   font-size: 12px;
   font-weight: 800;
-  color: #670626;
-  background: #F4E6EA;
-  padding: 2px 8px;
+  color: #6D5CE7;
+  background: #EDE9FE;
+  padding: 2px 10px;
   border-radius: 9999px;
   margin-bottom: 4px;
 }
@@ -179,18 +182,19 @@
 }
 
 .qa-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #E5EFEB;
-  color: #1E5A46;
+  background: #EDE9FE;
+  color: #6D5CE7;
+  box-shadow: 0 4px 12px rgba(109, 92, 231, 0.12);
 }
-.qa-icon.orange { background: #E8D9E0; color: #670626; }
-.qa-icon.green { background: #E5EFEB; color: #1E5A46; }
-.qa-icon.blue { background: #DCE8F0; color: #2B4C65; }
+.qa-icon.orange { background: #FFEDD5; color: #C96A2E; box-shadow: 0 4px 12px rgba(240, 139, 85, 0.18); }
+.qa-icon.green { background: #E3F6EE; color: #0D8A6B; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16); }
+.qa-icon.blue { background: #E0F2FE; color: #2563EB; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.16); }
 
 .today-status-grid {
   display: grid;

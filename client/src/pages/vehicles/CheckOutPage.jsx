@@ -18,6 +18,9 @@ export default function CheckOutPage() {
   const { user } = useAuth();
   const canManualEntry = ['boss', 'manager', 'controller'].includes((user?.role || '').toLowerCase());
   const [manualModalOpen, setManualModalOpen] = useState(false);
+  const [selectedMissingCheckinId, setSelectedMissingCheckinId] = useState(null);
+  const [openCheckins, setOpenCheckins] = useState([]);
+  const [loadingOpenCheckins, setLoadingOpenCheckins] = useState(false);
   const toast = useToast();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -54,6 +57,13 @@ export default function CheckOutPage() {
       setAssignment(assignData?.assignment || null);
       setTodayStatus(statusData);
       setTodayAttendance(attData?.attendance || null);
+      if (canManualEntry) {
+        setLoadingOpenCheckins(true);
+        api.get('/checkins/open-checkins')
+          .then((res) => setOpenCheckins(res?.openCheckins || []))
+          .catch(() => setOpenCheckins([]))
+          .finally(() => setLoadingOpenCheckins(false));
+      }
     } catch (err) {
       console.error('Check status error:', err);
     } finally {
@@ -257,7 +267,7 @@ export default function CheckOutPage() {
           </div>
 
           <div style={{ marginTop: 24, display: 'flex', gap: 12, justifyContent: 'center' }}>
-            <a href="/dashboard" className="btn btn-primary" style={{ background: '#1E5A46' }}>Go to Dashboard</a>
+            <a href="/dashboard" className="btn btn-primary" style={{ background: '#0D8A6B' }}>Go to Dashboard</a>
             <a href="/attendance" className="btn btn-secondary">View Attendance</a>
           </div>
         </div>
@@ -265,10 +275,90 @@ export default function CheckOutPage() {
     );
   }
 
+  const pendingPanel = canManualEntry ? (
+    <div className="glass-card" style={{ padding: 20, marginBottom: 24 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 14 }}>
+        <div>
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E1B2E' }}>
+            Pending Check-outs / Missing Check-outs
+          </h3>
+          <p style={{ margin: '2px 0 0', fontSize: 12.5, color: '#756F8A' }}>
+            Vehicles with an open check-in missing a checkout (Boss, Manager &amp; Controller only)
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => {
+            setSelectedMissingCheckinId(null);
+            setManualModalOpen(true);
+          }}
+        >
+          + Manual Historical Check-In
+        </button>
+      </div>
+
+      {loadingOpenCheckins ? (
+        <div style={{ padding: 16, textAlign: 'center', fontSize: 13, color: '#756F8A' }}>Loading pending check-outs...</div>
+      ) : openCheckins.length === 0 ? (
+        <div style={{ padding: 16, borderRadius: 14, background: '#E3F6EE', color: '#0D8A6B', fontSize: 13, fontWeight: 600 }}>
+          All recorded check-ins already have a completed check-out.
+        </div>
+      ) : (
+        <div className="table-container">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Employee</th>
+                <th>Check-In Date</th>
+                <th>Check-In Time</th>
+                <th>Opening Meter</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {openCheckins.map((c) => {
+                const inDt = new Date(c.checkin_time);
+                return (
+                  <tr key={c.checkin_id}>
+                    <td>
+                      <div style={{ fontWeight: 700 }}>{c.vehicle_name}</div>
+                      <div style={{ fontSize: 11.5, color: '#6D5CE7', fontWeight: 700 }}>{c.number_plate}</div>
+                    </td>
+                    <td>{c.employee_name}</td>
+                    <td>{!isNaN(inDt.getTime()) ? inDt.toLocaleDateString() : '—'}</td>
+                    <td>{!isNaN(inDt.getTime()) ? inDt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—'}</td>
+                    <td style={{ fontWeight: 700 }}>{parseFloat(c.opening_km || 0).toLocaleString()} KM</td>
+                    <td><span className="badge badge-red">Checkout Missing</span></td>
+                    <td>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => {
+                          setSelectedMissingCheckinId(c.checkin_id);
+                          setManualModalOpen(true);
+                        }}
+                      >
+                        Complete Missing Checkout
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  ) : null;
+
   // Not checked in yet prompt
   if (!todayStatus?.hasCheckedIn && !assignment) {
     return (
       <div className="page">
+        {pendingPanel}
         <div className="checkin-complete-card card-elevated">
           <AlertTriangle size={48} style={{ color: 'var(--color-warning)' }} />
           <h2>No Active Vehicle Check-in</h2>
@@ -276,14 +366,16 @@ export default function CheckOutPage() {
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
             <a href="/check-in" className="btn btn-primary">Go to Vehicle Check-In</a>
             <a href="/dashboard" className="btn btn-secondary">Dashboard</a>
-            {canManualEntry && (
-              <button type="button" className="btn btn-secondary" onClick={() => setManualModalOpen(true)}>
-                Manual Entry
-              </button>
-            )}
           </div>
         </div>
-        <ManualVehicleEntryModal isOpen={manualModalOpen} defaultIncludeCheckout={true} onClose={() => setManualModalOpen(false)} onSuccess={checkTodayStatus} />
+        <ManualVehicleEntryModal
+          isOpen={manualModalOpen}
+          initialMode={selectedMissingCheckinId ? 'missing_checkout' : 'new'}
+          initialCheckinId={selectedMissingCheckinId}
+          defaultIncludeCheckout={true}
+          onClose={() => { setManualModalOpen(false); setSelectedMissingCheckinId(null); }}
+          onSuccess={checkTodayStatus}
+        />
       </div>
     );
   }
@@ -301,13 +393,25 @@ export default function CheckOutPage() {
         </div>
         {canManualEntry && (
           <div className="page-actions">
-            <button type="button" className="btn btn-secondary" onClick={() => setManualModalOpen(true)}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => { setSelectedMissingCheckinId(null); setManualModalOpen(true); }}
+            >
               Manual Entry
             </button>
           </div>
         )}
       </div>
-      <ManualVehicleEntryModal isOpen={manualModalOpen} defaultIncludeCheckout={true} onClose={() => setManualModalOpen(false)} onSuccess={checkTodayStatus} />
+      {pendingPanel}
+      <ManualVehicleEntryModal
+        isOpen={manualModalOpen}
+        initialMode={selectedMissingCheckinId ? 'missing_checkout' : 'new'}
+        initialCheckinId={selectedMissingCheckinId}
+        defaultIncludeCheckout={true}
+        onClose={() => { setManualModalOpen(false); setSelectedMissingCheckinId(null); }}
+        onSuccess={checkTodayStatus}
+      />
 
       {/* Stepper (Identical to Check-In) */}
       <div className="stepper">
@@ -349,14 +453,14 @@ export default function CheckOutPage() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: '#64748b' }}>Plate:</span>
-                <strong style={{ color: '#1A1517' }}>{scannedVehicle?.numberPlate || assignment?.number_plate}</strong>
+                <strong style={{ color: '#1E1B2E' }}>{scannedVehicle?.numberPlate || assignment?.number_plate}</strong>
               </div>
             </div>
             <button
               className="btn btn-primary btn-lg"
               onClick={captureVerification}
               disabled={loading}
-              style={{ width: '100%', marginTop: 'var(--space-2)', background: '#1E5A46' }}
+              style={{ width: '100%', marginTop: 'var(--space-2)', background: '#0D8A6B' }}
             >
               {loading ? <><Loader2 size={18} className="animate-spin" /> Verifying Device Link...</> : <><ShieldCheck size={18} /> Confirm Device & Location</>}
             </button>
@@ -386,11 +490,11 @@ export default function CheckOutPage() {
             )}
 
             <div className="form-group" style={{ marginTop: 'var(--space-4)' }}>
-              <div style={{ background: 'rgba(103, 6, 38, 0.06)', border: '1px solid rgba(103, 6, 38, 0.2)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)', marginBottom: 'var(--space-3)', textAlign: 'center' }}>
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, color: '#1E5A46', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ background: 'rgba(109, 92, 231, 0.06)', border: '1px solid rgba(109, 92, 231, 0.2)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)', marginBottom: 'var(--space-3)', textAlign: 'center' }}>
+                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 800, color: '#0D8A6B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   🤖 AI OCR Closing Meter Reading
                 </span>
-                <div style={{ fontSize: '24px', fontWeight: 900, color: '#1E5A46', margin: '4px 0' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0D8A6B', margin: '4px 0' }}>
                   {meterReading} KM
                 </div>
                 <span style={{ fontSize: 'var(--text-xs)', color: '#10B981', fontWeight: 600 }}>
@@ -406,7 +510,7 @@ export default function CheckOutPage() {
                 placeholder="Confirm closing odometer reading"
                 value={meterReading}
                 onChange={(e) => setMeterReading(e.target.value)}
-                style={{ fontSize: 'var(--text-xl)', fontWeight: 700, textAlign: 'center', borderColor: '#1E5A46' }}
+                style={{ fontSize: 'var(--text-xl)', fontWeight: 700, textAlign: 'center', borderColor: '#0D8A6B' }}
               />
             </div>
 
@@ -454,7 +558,7 @@ export default function CheckOutPage() {
               className="btn btn-primary btn-lg"
               onClick={handleSubmit}
               disabled={loading || !meterReading}
-              style={{ width: '100%', marginTop: 'var(--space-6)', background: '#1E5A46' }}
+              style={{ width: '100%', marginTop: 'var(--space-6)', background: '#0D8A6B' }}
             >
               {loading ? 'Submitting Check-out...' : 'Submit Vehicle Check-out'}
             </button>
@@ -563,7 +667,7 @@ function QRScanner({ onScan, assignment, verifying }) {
       />
 
       {verifying && (
-        <div style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)', fontWeight: 600, color: '#1E5A46' }}>
+        <div style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)', fontWeight: 600, color: '#0D8A6B' }}>
           Verifying vehicle QR code with server...
         </div>
       )}
@@ -740,7 +844,7 @@ function CameraCapture({ onCapture, defaultFacing = 'environment' }) {
       </div>
       {active && (
         <div style={{ display: 'flex', gap: 'var(--space-2)', maxWidth: 400, margin: 'var(--space-4) auto 0' }}>
-          <button className="btn btn-primary btn-lg" onClick={capture} style={{ flex: 1, background: '#1E5A46' }}>
+          <button className="btn btn-primary btn-lg" onClick={capture} style={{ flex: 1, background: '#0D8A6B' }}>
             <Camera size={18} /> Capture Photo
           </button>
           <button type="button" className="btn btn-outline btn-lg" onClick={toggleCamera} style={{ width: 50, padding: 0 }} title="Flip Camera">

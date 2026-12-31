@@ -61,8 +61,8 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
             />
             {!collapsed && (
               <div>
-                <div style={{ lineHeight: 1.1, fontWeight: 900, letterSpacing: '0.03em', fontSize: 13, color: '#1A1517' }}>SAFE SOLUTIONS FleetOps</div>
-                <div style={{ fontSize: 8.5, color: '#670626', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: 2 }}>Enterprise Operations</div>
+                <div style={{ lineHeight: 1.1, fontWeight: 900, letterSpacing: '0.03em', fontSize: 13, color: '#1E1B2E' }}>SAFE SOLUTIONS FleetOps</div>
+                <div style={{ fontSize: 8.5, color: '#6D5CE7', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: 2 }}>Enterprise Operations</div>
               </div>
             )}
           </NavLink>
@@ -73,9 +73,9 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
             aria-label={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
             title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
             style={{
-              background: '#E8D9E0',
-              border: '1px solid rgba(103, 6, 38, 0.16)',
-              color: '#670626',
+              background: '#EDE9FE',
+              border: '1px solid rgba(109, 92, 231, 0.16)',
+              color: '#6D5CE7',
               width: 30,
               height: 30,
               borderRadius: 8,
@@ -150,7 +150,7 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
                 <div className="sidebar-user-info">
                   <span className="sidebar-user-name">{user?.name || 'User'}</span>
                   <span className="sidebar-user-role" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#1E5A46' }}></div>
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#0D8A6B' }}></div>
                     Online
                   </span>
                 </div>

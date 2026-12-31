@@ -54,7 +54,7 @@ export default function LeaveRequestModal({ isOpen, onClose, onSuccess }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(103, 6, 38, 0.7)',
+        background: 'rgba(109, 92, 231, 0.7)',
         backdropFilter: 'blur(6px)',
         zIndex: 10000,
         display: 'flex',
@@ -81,7 +81,7 @@ export default function LeaveRequestModal({ isOpen, onClose, onSuccess }) {
         <div
           style={{
             padding: '16px 20px',
-            background: 'linear-gradient(135deg, #1E5A46 0%, #1A1517 100%)',
+            background: 'linear-gradient(135deg, #0D8A6B 0%, #1E1B2E 100%)',
             color: '#fff',
             display: 'flex',
             justifyContent: 'space-between',
@@ -107,7 +107,7 @@ export default function LeaveRequestModal({ isOpen, onClose, onSuccess }) {
         <form onSubmit={handleSubmit} style={{ padding: 20 }}>
           {/* Request Type Selector */}
           <div style={{ marginBottom: 16 }}>
-            <label className="form-label" style={{ fontWeight: 700, fontSize: 13, color: '#1E5A46' }}>
+            <label className="form-label" style={{ fontWeight: 700, fontSize: 13, color: '#0D8A6B' }}>
               Select Request Type *
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 6 }}>
@@ -117,11 +117,11 @@ export default function LeaveRequestModal({ isOpen, onClose, onSuccess }) {
                 style={{
                   padding: '10px 8px',
                   borderRadius: 10,
-                  border: requestType === 'full_day' ? '2px solid #1E5A46' : '1px solid #cbd5e1',
-                  background: requestType === 'full_day' ? 'rgba(103, 6, 38, 0.08)' : '#fff',
+                  border: requestType === 'full_day' ? '2px solid #0D8A6B' : '1px solid #cbd5e1',
+                  background: requestType === 'full_day' ? 'rgba(109, 92, 231, 0.08)' : '#fff',
                   fontWeight: 700,
                   fontSize: 12,
-                  color: requestType === 'full_day' ? '#1E5A46' : '#64748b',
+                  color: requestType === 'full_day' ? '#0D8A6B' : '#64748b',
                   cursor: 'pointer'
                 }}
               >
@@ -134,11 +134,11 @@ export default function LeaveRequestModal({ isOpen, onClose, onSuccess }) {
                 style={{
                   padding: '10px 8px',
                   borderRadius: 10,
-                  border: requestType === 'half_day' ? '2px solid #1A1517' : '1px solid #cbd5e1',
-                  background: requestType === 'half_day' ? 'rgba(103, 6, 38, 0.08)' : '#fff',
+                  border: requestType === 'half_day' ? '2px solid #1E1B2E' : '1px solid #cbd5e1',
+                  background: requestType === 'half_day' ? 'rgba(109, 92, 231, 0.08)' : '#fff',
                   fontWeight: 700,
                   fontSize: 12,
-                  color: requestType === 'half_day' ? '#1A1517' : '#64748b',
+                  color: requestType === 'half_day' ? '#1E1B2E' : '#64748b',
                   cursor: 'pointer'
                 }}
               >
@@ -167,7 +167,7 @@ export default function LeaveRequestModal({ isOpen, onClose, onSuccess }) {
           {/* Half-Day Slot Options */}
           {requestType === 'half_day' && (
             <div style={{ marginBottom: 16, padding: 12, background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0' }}>
-              <label className="form-label" style={{ fontWeight: 700, fontSize: 12, color: '#1A1517', marginBottom: 6, display: 'block' }}>
+              <label className="form-label" style={{ fontWeight: 700, fontSize: 12, color: '#1E1B2E', marginBottom: 6, display: 'block' }}>
                 Select Half-Day Slot *
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
@@ -270,7 +270,7 @@ export default function LeaveRequestModal({ isOpen, onClose, onSuccess }) {
               type="submit"
               className="btn btn-primary"
               disabled={loading}
-              style={{ background: '#1E5A46', fontWeight: 700, padding: '10px 24px' }}
+              style={{ background: '#0D8A6B', fontWeight: 700, padding: '10px 24px' }}
             >
               {loading ? 'Submitting Request...' : 'Submit Request'}
             </button>

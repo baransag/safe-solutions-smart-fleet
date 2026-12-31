@@ -235,7 +235,7 @@ export default function CheckInPage() {
                 className="btn btn-primary"
                 style={{
                   marginTop: 'var(--space-4)',
-                  background: '#1E5A46',
+                  background: '#0D8A6B',
                   fontWeight: 800,
                   padding: '12px 24px',
                   display: 'inline-flex',

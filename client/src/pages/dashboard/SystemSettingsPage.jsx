@@ -69,7 +69,7 @@ export default function SystemSettingsPage() {
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ padding: 10, background: '#1E5A46', borderRadius: 12, color: '#fff' }}>
+            <div style={{ padding: 10, background: '#0D8A6B', borderRadius: 12, color: '#fff' }}>
               <Settings size={24} />
             </div>
             <div>
@@ -99,7 +99,7 @@ export default function SystemSettingsPage() {
             <span style={{ fontSize: 11, fontWeight: 800, color: '#047857', textTransform: 'uppercase', letterSpacing: 0.5 }}>
               PRODUCTION GO-LIVE MODE ACTIVE
             </span>
-            <h3 style={{ margin: '2px 0 0', fontSize: 17, fontWeight: 800, color: '#1E5A46' }}>
+            <h3 style={{ margin: '2px 0 0', fontSize: 17, fontWeight: 800, color: '#0D8A6B' }}>
               SAFE SOLUTIONS OPS System Operational Status: ALL MODULES ENABLED
             </h3>
             <p style={{ margin: '4px 0 0', fontSize: 13, color: '#334155' }}>
@@ -119,7 +119,7 @@ export default function SystemSettingsPage() {
                 <Car size={24} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E5A46' }}>Vehicle Attendance</h4>
+                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0D8A6B' }}>Vehicle Attendance</h4>
                 <span style={{ fontSize: 11, color: '#64748b' }}>Morning Check-In, Evening Check-Out & Meter Reading</span>
               </div>
             </div>
@@ -149,11 +149,11 @@ export default function SystemSettingsPage() {
         <div className="card-elevated animate-fade-in-up" style={{ borderRadius: 16, padding: 22, border: '1px solid rgba(2, 28, 79, 0.1)', background: '#fff' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{ padding: 10, borderRadius: 12, background: 'rgba(2, 28, 79, 0.1)', color: '#1E5A46' }}>
+              <div style={{ padding: 10, borderRadius: 12, background: 'rgba(2, 28, 79, 0.1)', color: '#0D8A6B' }}>
                 <Users size={24} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E5A46' }}>Employee Attendance</h4>
+                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0D8A6B' }}>Employee Attendance</h4>
                 <span style={{ fontSize: 11, color: '#64748b' }}>Unified Attendance Center & Approval Workflow</span>
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function SystemSettingsPage() {
                 <Building2 size={24} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E5A46' }}>Office Attendance</h4>
+                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0D8A6B' }}>Office Attendance</h4>
                 <span style={{ fontSize: 11, color: '#64748b' }}>Head Office & Branch Office QR Verification</span>
               </div>
             </div>
@@ -217,11 +217,11 @@ export default function SystemSettingsPage() {
         <div className="card-elevated animate-fade-in-up" style={{ borderRadius: 16, padding: 22, border: '1px solid rgba(197, 3, 55, 0.1)', background: '#fff' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{ padding: 10, borderRadius: 12, background: 'rgba(197, 3, 55, 0.1)', color: '#1A1517' }}>
+              <div style={{ padding: 10, borderRadius: 12, background: 'rgba(197, 3, 55, 0.1)', color: '#1E1B2E' }}>
                 <HardHat size={24} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E5A46' }}>Site Attendance</h4>
+                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0D8A6B' }}>Site Attendance</h4>
                 <span style={{ fontSize: 11, color: '#64748b' }}>Client Construction Site & Temporary QR Verification</span>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function SystemSettingsPage() {
                 <Settings size={24} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E5A46' }}>Hero Banner Carousel</h4>
+                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0D8A6B' }}>Hero Banner Carousel</h4>
                 <span style={{ fontSize: 11, color: '#64748b' }}>Announcements, Holiday & Friday Posts</span>
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function SystemSettingsPage() {
                 <Shield size={24} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E5A46' }}>QR Code Security</h4>
+                <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0D8A6B' }}>QR Code Security</h4>
                 <span style={{ fontSize: 11, color: '#64748b' }}>Office & Temporary Site QR Validation</span>
               </div>
             </div>
@@ -322,7 +322,7 @@ export default function SystemSettingsPage() {
               <MessageSquare size={24} />
             </div>
             <div style={{ flex: 1 }}>
-              <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#1E5A46' }}>WhatsApp Reports Group</h4>
+              <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: '#0D8A6B' }}>WhatsApp Reports Group</h4>
               <span style={{ fontSize: 11, color: '#64748b' }}>WhatsApp Group Invite / Share Link for Report Sharing</span>
               <div style={{ marginTop: 12 }}>
                 <label style={{ fontSize: 12, fontWeight: 700, color: '#475569', display: 'block', marginBottom: 6 }}>WhatsApp Group Link</label>
