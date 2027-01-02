@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
+import HeroSection from '../../components/vehicle/HeroSection';
 import LeaveRequestModal from '../../components/attendance/LeaveRequestModal';
 import ManualManagementOpsModal from '../../components/common/ManualManagementOpsModal';
 import ManualVehicleEntryModal from '../../components/vehicle/ManualVehicleEntryModal';
@@ -81,12 +82,60 @@ export default function DashboardPage() {
 
   return (
     <div className="page dashboard-page">
-      {/* Operational Dashboard Content (Hero/Welcome Banner Removed) */}
+      {/* ─── COMMAND CENTER TOP GREETING HEADER ─── */}
+      <div
+        className="glass-card animate-fade-in"
+        style={{
+          padding: '24px 28px',
+          marginBottom: 24,
+          borderRadius: 22,
+          background: 'rgba(255, 255, 255, 0.78)',
+          border: '1px solid rgba(255, 255, 255, 0.94)',
+          boxShadow: '0 10px 28px rgba(109, 92, 231, 0.08)'
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <img
+              src="/assets/images/logo.jpeg"
+              alt="Safe Solutions Logo"
+              style={{ width: 54, height: 54, borderRadius: 14, objectFit: 'contain', background: '#FFFFFF', padding: 4, border: '1px solid rgba(109, 92, 231, 0.14)', boxShadow: '0 4px 12px rgba(109, 92, 231, 0.10)' }}
+            />
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <h1 style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#1E1B2E' }}>
+                  Welcome back, {user?.name || 'Commander'}
+                </h1>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 11px', borderRadius: 9999, background: '#E3F6EE', border: '1px solid rgba(13, 138, 107, 0.20)', color: '#0D8A6B', fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981', display: 'inline-block' }} /> Live System Active
+                </span>
+              </div>
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#756F8A', fontWeight: 500 }}>
+                SAFE SOLUTIONS FleetOps • Real-Time Database Synchronized Operations
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div style={{ textAlign: 'right', padding: '8px 16px', borderRadius: 14, background: '#EDE9FE', border: '1px solid rgba(109, 92, 231, 0.14)' }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#1E1B2E' }}>28°C Clear Skies</div>
+              <div style={{ fontSize: 11, color: '#6D5CE7', fontWeight: 600 }}>{todayStr} • Faisalabad, Pakistan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Render Main Dashboard Content */}
       {isEmployee ? (
         <EmployeeDashboard data={data} navigate={navigate} />
       ) : (
         <EnterpriseDashboard data={data} navigate={navigate} user={user} />
       )}
+
+      {/* ─── HERO ANNOUNCEMENTS CMS ─── */}
+      <div style={{ marginTop: 32 }}>
+        <HeroSection />
+      </div>
     </div>
   );
 }

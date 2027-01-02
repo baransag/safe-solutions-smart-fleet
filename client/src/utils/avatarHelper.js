@@ -1,22 +1,4 @@
-function normalizeAvatarUrl(avatarUrl) {
-  if (!avatarUrl || typeof avatarUrl !== 'string') return null;
-  const trimmed = avatarUrl.trim();
-  if (!trimmed) return null;
-  if (
-    trimmed.startsWith('data:image/') ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('/')
-  ) {
-    return trimmed;
-  }
-  return null;
-}
-
-export function getEmployeeAvatar(employeeId, avatarUrl = null) {
-  const custom = normalizeAvatarUrl(avatarUrl);
-  if (custom) return custom;
-
+export function getEmployeeAvatar(employeeId) {
   const mapping = {
     'EMP001': 'Husnain.jpeg',
     'EMP002': 'Samaira.jpeg',
@@ -39,10 +21,7 @@ export function getEmployeeAvatar(employeeId, avatarUrl = null) {
   return filename ? `/assets/images/${filename}` : '/assets/images/logo.jpeg';
 }
 
-export function getAvatarByName(name, avatarUrl = null) {
-  const custom = normalizeAvatarUrl(avatarUrl);
-  if (custom) return custom;
-
+export function getAvatarByName(name) {
   const clean = String(name || '').toLowerCase().trim();
   if (clean.includes('asif') || clean.includes('boss')) return '/assets/images/Asif.jpeg';
   if (clean.includes('husnain')) return '/assets/images/Husnain.jpeg';
