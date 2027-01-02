@@ -177,6 +177,12 @@ router.post('/:id/avatar', authenticate, uploadAvatar.single('avatar'), async (r
       return res.status(500).json({ error: 'Failed to store profile photo' });
     }
 
+    if (String(avatarUrl).length > 500) {
+      return res.status(400).json({
+        error: 'Cannot save photo yet: cloud image storage (Cloudinary/Supabase) is not configured and the database avatar_url column is limited to 500 characters. Please configure cloud storage or approve changing employees.avatar_url to TEXT.'
+      });
+    }
+
     const { rows: updated } = await query(
       `UPDATE employees
        SET avatar_url = $1, updated_at = NOW()
