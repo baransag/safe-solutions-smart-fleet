@@ -178,9 +178,14 @@ router.post('/:id/avatar', authenticate, uploadAvatar.single('avatar'), async (r
     }
 
     if (String(avatarUrl).length > 500) {
-      return res.status(400).json({
-        error: 'Cannot save photo yet: cloud image storage (Cloudinary/Supabase) is not configured and the database avatar_url column is limited to 500 characters. Please configure cloud storage or approve changing employees.avatar_url to TEXT.'
-      });
+      // User-approved non-destructive resize: VARCHAR(500) -> TEXT (preserves all existing rows & photos)
+      const { rows: colInfo } = await query(
+        `SELECT data_type FROM information_schema.columns
+         WHERE table_name = 'employees' AND column_name = 'avatar_url' LIMIT 1`
+      );
+      if (colInfo[0] && colInfo[0].data_type !== 'text') {
+        await query('ALTER TABLE employees ALTER COLUMN avatar_url TYPE TEXT');
+      }
     }
 
     const { rows: updated } = await query(
