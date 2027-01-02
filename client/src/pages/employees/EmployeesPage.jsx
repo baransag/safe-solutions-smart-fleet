@@ -14,6 +14,9 @@ export default function EmployeesPage() {
   const [roleFilter, setRoleFilter] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingEmp, setEditingEmp] = useState(null);
+  const [resetEmp, setResetEmp] = useState(null);
+  const [newPassword, setNewPassword] = useState('');
+  const [resetting, setResetting] = useState(false);
   const [formData, setFormData] = useState({
     employee_id: '',
     name: '',
@@ -22,6 +25,7 @@ export default function EmployeesPage() {
     designation: '',
     department: 'Operations',
     role: 'employee',
+    is_active: true,
     password: ''
   });
   const [submitting, setSubmitting] = useState(false);
@@ -55,6 +59,7 @@ export default function EmployeesPage() {
       designation: '',
       department: 'Operations',
       role: 'employee',
+      is_active: true,
       password: 'Safe@2024'
     });
     setShowModal(true);
@@ -70,6 +75,7 @@ export default function EmployeesPage() {
       designation: emp.designation || '',
       department: emp.department || 'Operations',
       role: emp.role || 'employee',
+      is_active: emp.is_active !== false,
       password: ''
     });
     setShowModal(true);
@@ -86,7 +92,8 @@ export default function EmployeesPage() {
           phone: formData.phone,
           designation: formData.designation,
           department: formData.department,
-          role: formData.role
+          role: formData.role,
+          is_active: formData.is_active
         });
         setMessage({ type: 'success', text: 'Employee updated successfully' });
       } else {
@@ -99,6 +106,27 @@ export default function EmployeesPage() {
       setMessage({ type: 'error', text: err.error || 'Operation failed' });
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleResetPassword(e) {
+    e.preventDefault();
+    if (!resetEmp || newPassword.trim().length < 6) {
+      setMessage({ type: 'error', text: 'New password must be at least 6 characters' });
+      return;
+    }
+    setResetting(true);
+    setMessage(null);
+    try {
+      const res = await api.put(`/employees/${resetEmp.id}/reset-password`, { new_password: newPassword.trim() });
+      setMessage({ type: 'success', text: res.message || `Password updated & account activated for ${resetEmp.name}` });
+      setResetEmp(null);
+      setNewPassword('');
+      fetchEmployees();
+    } catch (err) {
+      setMessage({ type: 'error', text: err.error || err.message || 'Failed to reset password' });
+    } finally {
+      setResetting(false);
     }
   }
 
@@ -238,6 +266,9 @@ export default function EmployeesPage() {
                       </td>
                       <td style={{ padding: '14px 16px', textAlign: 'right' }}>
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                          <button className="btn-icon" onClick={() => { setResetEmp(emp); setNewPassword(''); }} title="Reset Password / Activate Account">
+                            <Key size={16} />
+                          </button>
                           <button className="btn-icon" onClick={() => handleOpenEdit(emp)} title="Edit Employee">
                             <Edit3 size={16} />
                           </button>
@@ -303,6 +334,9 @@ export default function EmployeesPage() {
                   </div>
 
                   <div className="mobile-card-footer">
+                    <button className="btn btn-ghost btn-sm" onClick={() => { setResetEmp(emp); setNewPassword(''); }} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <Key size={14} /> Reset PW
+                    </button>
                     <button className="btn btn-secondary btn-sm" onClick={() => handleOpenEdit(emp)} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                       <Edit3 size={14} /> Edit
                     </button>
@@ -406,6 +440,20 @@ export default function EmployeesPage() {
                 />
               </div>
 
+              {editingEmp && (
+                <div>
+                  <label className="form-label">Account Status</label>
+                  <select
+                    className="input-select"
+                    value={formData.is_active ? 'active' : 'inactive'}
+                    onChange={(e) => setFormData({ ...formData, is_active: e.target.value === 'active' })}
+                  >
+                    <option value="active">Active (Can Login)</option>
+                    <option value="inactive">Inactive (Deactivated)</option>
+                  </select>
+                </div>
+              )}
+
               {!editingEmp && (
                 <div>
                   <label className="form-label">Initial Password</label>
@@ -425,6 +473,48 @@ export default function EmployeesPage() {
                 </button>
                 <button type="submit" className="btn btn-primary" disabled={submitting}>
                   {submitting ? 'Saving...' : editingEmp ? 'Update Employee' : 'Create Employee'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Manual Reset Password & Activate Account Modal (Management Only) */}
+      {resetEmp && (
+        <div className="modal-overlay" onClick={() => !resetting && setResetEmp(null)}>
+          <div className="modal-content glass-card" style={{ maxWidth: 420, width: '100%', padding: 24 }} onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 0, color: '#000000' }}>
+              <Key size={20} color="#4F46E5" /> Reset Password
+            </h3>
+            <p style={{ fontSize: 13, color: '#18181F', marginTop: 6, marginBottom: 14 }}>
+              Set a new password for <strong>{resetEmp.name}</strong> ({resetEmp.employee_id}) and ensure the account is <strong>Active</strong>.
+            </p>
+            <form onSubmit={handleResetPassword} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div>
+                <label className="form-label">Login Email / Employee ID</label>
+                <div style={{ fontSize: 13, fontWeight: 700, padding: '8px 12px', borderRadius: 10, background: 'rgba(255,255,255,0.65)', color: '#000000' }}>
+                  {resetEmp.email} ({resetEmp.employee_id})
+                </div>
+              </div>
+              <div>
+                <label className="form-label">New Password (min 6 characters)</label>
+                <input
+                  type="text"
+                  className="input-field"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter new password"
+                  minLength={6}
+                  required
+                />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 6 }}>
+                <button type="button" className="btn btn-secondary" onClick={() => setResetEmp(null)} disabled={resetting}>
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={resetting}>
+                  {resetting ? 'Saving...' : 'Save & Activate'}
                 </button>
               </div>
             </form>

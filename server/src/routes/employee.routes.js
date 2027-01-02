@@ -119,6 +119,40 @@ router.put('/:id', authenticate, authorize('admin', 'boss', 'controller', 'manag
   }
 });
 
+// PUT /api/employees/:id/reset-password - Management-only manual password reset for a specific employee
+router.put('/:id/reset-password', authenticate, authorize('admin', 'boss', 'controller', 'manager'), async (req, res, next) => {
+  try {
+    const targetId = parseInt(req.params.id, 10);
+    const { new_password } = req.body || {};
+
+    if (!targetId || isNaN(targetId)) {
+      return res.status(400).json({ error: 'Invalid employee ID' });
+    }
+    if (!new_password || String(new_password).trim().length < 6) {
+      return res.status(400).json({ error: 'New password must be at least 6 characters' });
+    }
+
+    const hash = await bcrypt.hash(String(new_password), 12);
+    const { rows } = await query(
+      `UPDATE employees SET password_hash = $1, is_active = true, updated_at = NOW()
+       WHERE id = $2
+       RETURNING id, employee_id, name, email, is_active`,
+      [hash, targetId]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'Employee not found' });
+    }
+
+    res.json({
+      message: `Password reset and account activated for ${rows[0].name}`,
+      employee: rows[0]
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // DELETE /api/employees/:id - Deactivate employee
 router.delete('/:id', authenticate, authorize('admin', 'boss', 'controller', 'manager'), async (req, res, next) => {
   try {
