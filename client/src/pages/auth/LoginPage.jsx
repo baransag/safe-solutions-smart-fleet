@@ -65,26 +65,32 @@ export default function LoginPage() {
     };
   }, [introActive]);
 
-  // Post-login loading steps sequence (runs for 5.0 seconds duration)
+  // Post-login loading steps sequence (guaranteed transition to dashboard)
   useEffect(() => {
     if (!loginSuccessLoading || !successData) return;
 
-    const interval = setInterval(() => {
-      setSuccessStep(prev => {
-        if (prev >= PREPARATION_STEPS.length - 1) {
-          clearInterval(interval);
-          setTimeout(() => {
-            completeLogin(successData);
-            toast.success(`Welcome back, ${successData.user.name}!`);
-          }, 800);
-          return prev + 1;
-        }
-        return prev + 1;
-      });
-    }, 1250); // 4 steps * 1250ms = 5000ms total duration
+    const stepTimers = [];
+    for (let i = 1; i < PREPARATION_STEPS.length; i++) {
+      stepTimers.push(setTimeout(() => setSuccessStep(i), i * 600));
+    }
 
-    return () => clearInterval(interval);
-  }, [loginSuccessLoading, successData, completeLogin, toast]);
+    const doneTimer = setTimeout(() => {
+      setSuccessStep(PREPARATION_STEPS.length);
+      try {
+        completeLogin(successData);
+        toast.success(`Welcome back, ${successData.user?.name || 'User'}!`);
+      } catch (e) {
+        console.error('Complete login error:', e);
+        window.location.href = '/dashboard';
+      }
+    }, PREPARATION_STEPS.length * 600 + 300);
+
+    return () => {
+      stepTimers.forEach(clearTimeout);
+      clearTimeout(doneTimer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loginSuccessLoading, successData, completeLogin]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
