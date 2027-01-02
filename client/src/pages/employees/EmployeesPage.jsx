@@ -1,19 +1,30 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../contexts/AuthContext';
 import {
   Users, UserPlus, Search, Filter, Mail, Phone, Shield,
-  Building, CheckCircle, XCircle, Edit3, Trash2, Key, RefreshCw
+  Building, CheckCircle, XCircle, Edit3, Trash2, Key, RefreshCw, Camera, X, Upload
 } from 'lucide-react';
 
 import { getEmployeeAvatar } from '../../utils/avatarHelper';
 
+const ALLOWED_PHOTO_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
+
 export default function EmployeesPage() {
+  const { user, updateUser } = useAuth();
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingEmp, setEditingEmp] = useState(null);
+  const [photoEmp, setPhotoEmp] = useState(null);
+  const [photoFile, setPhotoFile] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState(null);
+  const [photoUploading, setPhotoUploading] = useState(false);
+  const [photoError, setPhotoError] = useState(null);
+  const photoInputRef = useRef(null);
   const [formData, setFormData] = useState({
     employee_id: '',
     name: '',
@@ -99,6 +110,65 @@ export default function EmployeesPage() {
       setMessage({ type: 'error', text: err.error || 'Operation failed' });
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  function handleOpenPhotoModal(emp) {
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoEmp(emp);
+    setPhotoFile(null);
+    setPhotoPreview(null);
+    setPhotoError(null);
+  }
+
+  function handleClosePhotoModal() {
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoEmp(null);
+    setPhotoFile(null);
+    setPhotoPreview(null);
+    setPhotoError(null);
+  }
+
+  function handleSelectEmpPhoto(e) {
+    const file = e.target.files?.[0];
+    setPhotoError(null);
+    if (!file) return;
+    if (!ALLOWED_PHOTO_TYPES.includes(file.type.toLowerCase())) {
+      setPhotoError('Only JPG, PNG, and WebP images are allowed.');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setPhotoError('Image must be smaller than 5 MB.');
+      e.target.value = '';
+      return;
+    }
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
+  }
+
+  async function handleUploadEmpPhoto() {
+    if (!photoEmp || !photoFile) return;
+    setPhotoUploading(true);
+    setPhotoError(null);
+    try {
+      const fd = new FormData();
+      fd.append('avatar', photoFile);
+      const res = await api.post(`/employees/${photoEmp.id}/avatar`, fd, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      if (user?.id === photoEmp.id && res?.avatar_url) {
+        updateUser({ avatar_url: res.avatar_url });
+      }
+      window.dispatchEvent(new Event('app:data-sync'));
+      setMessage({ type: 'success', text: `Profile photo updated for ${photoEmp.name}` });
+      handleClosePhotoModal();
+      fetchEmployees();
+    } catch (err) {
+      setPhotoError(err.error || err.message || 'Failed to upload profile photo');
+    } finally {
+      setPhotoUploading(false);
     }
   }
 
@@ -203,15 +273,20 @@ export default function EmployeesPage() {
                     <tr key={emp.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ padding: '14px 16px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                          <img
-                            src={getEmployeeAvatar(emp.employee_id)}
-                            alt={emp.name}
-                            style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: '1.5px solid var(--border-color)', flexShrink: 0 }}
-                            onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
-                          />
+                          <div style={{ position: 'relative', flexShrink: 0 }}>
+                            <div style={{ width: 46, height: 46, borderRadius: 14, padding: 2, background: 'rgba(255,255,255,0.8)', border: '1.5px solid #FFFFFF', boxShadow: '0 4px 12px rgba(31,41,55,0.12)' }}>
+                              <img
+                                src={getEmployeeAvatar(emp.employee_id, emp.avatar_url)}
+                                alt={emp.name}
+                                style={{ width: '100%', height: '100%', borderRadius: 11, objectFit: 'cover' }}
+                                onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
+                              />
+                            </div>
+                            <span style={{ position: 'absolute', bottom: -1, right: -1, width: 11, height: 11, borderRadius: '50%', background: emp.is_active ? '#10B981' : '#94A3B8', border: '2px solid #FFFFFF' }} />
+                          </div>
                           <div>
-                            <div style={{ fontWeight: 600 }}>{emp.name}</div>
-                            <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>{emp.employee_id}</div>
+                            <div style={{ fontWeight: 800, color: '#000000', fontSize: 14 }}>{emp.name}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#18181F', fontWeight: 700 }}>{emp.employee_id}</div>
                           </div>
                         </div>
                       </td>
@@ -238,6 +313,9 @@ export default function EmployeesPage() {
                       </td>
                       <td style={{ padding: '14px 16px', textAlign: 'right' }}>
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                          <button className="btn-icon" onClick={() => handleOpenPhotoModal(emp)} title="Change Profile Photo">
+                            <Camera size={16} />
+                          </button>
                           <button className="btn-icon" onClick={() => handleOpenEdit(emp)} title="Edit Employee">
                             <Edit3 size={16} />
                           </button>
@@ -262,15 +340,17 @@ export default function EmployeesPage() {
                 <div key={`memp_${emp.id}`} className="mobile-record-card" style={{ borderLeft: `4px solid ${emp.is_active ? '#0D8A6B' : '#A89F9E'}` }}>
                   <div className="mobile-card-header">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <img
-                        src={getEmployeeAvatar(emp.employee_id)}
-                        alt={emp.name}
-                        style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', border: '2px solid #0D8A6B', flexShrink: 0 }}
-                        onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
-                      />
+                      <div style={{ width: 48, height: 48, borderRadius: 15, padding: 2, background: 'rgba(255,255,255,0.85)', border: '1.5px solid #FFFFFF', boxShadow: '0 4px 12px rgba(31,41,55,0.12)', flexShrink: 0 }}>
+                        <img
+                          src={getEmployeeAvatar(emp.employee_id, emp.avatar_url)}
+                          alt={emp.name}
+                          style={{ width: '100%', height: '100%', borderRadius: 12, objectFit: 'cover' }}
+                          onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
+                        />
+                      </div>
                       <div>
-                        <div className="mobile-card-title">{emp.name}</div>
-                        <div className="mobile-card-subtitle">{emp.employee_id} • {emp.designation || 'Staff'}</div>
+                        <div className="mobile-card-title" style={{ color: '#000000', fontWeight: 800 }}>{emp.name}</div>
+                        <div className="mobile-card-subtitle" style={{ color: '#18181F', fontWeight: 700 }}>{emp.employee_id} • {emp.designation || 'Staff'}</div>
                       </div>
                     </div>
                     <span className={`badge badge-${
@@ -303,6 +383,9 @@ export default function EmployeesPage() {
                   </div>
 
                   <div className="mobile-card-footer">
+                    <button className="btn btn-ghost btn-sm" onClick={() => handleOpenPhotoModal(emp)} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <Camera size={14} /> Photo
+                    </button>
                     <button className="btn btn-secondary btn-sm" onClick={() => handleOpenEdit(emp)} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                       <Edit3 size={14} /> Edit
                     </button>
@@ -428,6 +511,74 @@ export default function EmployeesPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Employee Profile Photo Upload Modal (Boss / Manager / Controller / Admin) */}
+      {photoEmp && (
+        <div className="modal-overlay" onClick={handleClosePhotoModal}>
+          <div className="modal-content glass-card" style={{ maxWidth: 420, width: '100%', padding: 28, textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header" style={{ marginBottom: 16 }}>
+              <h3 className="modal-title" style={{ color: '#000000', fontWeight: 900 }}>Update Profile Photo</h3>
+              <button type="button" className="btn-icon" onClick={handleClosePhotoModal} aria-label="Close">
+                <X size={18} />
+              </button>
+            </div>
+
+            <div style={{ width: 120, height: 120, margin: '0 auto 14px', borderRadius: 28, padding: 5, background: 'rgba(255,255,255,0.8)', border: '2px solid #FFFFFF', boxShadow: '0 12px 28px rgba(31,41,55,0.14)' }}>
+              <img
+                src={photoPreview || getEmployeeAvatar(photoEmp.employee_id, photoEmp.avatar_url)}
+                alt={photoEmp.name}
+                style={{ width: '100%', height: '100%', borderRadius: 22, objectFit: 'cover' }}
+                onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
+              />
+            </div>
+
+            <div style={{ fontWeight: 900, fontSize: 17, color: '#000000' }}>{photoEmp.name}</div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#18181F', marginBottom: 16 }}>
+              {photoEmp.employee_id} • {photoEmp.designation || 'Staff'}
+            </div>
+
+            <input
+              ref={photoInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handleSelectEmpPhoto}
+              style={{ display: 'none' }}
+            />
+
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => photoInputRef.current?.click()}
+              style={{ width: '100%', justifyContent: 'center', marginBottom: 8 }}
+            >
+              <Upload size={16} /> {photoFile ? 'Choose Another Photo' : 'Select Photo (JPG / PNG / WebP)'}
+            </button>
+            <div style={{ fontSize: 11, fontWeight: 600, color: '#2D2D3A', marginBottom: 14 }}>
+              Maximum file size: 5 MB • Old photo is kept until save succeeds
+            </div>
+
+            {photoError && (
+              <div style={{ marginBottom: 14, padding: '10px 12px', borderRadius: 12, background: 'rgba(252,231,243,0.92)', color: '#9D174D', fontWeight: 700, fontSize: 12.5 }}>
+                {photoError}
+              </div>
+            )}
+
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <button type="button" className="btn btn-ghost" onClick={handleClosePhotoModal} disabled={photoUploading}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleUploadEmpPhoto}
+                disabled={!photoFile || photoUploading}
+              >
+                <CheckCircle size={16} /> {photoUploading ? 'Saving...' : 'Save Photo'}
+              </button>
+            </div>
           </div>
         </div>
       )}

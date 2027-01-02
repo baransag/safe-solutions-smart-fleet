@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import {
   LayoutDashboard, Car, Users, ClipboardCheck, Fuel, QrCode,
@@ -12,6 +12,7 @@ import { getEmployeeAvatar } from '../../utils/avatarHelper';
 export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }) {
   const { user, logout, isAdmin, isController, isManager, isSuperAdmin } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
     { section: 'Overview' },
@@ -141,20 +142,47 @@ export default function Sidebar({ isOpen, collapsed, onToggleCollapse, onClose }
         </nav>
 
         <div className="sidebar-footer">
-          <div className="sidebar-user" onClick={logout}>
-            <div className="sidebar-user-avatar">
-              <img src={getEmployeeAvatar(user?.employee_id)} alt="User" />
+          <div
+            className="sidebar-user"
+            onClick={() => { navigate('/profile'); onClose?.(); }}
+            title="View & update my profile photo"
+          >
+            <div className="sidebar-user-avatar" style={{ borderRadius: 12 }}>
+              <img
+                src={getEmployeeAvatar(user?.employee_id, user?.avatar_url)}
+                alt={user?.name || 'User'}
+                style={{ borderRadius: 10, width: '100%', height: '100%', objectFit: 'cover' }}
+                onError={(e) => { e.currentTarget.src = '/assets/images/logo.jpeg'; }}
+              />
             </div>
             {!collapsed && (
               <>
                 <div className="sidebar-user-info">
-                  <span className="sidebar-user-name">{user?.name || 'User'}</span>
+                  <span className="sidebar-user-name" style={{ color: '#000000', fontWeight: 800 }}>{user?.name || 'User'}</span>
                   <span className="sidebar-user-role" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#0D8A6B' }}></div>
-                    Online
+                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#047857' }}></div>
+                    {user?.employee_id || 'Profile'}
                   </span>
                 </div>
-                <LogOut size={16} color="#7A6F72" style={{ marginLeft: 'auto' }} />
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); logout(); }}
+                  title="Sign Out"
+                  aria-label="Sign Out"
+                  style={{
+                    marginLeft: 'auto',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    padding: 6,
+                    borderRadius: 8,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <LogOut size={16} color="#18181F" />
+                </button>
               </>
             )}
           </div>
