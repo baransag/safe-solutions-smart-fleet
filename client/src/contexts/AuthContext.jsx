@@ -3,10 +3,28 @@ import api from '../services/api';
 
 const AuthContext = createContext(null);
 
+function safeSaveUser(userObj) {
+  if (!userObj) return;
+  try {
+    const slimUser = { ...userObj };
+    if (typeof slimUser.avatar_url === 'string' && slimUser.avatar_url.startsWith('data:') && slimUser.avatar_url.length > 2048) {
+      delete slimUser.avatar_url;
+    }
+    localStorage.setItem('user', JSON.stringify(slimUser));
+  } catch (e) {
+    console.warn('Could not persist user object to localStorage:', e.message);
+  }
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const stored = localStorage.getItem('user');
-    return stored ? JSON.parse(stored) : null;
+    try {
+      const stored = localStorage.getItem('user');
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      localStorage.removeItem('user');
+      return null;
+    }
   });
   const [loading, setLoading] = useState(true);
 
@@ -15,11 +33,15 @@ export function AuthProvider({ children }) {
     if (token) {
       api.get('/auth/me')
         .then(data => {
-          setUser(data.user);
-          localStorage.setItem('user', JSON.stringify(data.user));
+          if (data?.user) {
+            setUser(data.user);
+            safeSaveUser(data.user);
+          }
         })
-        .catch(() => {
-          logout();
+        .catch((err) => {
+          if (err?.status === 401 || err?.status === 403) {
+            logout();
+          }
         })
         .finally(() => setLoading(false));
     } else {
@@ -29,17 +51,25 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (email, password) => {
     const data = await api.post('/auth/login', { email, password });
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('refreshToken', data.refreshToken);
-    localStorage.setItem('user', JSON.stringify(data.user));
+    try {
+      localStorage.setItem('token', data.token);
+      if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+    } catch (e) {
+      console.warn('Could not persist token to localStorage:', e.message);
+    }
+    safeSaveUser(data.user);
     setUser(data.user);
     return data.user;
   }, []);
 
   const completeLogin = useCallback((data) => {
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('refreshToken', data.refreshToken);
-    localStorage.setItem('user', JSON.stringify(data.user));
+    try {
+      localStorage.setItem('token', data.token);
+      if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken);
+    } catch (e) {
+      console.warn('Could not persist token to localStorage:', e.message);
+    }
+    safeSaveUser(data.user);
     setUser(data.user);
   }, []);
 
@@ -53,7 +83,7 @@ export function AuthProvider({ children }) {
   const updateUser = useCallback((updates) => {
     setUser(prev => {
       const updated = { ...prev, ...updates };
-      localStorage.setItem('user', JSON.stringify(updated));
+      safeSaveUser(updated);
       return updated;
     });
   }, []);
